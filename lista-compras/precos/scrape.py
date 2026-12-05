@@ -5,7 +5,9 @@ UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrom
 def get(u):
     r=subprocess.run(["curl","-sL","--max-time","40","-A",UA,u],capture_output=True)
     return r.stdout.decode("utf8","replace")
-def num(s): return float(s.replace(".","").replace(",",".")) if "," in s else float(s)
+def num(s):
+    try: return float(s.replace(".","").replace(",",".")) if "," in s else float(s)
+    except ValueError: return None
 def cont(q):
     s=get("https://www.continente.pt/pesquisa/?q="+urllib.parse.quote(q)+"&start=0&sz=24")
     out=[]
