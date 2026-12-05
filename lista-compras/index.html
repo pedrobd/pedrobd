@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de compras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caseira, prática, calma — uma lista de frigorífico que se usa com o polegar no supermercado.
+   IDEA: o talão/bloco de mercado: secções pela ordem dos corredores, riscar ao pôr no carrinho.
+   PICTURE: a própria lista, com o botão grande do microfone como peça central do cabeçalho.
+   COLOUR and TYPE: verde-horta profundo dominante, papel quente, tomate como acento; Young Serif + Figtree.
+   LAYOUT: faixa verde com título, próxima ida e ditado; depois a lista numa coluna de 720px; sugestões; ações. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#121a15);--paper:light-dark(#ffffff,#1a241e);--ink:light-dark(#1b2a21,#e9efe9);
+--mute:light-dark(#5f6f65,#9fb0a5);--line:light-dark(#e6e0d2,#2a3830);
+--green:light-dark(#1f5c3a,#174a2e);--green2:light-dark(#2f7a50,#3f9465);--onG:#f4f8f2;
+--tom:light-dark(#d9432a,#ff6a4f);--tomS:light-dark(#fde8e3,#3a1f1a);--chip:light-dark(#eef4ee,#203028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--green);color:var(--onG);padding:26px 0 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--green2);opacity:.45}
+header .wrap{position:relative;z-index:1}
+h1{font:400 clamp(32px,7vw,46px)/1.05 "Young Serif",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.trip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:#d6e6da;font-size:15px}
+.trip b{color:#fff;font-weight:600}
+.trip button{background:none;border:1px solid #ffffff55;border-radius:999px;color:#fff;padding:4px 12px;min-height:34px;font-size:14px}
+.dict{margin-top:18px;display:flex;gap:10px;align-items:stretch}
+.mic{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--tom);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #0003;transition:transform .15s}
+.mic svg{width:28px;height:28px}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ff6a4f99}50%{box-shadow:0 0 0 14px #ff6a4f00}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none;outline:4px solid #fff}}
+.mic[hidden]{display:none}
+form.add{flex:1;display:flex;background:#fff;border-radius:16px;overflow:hidden;min-height:64px}
+form.add input{flex:1;border:0;background:none;padding:0 16px;font-size:17px;color:#1b2a21;min-height:64px}
+form.add input::placeholder{color:#6b7b70}
+form.add input:focus{outline:none}
+form.add:focus-within{outline:3px solid var(--tom)}
+form.add button{border:0;background:#e9f1ea;color:#1f5c3a;font-weight:700;padding:0 18px}
+.live{min-height:22px;margin-top:8px;font-size:15px;color:#d6e6da;font-style:italic}
+.hint{font-size:14px;color:#c4d8ca;margin:2px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.meter{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green2);width:0;transition:width .3s}
+.count{font-size:14px;color:var(--mute);white-space:nowrap}
+.tog{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;white-space:nowrap}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-bottom:40px}
+.status{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--tomS);font-size:14px}
+.status:empty{display:none}
+section.cat{margin-top:22px}
+.cat h2{font:600 13px/1.2 Figtree,sans-serif;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;letter-spacing:.01em}
+.cat h2 span:first-child{font-size:15px;color:var(--ink)}
+.tip{font-size:13px;color:var(--mute);margin:-2px 0 8px}
+ul{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);min-height:54px;padding-inline:4px 2px}
+li:first-child{border-top:0}
+.ck{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.ck span{width:24px;height:24px;border-radius:7px;border:2px solid var(--green2);display:grid;place-items:center}
+li.done .ck span{background:var(--green2)}
+li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.nm{flex:1;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+li.done .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--tom)}
+.who{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.qty{flex:none;width:96px;border:1px solid transparent;border-radius:8px;background:none;text-align:right;padding:6px 8px;font-size:16px;color:var(--mute)}
+.qty:hover,.qty:focus{border-color:var(--line);background:var(--bg);outline:none}
+.x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;border-radius:10px}
+.x:hover{color:var(--tom);background:var(--tomS)}
+.empty{margin-top:28px;padding:28px 20px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:18px}
+.empty p{margin:0 0 14px;color:var(--mute)}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:600;background:var(--green);color:var(--onG)}
+.btn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--tom);color:#fff}
+details.sug{margin-top:30px;background:var(--chip);border-radius:18px;padding:14px 16px}
+details.sug summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px}
+.chips button::before{content:"+ ";color:var(--green2);font-weight:700}
+.chips h3{width:100%;font-size:13px;color:var(--mute);margin:8px 0 0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.foot{font-size:13px;color:var(--mute);margin-top:22px}
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:18px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;max-width:min(92vw,560px);box-shadow:0 8px 30px #0004;z-index:20}
+.toast[hidden]{display:none}
+.toast button{border:0;background:var(--tom);color:#fff;border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;flex:none}
+.dlg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:30;padding:16px}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--paper);border-radius:20px;padding:22px;max-width:440px;width:100%}
+.dlg h3{font:400 24px/1.15 "Young Serif",serif;margin:0 0 8px}
+.dlg p{margin:0 0 16px;color:var(--mute)}
+.dlg .acts{margin-top:0;flex-direction:column}
+@media(max-width:600px){.qty{width:76px}.dict{gap:8px}.mic{width:58px;height:58px}form.add button{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Lista de compras</h1>
+    <div class="trip"><span id="tripTxt">Uma ida ao supermercado a cada 15 dias</span><button id="tripBtn" type="button">Fiz compras hoje</button></div>
+    <div class="dict">
+      <button class="mic" id="mic" type="button" aria-label="Ditar artigos" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+      </button>
+      <form class="add" id="addForm" autocomplete="off">
+        <input id="addIn" enterkeyhint="done" placeholder="Ex.: 2 litros de leite, ovos e tirar o fiambre" aria-label="Adicionar artigos">
+        <button type="submit">Pôr</button>
+      </form>
+    </div>
+    <div class="live" id="live" aria-live="polite"></div>
+    <p class="hint" id="hint">Diga ou escreva vários de uma vez, separados por vírgulas ou “e”. Comece por “tirar” para remover. No telemóvel, o microfone do teclado também serve para ditar.</p>
+  </div>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="meter" aria-hidden="true"><i id="meterI"></i></div>
+  <span class="count" id="count">—</span>
+  <button class="tog" id="shopTog" type="button" aria-pressed="false">Esconder comprados</button>
+</div></div>
+<main class="wrap">
+  <p class="status" id="status">A carregar a lista…</p>
+  <div id="list"></div>
+  <details class="sug" id="sugBox" open><summary>Sugestões que não estão na lista</summary><div class="chips" id="sug"></div></details>
+  <div class="acts">
+    <button class="btn" id="finish" type="button">Terminar compras</button>
+    <button class="btn alt" id="reset" type="button">Recomeçar com a lista base</button>
+  </div>
+  <p class="foot" id="foot">Toque no nome ou no quadrado para pôr no carrinho. Toque na quantidade para a mudar.</p>
+</main>
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Desfazer</button></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h3 id="dlgT"></h3><p id="dlgP"></p><div class="acts" id="dlgA"></div>
+</div></div>
+<script>
+{
+const CATS=[
+ ["fru","Frutas e legumes","Para durar 15 dias: fruta em vários pontos de maturação; folhas e tomate na 1.ª semana, congelados na 2.ª."],
+ ["pad","Padaria e cereais","Congele metade do pão logo ao chegar."],
+ ["pei","Peixe e tofu",""],
+ ["car","Carne — mãe e filho","Divida em doses e congele o que for para a 2.ª semana."],
+ ["lat","Laticínios e ovos",""],
+ ["mer","Mercearia",""],
+ ["lan","Lanches do miúdo",""],
+ ["con","Congelados",""],
+ ["beb","Bebidas",""],
+ ["lim","Limpeza",""],
+ ["hig","Higiene",""],
+ ["out","Outros",""]];
+const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+// [categoria, nome, quantidade, 1 = entra na lista base, 0 = só sugestão]
+const BASE=[
+["fru","Bananas","2 kg",1],["fru","Maçãs","2 kg",1],["fru","Laranjas","3 kg",1],["fru","Peras","1,5 kg",1],["fru","Kiwis","1 kg",1],["fru","Limões","6",1],
+["fru","Morangos ou uvas","1 cuvete",0],["fru","Abacates","3",0],
+["fru","Batatas","5 kg",1],["fru","Batata-doce","2 kg",1],["fru","Cebolas","2 kg",1],["fru","Alho","2 cabeças",1],["fru","Cenouras","2 kg",1],
+["fru","Tomate","1,5 kg",1],["fru","Alface ou rúcula","2 embalagens",1],["fru","Pepino","2",1],["fru","Pimentos","3",1],["fru","Courgettes","3",1],
+["fru","Brócolos","2",1],["fru","Abóbora","1",1],["fru","Espinafres frescos","1 embalagem",0],["fru","Coentros ou salsa","1 molho",0],
+["pad","Pão de forma integral","2",1],["pad","Pão para congelar","1 saco",1],["pad","Flocos de aveia","1 kg",1],["pad","Cereais do miúdo","1 caixa",1],
+["pad","Tortilhas (wraps)","1 embalagem",0],["pad","Tostas","1 embalagem",0],
+["pei","Tofu firme","4 blocos",1],["pei","Tofu fumado","2 blocos",1],["pei","Salmão (postas)","4",1],["pei","Pescada congelada","1 kg",1],
+["pei","Bacalhau demolhado congelado","1 kg",1],["pei","Douradas ou robalos (1.ª semana)","2",1],["pei","Atum em lata","6",1],["pei","Sardinhas em lata","4",1],
+["pei","Camarão congelado","1 embalagem",0],["pei","Douradinhos de peixe","1 embalagem",1],["pei","Tempeh ou seitan","1",0],["pei","Hambúrgueres de tofu ou leguminosas","1 embalagem",0],
+["car","Peito de frango","1 kg",1],["car","Carne picada de vaca","500 g",1],["car","Bifes de peru","600 g",1],["car","Fiambre de peru","2 embalagens",1],
+["car","Salsichas de frango","1 embalagem",0],["car","Lombo de porco","600 g",0],
+["lat","Leite meio-gordo","12 L",1],["lat","Iogurtes naturais","12",1],["lat","Iogurtes do miúdo","8",1],["lat","Ovos","2 dúzias",1],
+["lat","Queijo flamengo fatiado","2 embalagens",1],["lat","Queijo fresco","3",1],["lat","Manteiga","1",1],["lat","Mozzarella ralada","1",0],
+["lat","Bebida de aveia ou soja","4 L",0],["lat","Natas","2",0],
+["mer","Arroz","2 kg",1],["mer","Massa","3 embalagens",1],["mer","Massinhas para sopa","1",1],["mer","Grão-de-bico","3 frascos",1],
+["mer","Feijão","3 frascos",1],["mer","Lentilhas","1 kg",1],["mer","Polpa de tomate","3",1],["mer","Azeite","1 L",1],
+["mer","Molho de soja","1",0],["mer","Manteiga de amendoim","1",0],["mer","Mel ou compota","1",0],["mer","Frutos secos","500 g",1],
+["mer","Café","1",1],["mer","Chá","1 caixa",0],["mer","Farinha","1 kg",0],["mer","Especiarias (ver o que falta)","",0],["mer","Sal","1",0],
+["lan","Bolachas Maria ou integrais","2 pacotes",1],["lan","Pacotes de fruta (pouches)","6",1],["lan","Sumos 100% pequenos","6",1],
+["lan","Queijinhos","1 embalagem",1],["lan","Barras de cereais","1 caixa",0],["lan","Pipocas para micro-ondas","1",0],
+["con","Ervilhas","1 kg",1],["con","Espinafres congelados","1 embalagem",1],["con","Legumes para sopa","2 embalagens",1],
+["con","Brócolos congelados","1 embalagem",0],["con","Frutos vermelhos","1 embalagem",1],["con","Edamame","1 embalagem",0],["con","Gelado","1",0],
+["beb","Água","12 L",1],["beb","Sumo de laranja","2 L",0],["beb","Vinho","1 garrafa",0],
+["lim","Detergente da loiça","1",0],["lim","Pastilhas da máquina","1 embalagem",0],["lim","Detergente da roupa","1",0],["lim","Papel de cozinha","1 pack",1],
+["lim","Sacos do lixo","1 rolo",0],["lim","Esponjas","1 pack",0],["lim","Multiusos","1",0],
+["hig","Papel higiénico","1 pack",1],["hig","Pasta de dentes","1",0],["hig","Pasta de dentes infantil","1",0],["hig","Gel de banho","1",0],
+["hig","Champô de criança","1",0],["hig","Toalhitas","1 pack",0],["hig","Lenços de papel","1 pack",0]];
+const KW={fru:"fruta banana maca laranja pera kiwi limao morango uva abacate melao melancia ananas manga batata cebola alho cenoura tomate alface rucula pepino pimento courgette curgete brocolo abobora espinafre coentro salsa couve cogumelo feijao-verde nabo alho-frances beringela legume",
+pad:"pao paes broa cereal aveia tortilha wrap tosta bolo croissant",
+pei:"peixe tofu salmao pescada bacalhau dourada robalo atum sardinha camarao douradinho tempeh seitan polvo lula carapau marisco",
+car:"carne frango peru porco vaca picada fiambre salsicha bife lombo chourico presunto bacon hamburguer",
+lat:"leite iogurte ovo queijo manteiga mozzarella natas bebida requeijao kefir",
+mer:"arroz massa grao lentilha polpa azeite oleo soja amendoim mel compota frutos secos noz amendoa cafe cha farinha especiaria sal acucar vinagre esparguete atum-lata conserva",
+lan:"bolacha pouch sumo queijinho barra pipoca gomas",
+con:"congelad ervilha edamame gelado",
+beb:"agua vinho cerveja refrigerante",
+lim:"detergente pastilha papel-cozinha saco lixo esponja multiusos lixivia amaciador",
+hig:"higienico pasta dentes gel champo toalhita lenco desodorizante escova fralda"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9\- ]/g," ").replace(/\s+/g," ").trim();
+const sing=w=>w.replace(/(oes|aes)$/,"ao").replace(/es$/,"").replace(/s$/,"");
+const key=s=>norm(s).split(" ").map(sing).join(" ");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const parseDay=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+function guessCat(name){
+  const k=key(name);
+  for(const b of BASE){const bk=key(b[1]);if(k===bk||bk.split(" ")[0]===k.split(" ")[0])return b[0]}
+  for(const [c,words] of Object.entries(KW))for(const w of words.split(" "))if(k.split(" ").some(t=>t.startsWith(sing(w))))return c;
+  return "out";
+}
+let items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
+// ---------- armazenamento: partilhado (db) ou só neste aparelho ----------
+const LS="lista-compras-v1";
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta}))}catch(e){}}
+function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+async function addItem(it){
+  if(db){const ref=db.collection("items").doc();await ref.set(it);return ref.id}
+  const id=rid();items.set(id,{...it,id});saveLocal();render();return id;
+}
+async function putItem(id,it){if(db)return db.collection("items").doc(id).set(it);items.set(id,{...it,id});saveLocal();render()}
+async function updItem(id,p){if(db)return db.collection("items").doc(id).update(p);const o=items.get(id);if(o){items.set(id,{...o,...p});saveLocal();render()}}
+async function delItem(id){if(db)return db.collection("items").doc(id).delete();items.delete(id);saveLocal();render()}
+async function setMeta(m){meta={...meta,...m};if(db)return db.doc("meta/state").set(meta);saveLocal();render()}
+async function many(fns){for(let i=0;i<fns.length;i+=8)await Promise.all(fns.slice(i,i+8).map(f=>f().catch(err)))}
+function err(e){$("#status").textContent=e&&e.code==="quota_exceeded"?"A lista está cheia: apague alguns artigos.":"Não foi possível guardar. Tente outra vez daqui a pouco.";}
+const baseItems=()=>BASE.filter(b=>b[3]).map((b,i)=>({n:b[1],q:b[2],c:b[0],d:false,t:Date.now()+i}));
+// ---------- desenho ----------
+function render(){
+  const all=[...items.values()];
+  const done=all.filter(i=>i.d).length;
+  $("#count").textContent=all.length?done+" de "+all.length+" no carrinho":"Lista vazia";
+  $("#meterI").style.width=all.length?(done/all.length*100)+"%":"0";
+  const box=$("#list");
+  if(!all.length&&!$("#status").dataset.loading){
+    box.innerHTML='<div class="empty"><p>A lista está vazia. Quer começar com a proposta para 15 dias (2 adultos e 1 criança, peixe e tofu para o pai, carne para a mãe e o filho)?</p><button class="btn" id="fill" type="button">Preencher com a lista base</button></div>';
+  }else{
+    box.innerHTML=CATS.map(([c,label,tip])=>{
+      let rows=all.filter(i=>(CN[i.c]?i.c:"out")===c);
+      if(!rows.length)return"";
+      const left=rows.filter(i=>!i.d).length;
+      if(hideDone)rows=rows.filter(i=>!i.d);
+      rows.sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0)));
+      return '<section class="cat"><h2><span>'+esc(label)+'</span><span>'+(left?left+" por comprar":"tudo comprado")+'</span></h2>'+(tip&&left?'<p class="tip">'+esc(tip)+'</p>':'')+
+       (rows.length?'<ul>'+rows.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm">'+esc(i.n)+'</span><input class="qty" value="'+esc(i.q)+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'">×</button></li>').join("")+'</ul>':'')+'</section>';
+    }).join("");
+  }
+  const have=new Set(all.map(i=>key(i.n)));
+  const sug=BASE.filter(b=>!have.has(key(b[1])));
+  $("#sugBox").hidden=!sug.length;
+  $("#sug").innerHTML=CATS.map(([c,label])=>{const s=sug.filter(b=>b[0]===c);return s.length?'<h3>'+esc(label)+'</h3>'+s.map(b=>'<button type="button" data-b="'+BASE.indexOf(b)+'">'+esc(b[1])+'</button>').join(""):""}).join("");
+  if(meta.lastTrip){
+    const next=parseDay(meta.lastTrip);next.setDate(next.getDate()+15);
+    const days=Math.round((next-parseDay(today()))/864e5);
+    const nd=next.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+    $("#tripTxt").innerHTML="Próxima ida: <b>"+esc(nd)+"</b> · "+(days>1?"faltam "+days+" dias":days===1?"amanhã":days===0?"hoje":"já passou "+(-days)+(days===-1?" dia":" dias"));
+  }
+}
+// ---------- ditado e texto livre ----------
+const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12,quinze:15,vinte:20};
+const UNIT="kg|quilos?|g|gramas?|l|litros?|pacotes?|embalagens?|latas?|garrafas?|frascos?|caixas?|unidades?|duzias?|blocos?|molhos?|sacos?|packs?|cuvetes?";
+function parseChunk(raw){
+  let s=raw.trim().replace(/[.!?]+$/,"");if(!s)return null;
+  let n=norm(s);let remove=false;
+  const rm=n.match(/^(tira|tirar|retira|retirar|remove|remover|apaga|apagar|sem|ja nao (?:quero|preciso de)|nao quero|ja temos?|ja tenho)\s+(.*)$/);
+  if(rm){remove=true;n=rm[2]}
+  const addv=/^(quero|preciso|precisamos|comprar|compra|poe|por|adiciona|adicionar|acrescenta|mete|junta|falta|faltam)\b/.test(n);
+  n=n.replace(/^((quero|preciso de|precisamos de|preciso|comprar|compra|poe|por|adiciona|adicionar|acrescenta|mete|junta|falta|faltam|tambem|mais|o|a|os|as|uns|umas|de|do|da)\s+)+/,"");
+  let q="";
+  let m=n.match(new RegExp("^(meia duzia|uma duzia|\\d+(?:[.,]\\d+)?|"+Object.keys(NUM).join("|")+")\\s*(?:("+UNIT+")\\s+)?(?:de\\s+|do\\s+|da\\s+)?(.+)$"));
+  if(m&&m[3]){
+    const v=m[1]==="meia duzia"?"6":m[1]==="uma duzia"?"12":/\d/.test(m[1])?m[1]:String(NUM[m[1]]);
+    q=v+(m[2]?" "+m[2]:"");n=m[3];
+  }
+  n=n.trim();if(!n)return null;
+  return {remove,addv,name:n.charAt(0).toUpperCase()+n.slice(1),q};
+}
+function findItem(name){
+  const k=key(name);let best=null;
+  for(const i of items.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}
+  return best;
+}
+async function handleText(text){
+  const chunks=text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(parseChunk).filter(Boolean);
+  if(!chunks.length)return;
+  const added=[],removed=[],undo={add:[],del:[],upd:[]};
+  let rmMode=false;
+  for(const c of chunks){
+    if(c.remove)rmMode=true;else if(c.addv)rmMode=false;
+    c.remove=rmMode;
+    const ex=findItem(c.name);
+    if(c.remove){if(ex){undo.del.push({...ex});removed.push(ex.n);await delItem(ex.id).catch(err)}continue}
+    if(ex){undo.upd.push({...ex});await updItem(ex.id,{d:false,...(c.q?{q:c.q}:{})}).catch(err);added.push(ex.n);continue}
+    const b=BASE.find(b=>key(b[1])===key(c.name));
+    const id=await addItem({n:b?b[1]:c.name,q:c.q||(b?b[2]:""),c:b?b[0]:guessCat(c.name),d:false,t:Date.now()}).catch(err);
+    if(id)undo.add.push(id);added.push(b?b[1]:c.name);
+  }
+  toast([added.length?"Na lista: "+added.join(", "):"",removed.length?"Removido: "+removed.join(", "):""].filter(Boolean).join(" · ")||"Não encontrei esse artigo",undo);
+}
+let tT;
+function toast(msg,undo){
+  lastUndo=undo||null;$("#toastTxt").textContent=msg;$("#undo").hidden=!undo||!(undo.add.length+undo.del.length+undo.upd.length);
+  $("#toast").hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$("#toast").hidden=true},6000);
+}
+$("#undo").addEventListener("click",async()=>{
+  const u=lastUndo;$("#toast").hidden=true;if(!u)return;lastUndo=null;
+  await many([...u.add.map(id=>()=>delItem(id)),...u.del.map(o=>()=>{const {id,...r}=o;return putItem(id,r)}),...u.upd.map(o=>()=>updItem(o.id,{d:o.d,q:o.q}))]);
+});
+$("#addForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#addIn").value;$("#addIn").value="";handleText(v)});
+// ---------- toques na lista ----------
+$("#list").addEventListener("click",e=>{
+  if(e.target.closest("#fill")){many(baseItems().map(it=>()=>addItem(it)));return}
+  const li=e.target.closest("li");if(!li)return;const it=items.get(li.dataset.id);if(!it)return;
+  if(e.target.closest(".x")){toast("Removido: "+it.n,{add:[],del:[{...it}],upd:[]});delItem(it.id).catch(err);return}
+  if(e.target.closest(".ck,.nm"))updItem(it.id,{d:!it.d}).catch(err);
+});
+$("#list").addEventListener("change",e=>{
+  const li=e.target.closest("li");if(!li||!e.target.classList.contains("qty"))return;
+  const it=items.get(li.dataset.id);if(it&&it.q!==e.target.value.trim())updItem(it.id,{q:e.target.value.trim()}).catch(err);
+});
+$("#sug").addEventListener("click",e=>{
+  const b=BASE[+e.target.closest("button[data-b]")?.dataset.b];if(!b)return;
+  addItem({n:b[1],q:b[2],c:b[0],d:false,t:Date.now()}).then(id=>toast("Na lista: "+b[1],{add:[id],del:[],upd:[]})).catch(err);
+});
+$("#shopTog").addEventListener("click",e=>{hideDone=!hideDone;e.currentTarget.setAttribute("aria-pressed",hideDone);render()});
+// ---------- diálogos ----------
+function dialog(title,text,buttons){
+  $("#dlgT").textContent=title;$("#dlgP").textContent=text;
+  $("#dlgA").innerHTML=buttons.map((b,i)=>'<button class="btn '+(b.cls||"")+'" type="button" data-i="'+i+'">'+esc(b.label)+'</button>').join("")+'<button class="btn alt" type="button" data-i="-1">Cancelar</button>';
+  $("#dlg").hidden=false;$("#dlgA").querySelector("button").focus();
+  $("#dlgA").onclick=e=>{const i=+e.target.closest("button")?.dataset.i;if(isNaN(i))return;$("#dlg").hidden=true;if(i>=0)buttons[i].fn()};
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlg").hidden=true});
+const clearDone=()=>many([...items.values()].filter(i=>i.d).map(i=>()=>delItem(i.id)));
+async function resetBase(keepMissing){
+  const all=[...items.values()];
+  const keep=keepMissing?all.filter(i=>!i.d):[];
+  const keepK=new Set(keep.map(i=>key(i.n)));
+  await many(all.filter(i=>!keep.includes(i)).map(i=>()=>delItem(i.id)));
+  await many(baseItems().filter(b=>!keepK.has(key(b.n))).map(it=>()=>addItem(it)));
+}
+$("#finish").addEventListener("click",()=>{
+  const n=[...items.values()].filter(i=>i.d).length;
+  dialog("Terminar compras",n+" artigos foram para o carrinho. O que fica para a próxima ida?",[
+   {label:"Recomeçar com a lista base",fn:async()=>{await resetBase(true);setMeta({lastTrip:today()}).catch(err)}},
+   {label:"Só tirar o que comprei",cls:"alt",fn:async()=>{await clearDone();setMeta({lastTrip:today()}).catch(err)}}]);
+});
+$("#tripBtn").addEventListener("click",()=>setMeta({lastTrip:today()}).catch(err));
+$("#reset").addEventListener("click",()=>dialog("Recomeçar a lista?","Apaga a lista atual e volta à proposta base para 15 dias.",[{label:"Sim, recomeçar",cls:"warn",fn:()=>resetBase(false)}]));
+// ---------- arranque ----------
+function startLocal(){
+  local=true;
+  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i)}}catch(e){}
+  if(!items.size)for(const it of baseItems()){const id=rid();items.set(id,{...it,id})}
+  $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();
+}
+$("#status").dataset.loading="1";render();
+(async()=>{
+  const c=window.claude;
+  if(!c||!c.use){startLocal();return}
+  c.use("db").then(d=>{
+    if(!d){startLocal();return}
+    db=d;
+    const timer=setTimeout(()=>{$("#status").textContent="A lista partilhada ainda não respondeu. Pode estar desatualizada."},10000);
+    db.collection("items").onSnapshot(snap=>{
+      items=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));
+      if(!snap.metadata.fromCache){clearTimeout(timer);$("#status").textContent="";delete $("#status").dataset.loading}
+      render();
+    },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
+    db.doc("meta/state").onSnapshot(s=>{meta=s.exists?{...s.data()}:{};render()},()=>{});
+  }).catch(startLocal);
+  c.use("dictation").then(d=>{
+    if(!d)return;
+    const mic=$("#mic");mic.hidden=false;$("#hint").textContent="Toque no microfone e diga, por exemplo: “leite, duas dúzias de ovos, tofu e tirar o fiambre”.";
+    let on=false;
+    d.onPartial(({text})=>{$("#live").textContent=text});
+    d.onFinal(({text})=>{$("#live").textContent="";handleText(text)});
+    d.onState(({state})=>{on=state==="listening";mic.classList.toggle("on",on);mic.setAttribute("aria-label",on?"Parar de ditar":"Ditar artigos");if(!on)$("#live").textContent=""});
+    mic.addEventListener("click",()=>{
+      if(on){d.stop().catch(()=>{});return}
+      d.start().catch(e=>{const c=e&&(e.code||e.message);if(c==="not_granted"){mic.hidden=true;$("#hint").textContent="Microfone recusado: use o ditado do teclado do telemóvel na caixa de texto."}});
+    });
+  }).catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>
