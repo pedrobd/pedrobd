@@ -1,0 +1,6460 @@
+{
+ "Maçãs": {
+  "continente": {
+   "cost": 3.58,
+   "used": [
+    [
+     "Maçã Vermelha Zero Desperdício Continente",
+     "emb. 1,3 kg",
+     1.59,
+     2.07,
+     "un"
+    ],
+    [
+     "Maçã Granny Smith Continente",
+     "Quant. Mínima =  600 gr (3 un)",
+     1.79,
+     0.36,
+     "un"
+    ],
+    [
+     "Maçã Golden Sem Resíduos de Pesticidas Continente",
+     "emb. 1 kg",
+     1.79,
+     null,
+     ""
+    ],
+    [
+     "Maçã Gala Sem Resíduos de Pesticidas Continente",
+     "emb. 1 kg",
+     1.89,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.48,
+   "used": [
+    [
+     "Maçã Gala Embalada",
+     "1.5 Kg",
+     2.49,
+     1.66,
+     "kg"
+    ],
+    [
+     "Maçã Golden das Serras",
+     "0.18 Kg",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Maçã Gala Nacional",
+     "0.16 Kg",
+     1.79,
+     null,
+     ""
+    ],
+    [
+     "Maçã Fuji",
+     "0.16 Kg",
+     1.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Laranjas": {
+  "continente": {
+   "cost": 2.42,
+   "used": [
+    [
+     "Laranja Zero Desperdício Continente",
+     "emb. 3 kg",
+     2.97,
+     0.99,
+     "kg"
+    ],
+    [
+     "Laranja Citrinos do Algarve - IGP IGP Algarve",
+     "emb. 2 kg",
+     2.18,
+     1.09,
+     "kg"
+    ],
+    [
+     "Laranja Citrinos do Algarve - IGP IGP Algarve",
+     "emb. 1,5 kg",
+     1.99,
+     1.33,
+     "kg"
+    ],
+    [
+     "Laranja Continente",
+     "emb. 2 kg",
+     3.38,
+     1.69,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.32,
+   "used": [
+    [
+     "Laranjas Embaladas",
+     "2 Kg",
+     2.99,
+     1.5,
+     "kg"
+    ],
+    [
+     "Laranja IGP Algarve Embalada",
+     "1.5 Kg",
+     2.49,
+     1.66,
+     "kg"
+    ],
+    [
+     "Laranja",
+     "0.28 Kg",
+     1.69,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Peras": {
+  "continente": {
+   "cost": 2.63,
+   "used": [
+    [
+     "Pera Rocha Zero Desperdício Continente",
+     "emb. 1 kg",
+     1.29,
+     null,
+     ""
+    ],
+    [
+     "Pera Rocha DOP Oeste Continente",
+     "emb. 1,25 kg",
+     1.89,
+     2.36,
+     "un"
+    ],
+    [
+     "Pera Rocha DOP Oeste Continente",
+     "Quant. Mínima = 800 gr (4 un)",
+     1.99,
+     0.4,
+     "un"
+    ],
+    [
+     "Pera Rocha DOP Oeste Pronta a Comer Rocha do Oeste",
+     "emb. 600 gr",
+     1.59,
+     2.65,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.91,
+   "used": [
+    [
+     "Pera Rocha Mini Nacional Embalada",
+     "1 Kg",
+     1.69,
+     1.69,
+     "kg"
+    ],
+    [
+     "Pera Rocha DOP Oeste Embalada",
+     "1 Kg",
+     1.89,
+     1.89,
+     "kg"
+    ],
+    [
+     "Pera Rocha DOP Oeste",
+     "0.2 Kg",
+     1.99,
+     null,
+     ""
+    ],
+    [
+     "Pera Rocha DOP Embalada",
+     "0.6 Kg",
+     1.89,
+     3.15,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Kiwis": {
+  "continente": {
+   "cost": 6.49,
+   "used": [
+    [
+     "Kiwi Continente",
+     "Quant. Mínima = 440 gr (4 un)",
+     3.99,
+     0.44,
+     "un"
+    ],
+    [
+     "Kiwi Gold Zespri",
+     "Quant. Mínima = 360 gr (3 un)",
+     5.99,
+     0.72,
+     "un"
+    ],
+    [
+     "Kiwi Verde Zespri",
+     "emb. 500 gr",
+     3.49,
+     6.98,
+     "kg"
+    ],
+    [
+     "Kiwi Gold Zespri",
+     "emb. 500 gr",
+     3.99,
+     7.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 6.98,
+   "used": [
+    [
+     "Kiwi Verde Calibre 27/30",
+     "0.11 Kg",
+     4.39,
+     null,
+     ""
+    ],
+    [
+     "Kiwi Amarelo Nacional",
+     "0.5 Kg",
+     3.49,
+     6.98,
+     "kg"
+    ],
+    [
+     "Kiwi Green Zespri Embalado",
+     "0.5 Kg",
+     3.49,
+     6.98,
+     "kg"
+    ],
+    [
+     "Kiwi Sungold Zespri Embalado",
+     "0.5 Kg",
+     3.99,
+     7.98,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Bananas": {
+  "continente": {
+   "cost": 3.19,
+   "used": [
+    [
+     "Banana Continente",
+     "Quant. Mínima = 600 gr (3 un)",
+     1.19,
+     0.24,
+     "un"
+    ],
+    [
+     "Banana Pão Continente",
+     "Quant. Mínima = 900 gr (3 un)",
+     2.99,
+     0.9,
+     "un"
+    ],
+    [
+     "Banana das Canárias Continente",
+     "Quant. Mínima = 750 gr",
+     3.39,
+     2.54,
+     "un"
+    ],
+    [
+     "Banana da Madeira Continente",
+     "emb. 840 g",
+     2.99,
+     2.51,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Banana Importada",
+     "0.2 Kg",
+     0.99,
+     null,
+     ""
+    ],
+    [
+     "Banana da Madeira Embalada",
+     "1.2 Kg",
+     2.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Limões": {
+  "continente": {
+   "cost": 1.19,
+   "used": [
+    [
+     "Limão Continente",
+     "Quant. Mínima = 400 gr (2 un)",
+     1.99,
+     0.4,
+     "un"
+    ],
+    [
+     "Limão Zero Desperdício Continente",
+     "emb. 1 kg",
+     1.99,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.37,
+   "used": [
+    [
+     "Limão",
+     "0.17 Kg",
+     1.99,
+     null,
+     ""
+    ],
+    [
+     "Limão Embalado",
+     "1 Kg",
+     2.59,
+     2.59,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Abacates": {
+  "continente": {
+   "cost": 3.18,
+   "used": [
+    [
+     "Abacate do Algarve",
+     "emb. 500 g",
+     1.99,
+     3.98,
+     "kg"
+    ],
+    [
+     "Abacate Hass Continente",
+     "emb. 500 gr",
+     1.99,
+     3.98,
+     "kg"
+    ],
+    [
+     "Abacate Hass Continente",
+     "Quant. Mínima = 500 gr (2 un)",
+     4.59,
+     1.15,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.87,
+   "used": [
+    [
+     "Abacate Hass",
+     "0.23 Kg",
+     4.59,
+     null,
+     ""
+    ],
+    [
+     "Abacate Embalado",
+     "0.7 Kg",
+     3.39,
+     4.84,
+     "kg"
+    ],
+    [
+     "Abacate Selecionado Embalado",
+     "0.3 Kg",
+     2.99,
+     9.97,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Batata-doce": {
+  "continente": {
+   "cost": 3.58,
+   "used": [
+    [
+     "Batata Doce Polpa Laranja Sem Resíduos de Pesticidas Continente",
+     "emb. 1 kg",
+     2.29,
+     null,
+     ""
+    ],
+    [
+     "Batata Doce Sem Resíduos de Pesticidas Continente",
+     "emb. 1 kg",
+     2.29,
+     null,
+     ""
+    ],
+    [
+     "Batata Doce Continente",
+     "Quant. Mínima = 440 gr (1 un)",
+     2.49,
+     1.1,
+     "un"
+    ],
+    [
+     "Batata Doce Airfyer Meléndez",
+     "emb. 1 kg",
+     2.49,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.65,
+   "used": [
+    [
+     "Batata Doce Polpa Laranja Embalada",
+     "1 Kg",
+     2.29,
+     2.29,
+     "kg"
+    ],
+    [
+     "Batata Doce Baby",
+     "0.5 Kg",
+     1.19,
+     2.38,
+     "kg"
+    ],
+    [
+     "Batata Doce",
+     "0.37 Kg",
+     2.49,
+     null,
+     ""
+    ],
+    [
+     "Batata Doce Polpa Amarela",
+     "1 Kg",
+     2.69,
+     2.69,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Batatas": {
+  "continente": {
+   "cost": 2.28,
+   "used": [
+    [
+     "Batata Zero Desperdício Continente",
+     "emb. 4 kg",
+     4.49,
+     1.12,
+     "kg"
+    ],
+    [
+     "Batata Vermelha Continente",
+     "emb. 5 kg",
+     5.69,
+     1.14,
+     "kg"
+    ],
+    [
+     "Batata Branca Continente",
+     "emb. 5 kg",
+     5.69,
+     1.14,
+     "kg"
+    ],
+    [
+     "Batata Vermelha Continente",
+     "emb. 3 kg",
+     3.99,
+     1.33,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.93,
+   "used": [
+    [
+     "Batata para Cozer e Assar Embalada",
+     "3 Kg",
+     2.99,
+     1.0,
+     "kg"
+    ],
+    [
+     "Batata Vermelha Embalada",
+     "5 Kg",
+     5.69,
+     1.14,
+     "kg"
+    ],
+    [
+     "Batata Vermelha",
+     "0.25 Kg",
+     1.79,
+     null,
+     ""
+    ],
+    [
+     "Batatas Noisettes",
+     "1 Kg",
+     2.99,
+     2.99,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Cebolas": {
+  "continente": {
+   "cost": 3.42,
+   "used": [
+    [
+     "Cebola Zero Desperdício Continente",
+     "emb. 2 kg",
+     1.59,
+     0.8,
+     "kg"
+    ],
+    [
+     "Cebola Continente",
+     "Quant. Mínima = 900 gr (3 un)",
+     1.49,
+     0.45,
+     "un"
+    ],
+    [
+     "Cebola Sem Resíduos de Pesticidas Continente",
+     "emb. 1,5 kg",
+     2.89,
+     1.93,
+     "kg"
+    ],
+    [
+     "Cebola Roxa Continente",
+     "emb. 1 kg",
+     2.29,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.98,
+   "used": [
+    [
+     "Cebola Embalada",
+     "2 Kg",
+     2.49,
+     1.25,
+     "kg"
+    ],
+    [
+     "Cebola a Granel",
+     "0.15 Kg",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Cebola Roxa Embalada",
+     "1 Kg",
+     2.29,
+     2.29,
+     "kg"
+    ],
+    [
+     "Cebola Doce Embalada",
+     "1 Kg",
+     2.39,
+     2.39,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Alho": {
+  "continente": {
+   "cost": 2.39,
+   "used": [
+    [
+     "Alho Seco Descascado ELS",
+     "emb. 100 gr",
+     1.29,
+     12.9,
+     "kg"
+    ],
+    [
+     "Alho Seco Continente",
+     "emb. 400 gr",
+     2.39,
+     5.98,
+     "kg"
+    ],
+    [
+     "Alho Seco Continente",
+     "Quant. Mínima = 140 g (2 un)",
+     6.69,
+     0.47,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.99,
+   "used": [
+    [
+     "Alho Seco Embalado",
+     "0.25 Kg",
+     1.29,
+     5.16,
+     "kg"
+    ],
+    [
+     "Alho Seco",
+     "0.09 Kg",
+     6.69,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Cenouras": {
+  "continente": {
+   "cost": 2.18,
+   "used": [
+    [
+     "Cenoura Continente",
+     "emb. 1 kg",
+     0.95,
+     null,
+     ""
+    ],
+    [
+     "Cenoura Continente",
+     "Quant. Mínima = 600 gr (4 un)",
+     1.09,
+     0.16,
+     "un"
+    ],
+    [
+     "Cenoura Ripada Continente",
+     "emb. 200 gr (4 doses)",
+     0.99,
+     4.95,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.18,
+   "used": [
+    [
+     "Cenoura Embalada",
+     "2 Kg",
+     1.99,
+     1.0,
+     "kg"
+    ],
+    [
+     "Cenoura",
+     "0.18 Kg",
+     1.09,
+     null,
+     ""
+    ],
+    [
+     "Cenoura Ripada Embalada",
+     "0.2 Kg",
+     0.99,
+     4.95,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Tomate": {
+  "continente": {
+   "cost": 3.31,
+   "used": [
+    [
+     "Tomate Zero Desperdício Continente",
+     "emb. 1 kg",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Tomate em Pedaços Continente",
+     "emb. 390 gr",
+     0.79,
+     2.03,
+     "kg"
+    ],
+    [
+     "Tomate em Cacho Continente",
+     "Quant. Mínima = 540 gr (3 un)",
+     2.39,
+     0.43,
+     "un"
+    ],
+    [
+     "Tomate Chucha Continente",
+     "Quant. Mínima = 450 gr (3 un)",
+     2.69,
+     0.4,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.08,
+   "used": [
+    [
+     "Tomate com Rama 57/67",
+     "0.11 Kg",
+     1.59,
+     null,
+     ""
+    ],
+    [
+     "Tomate em Pedaços",
+     "0.39 Kg",
+     0.75,
+     1.92,
+     "kg"
+    ],
+    [
+     "Tomate Alongado  57/67",
+     "0.15 Kg",
+     2.19,
+     null,
+     ""
+    ],
+    [
+     "Tomate Redondo 70/95",
+     "0.21 Kg",
+     2.49,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Alface ou rúcula": {
+  "continente": {
+   "cost": 2.68,
+   "used": [
+    [
+     "Alface Lisa Continente",
+     "emb. 200 gr",
+     1.29,
+     6.45,
+     "kg"
+    ],
+    [
+     "Alface Roxa Continente",
+     "emb. 200 gr",
+     1.29,
+     6.45,
+     "kg"
+    ],
+    [
+     "Alface Iceberg Continente",
+     "emb. 400 gr",
+     1.39,
+     3.48,
+     "kg"
+    ],
+    [
+     "Alface Romana Continente",
+     "emb. 400 gr",
+     1.79,
+     4.48,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.58,
+   "used": [
+    [
+     "Alface Frisada Embalada",
+     "0.125 Kg",
+     1.19,
+     9.52,
+     "kg"
+    ],
+    [
+     "Alface Roxa Embalada",
+     "0.15 Kg",
+     1.29,
+     8.6,
+     "kg"
+    ],
+    [
+     "Alface Lisa Embalada",
+     "0.15 Kg",
+     1.29,
+     8.6,
+     "kg"
+    ],
+    [
+     "Alface Iceberg Embalada",
+     "0.4 Kg",
+     1.39,
+     3.47,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Espinafres frescos": {
+  "continente": {
+   "cost": 1.54,
+   "used": [
+    [
+     "Espinafre Baby Leaf Continente",
+     "emb. 170 gr",
+     1.29,
+     7.59,
+     "kg"
+    ],
+    [
+     "Espinafres em Folha Continente",
+     "emb. 750 gr",
+     1.29,
+     1.72,
+     "kg"
+    ],
+    [
+     "Ravioli Ricota e Espinafres Cozinha Continente Equilíbrio",
+     "emb. 250 g",
+     1.79,
+     7.16,
+     "kg"
+    ],
+    [
+     "Espinafre Vitacress",
+     "emb. 150 gr",
+     2.07,
+     13.8,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.64,
+   "used": [
+    [
+     "Espinafres Embalados",
+     "0.17 Kg",
+     1.29,
+     7.59,
+     "kg"
+    ],
+    [
+     "Espinafres Baby Embalados",
+     "0.28 Kg",
+     2.79,
+     9.96,
+     "kg"
+    ],
+    [
+     "Lasanha de Ricota e Espinafres",
+     "0.35 Kg",
+     4.49,
+     12.83,
+     "kg"
+    ],
+    [
+     "Pizza com Espinafres e Queijo Ristorante",
+     "0.39 Kg",
+     4.99,
+     12.79,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pepino": {
+  "continente": {
+   "cost": 0.89,
+   "used": [
+    [
+     "Pepino Continente",
+     "Quant. Mínima = 370 gr (1 un)",
+     1.49,
+     0.55,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.8,
+   "used": [
+    [
+     "Pepino",
+     "0.3 Kg",
+     1.89,
+     null,
+     ""
+    ],
+    [
+     "Pepino Doce",
+     "0.2 Kg",
+     1.49,
+     7.45,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pimentos": {
+  "continente": {
+   "cost": 2.66,
+   "used": [
+    [
+     "Pimento Vermelho Continente",
+     "Quant. Mínima = 300 gr (1 un)",
+     3.49,
+     1.05,
+     "un"
+    ],
+    [
+     "Pimento Verde Continente",
+     "Quant. Mínima = 250 gr (1 un)",
+     3.49,
+     0.87,
+     "un"
+    ],
+    [
+     "Pimento Tricolor Continente",
+     "emb. 500 gr",
+     2.69,
+     5.38,
+     "kg"
+    ],
+    [
+     "Pimento Piquillo sem Glúten Continente",
+     "emb. 990 gr (peso escorrido 400 gr)",
+     2.69,
+     6.73,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.48,
+   "used": [
+    [
+     "Pimento Verde",
+     "0.27 Kg",
+     2.89,
+     null,
+     ""
+    ],
+    [
+     "Pimento Vermelho",
+     "0.35 Kg",
+     2.89,
+     null,
+     ""
+    ],
+    [
+     "Pimento Tricolor Embalado",
+     "0.5 Kg",
+     2.69,
+     5.38,
+     "kg"
+    ],
+    [
+     "Pimentos Padrão Embalado",
+     "0.25 Kg",
+     1.99,
+     7.96,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Courgettes": {
+  "continente": {
+   "cost": 2.19,
+   "used": [
+    [
+     "Curgete Verde Continente",
+     "Quant. Mínima = 430 g (1 un)",
+     1.99,
+     0.86,
+     "un"
+    ],
+    [
+     "Curgete às Rodelas Continente",
+     "emb. 750 gr",
+     1.79,
+     2.39,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.89,
+   "used": [
+    [
+     "Curgete",
+     "0.42 Kg",
+     1.89,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Brócolos": {
+  "continente": null,
+  "pingodoce": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Brócolos",
+     "0.43 Kg",
+     1.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Couve-flor": {
+  "continente": {
+   "cost": 1.92,
+   "used": [
+    [
+     "Couve Flor Continente",
+     "emb. 750 gr",
+     1.39,
+     1.85,
+     "kg"
+    ],
+    [
+     "Couve Flor Continente",
+     "Quant. Mínima = 1,2 kg",
+     1.99,
+     2.39,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.49,
+   "used": [
+    [
+     "Couve-Flor",
+     "0.85 Kg",
+     2.49,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Cogumelos": {
+  "continente": {
+   "cost": 2.8,
+   "used": [
+    [
+     "Cogumelo Branco Fresco Continente",
+     "emb. 300 gr",
+     1.49,
+     4.97,
+     "kg"
+    ],
+    [
+     "Cogumelo Branco Fresco Continente",
+     "Quant. Mínima = 300 gr (6 un)",
+     4.99,
+     0.25,
+     "un"
+    ],
+    [
+     "Cogumelo Branco Laminado Fresco Continente",
+     "emb. 250 gr",
+     1.55,
+     6.2,
+     "kg"
+    ],
+    [
+     "Cogumelo Branco Cuga",
+     "emb. 180 gr",
+     1.59,
+     8.83,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.79,
+   "used": [
+    [
+     "Cogumelos Brancos Inteiros Embalados",
+     "0.3 Kg",
+     1.49,
+     4.97,
+     "kg"
+    ],
+    [
+     "Cogumelos Brancos Laminados Embalados",
+     "0.25 Kg",
+     1.55,
+     6.2,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Abóbora": {
+  "continente": {
+   "cost": 2.47,
+   "used": [
+    [
+     "Abóbora Butternut Sem Resíduos de Pesticidas Continente",
+     "Quant. Mínima = 1,12 kg (1 un)",
+     1.59,
+     null,
+     ""
+    ],
+    [
+     "Abóbora Bolina / Menina Sem Resíduos de Pesticidas Continente",
+     "Quant. Mínima = 3,83 kg (1 un)",
+     2.29,
+     8.77,
+     "un"
+    ],
+    [
+     "Abóbora aos Pedaços Continente",
+     "emb. 750 gr",
+     1.99,
+     2.65,
+     "kg"
+    ],
+    [
+     "Abóbora Menina Sem Resíduos de Pesticidas Continente",
+     "emb. 700 gr",
+     2.69,
+     1.88,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.79,
+   "used": [
+    [
+     "Abóbora Manteiga",
+     "1.42 Kg",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Abóbora Manteiga Metades",
+     "0.8 Kg",
+     1.79,
+     null,
+     ""
+    ],
+    [
+     "Abóbora Embalada",
+     "0.6 Kg",
+     1.59,
+     2.65,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pão de centeio ou integral 100%": {
+  "continente": {
+   "cost": 3.88,
+   "used": [
+    [
+     "Pão de Forma Integral com Côdea Continente",
+     "emb. 475 gr",
+     1.31,
+     2.62,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral com Côdea Bimbo",
+     "emb. 480 gr",
+     1.89,
+     3.94,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral sem Côdea Continente",
+     "emb. 450 gr",
+     1.99,
+     4.42,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral sem Côdea Bimbo",
+     "emb. 450 gr",
+     1.99,
+     4.42,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.38,
+   "used": [
+    [
+     "Pão Integral",
+     "0.09 Kg",
+     0.23,
+     2.56,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral com Côdea",
+     "0.5 Kg",
+     0.99,
+     1.98,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral sem Côdea",
+     "0.45 Kg",
+     1.39,
+     3.09,
+     "kg"
+    ],
+    [
+     "Pão de Forma Integral com Côdea",
+     "0.52 Kg",
+     1.49,
+     2.87,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pão integral para congelar": {
+  "continente": {
+   "cost": 1.54,
+   "used": [
+    [
+     "Pão Mistura Continente",
+     "emb. 420 g",
+     0.75,
+     1.79,
+     "kg"
+    ],
+    [
+     "Pão de Mistura",
+     "emb. 400 gr (1 un)",
+     0.89,
+     2.23,
+     "kg"
+    ],
+    [
+     "Pão Rústico Mistura Massa Mãe Fatiado Continente",
+     "emb. 450 gr",
+     2.19,
+     4.87,
+     "kg"
+    ],
+    [
+     "Pão de Mistura 4 Cereais Mestemacher",
+     "emb. 500 gr",
+     2.25,
+     4.5,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.59,
+   "used": [
+    [
+     "Pão de Mistura Trigo e Centeio",
+     "0.1 Kg",
+     0.25,
+     2.5,
+     "kg"
+    ],
+    [
+     "Pão de Mistura Trigo e Centeio",
+     "0.5 Kg",
+     1.29,
+     2.58,
+     "kg"
+    ],
+    [
+     "Farinha para Pão de Mistura",
+     "1 Kg",
+     1.89,
+     1.89,
+     "kg"
+    ],
+    [
+     "Tostas de Pão de Mistura sem Glúten",
+     "0.09 Kg",
+     2.99,
+     33.22,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Flocos de aveia": {
+  "continente": {
+   "cost": 2.21,
+   "used": [
+    [
+     "Flocos Aveia Finos Integral Pack Poupança Continente Equilíbrio",
+     "emb. 1 kg",
+     1.59,
+     null,
+     ""
+    ],
+    [
+     "Flocos de Aveia Integral Grossos Continente Equilíbrio",
+     "emb. 400 gr",
+     0.79,
+     1.98,
+     "kg"
+    ],
+    [
+     "Flocos de Aveia Finos Cem Porcento",
+     "emb. 1 kg",
+     2.45,
+     null,
+     ""
+    ],
+    [
+     "Flocos Aveia Grossos Salutem",
+     "emb. 1 kg",
+     2.59,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.01,
+   "used": [
+    [
+     "Flocos de Aveia Integral Grossos",
+     "0.5 Kg",
+     0.89,
+     1.78,
+     "kg"
+    ],
+    [
+     "Flocos de Aveia Finos",
+     "1 Kg",
+     1.79,
+     1.79,
+     "kg"
+    ],
+    [
+     "Flocos de Aveia Integral Finos",
+     "0.4 Kg",
+     0.89,
+     2.23,
+     "kg"
+    ],
+    [
+     "Flocos de Aveia Integral Grossos",
+     "0.4 Kg",
+     0.89,
+     2.23,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Cereais do miúdo": {
+  "continente": {
+   "cost": 2.74,
+   "used": [
+    [
+     "Cereais Chocapic",
+     "emb. 900 gr",
+     4.89,
+     5.43,
+     "kg"
+    ],
+    [
+     "Nestum Mel Flocos Cereais +3A",
+     "emb. 600 gr",
+     3.99,
+     6.65,
+     "kg"
+    ],
+    [
+     "Cereais Chocapic",
+     "emb. 625 gr",
+     4.99,
+     7.98,
+     "kg"
+    ],
+    [
+     "Cereais Morango Nesquik",
+     "emb. 310 gr",
+     2.59,
+     8.35,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.54,
+   "used": [
+    [
+     "Cereais Chocolocos",
+     "1 Kg",
+     3.49,
+     3.49,
+     "kg"
+    ],
+    [
+     "Cereais Chocolocos",
+     "0.5 Kg",
+     1.99,
+     3.98,
+     "kg"
+    ],
+    [
+     "Cereais Estrelinhas",
+     "0.375 Kg",
+     1.59,
+     4.24,
+     "kg"
+    ],
+    [
+     "Cereais Estrelitas Mel",
+     "0.55 Kg",
+     2.49,
+     4.53,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Tofu firme": {
+  "continente": {
+   "cost": 13.84,
+   "used": [
+    [
+     "Tofu Biológico Cozinha Continente Equilíbrio",
+     "emb. 400 gr",
+     1.99,
+     4.98,
+     "kg"
+    ],
+    [
+     "Tofu Refrigerado Biológico Seara",
+     "emb. 500 gr",
+     4.15,
+     8.3,
+     "kg"
+    ],
+    [
+     "Tofu Refrigerado Biológico Seara",
+     "emb. 250 gr",
+     2.25,
+     9.0,
+     "kg"
+    ],
+    [
+     "Tofu Natural Cem Porcento",
+     "emb. 300 gr",
+     2.99,
+     9.97,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 12.74,
+   "used": [
+    [
+     "Tofu Biológico",
+     "0.25 Kg",
+     1.49,
+     5.96,
+     "kg"
+    ],
+    [
+     "Tofu ao Natural Biológico",
+     "0.3 Kg",
+     2.99,
+     9.97,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Tofu fumado": {
+  "continente": {
+   "cost": 6.78,
+   "used": [
+    [
+     "Tofu Fumado Biológico Taifun",
+     "emb. 200 gr",
+     3.39,
+     16.95,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Salmão (postas)": {
+  "continente": {
+   "cost": 16.37,
+   "used": [
+    [
+     "Posta de Salmão Fresca",
+     "Quant. Mínima = 600 gr (2 un)",
+     13.99,
+     4.2,
+     "un"
+    ],
+    [
+     "Salmão Posta ao Natural Continente Equilíbrio",
+     "emb. 120 gr (peso escorrido 85 gr)",
+     2.29,
+     26.94,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 12.39,
+   "used": [
+    [
+     "Posta de Salmão Fresco",
+     "0.3 Kg",
+     13.99,
+     null,
+     ""
+    ],
+    [
+     "Postas de Salmão Fresco Embaladas",
+     "0.45 Kg",
+     16.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Pescada congelada": {
+  "continente": {
+   "cost": 6.99,
+   "used": [
+    [
+     "Posta de Pescada para Fritar Congelada",
+     "emb. 500 gr",
+     3.09,
+     null,
+     ""
+    ],
+    [
+     "Filetes de Pescada Congelada",
+     "emb. 1 kg",
+     6.99,
+     null,
+     ""
+    ],
+    [
+     "Pescada Grande do Cabo Congelada",
+     "Quant. Mínima = 1,35 kg",
+     6.99,
+     null,
+     ""
+    ],
+    [
+     "Posta de Pescada para Cozer Congelada",
+     "emb. 500 gr",
+     3.99,
+     7.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 6.83,
+   "used": [
+    [
+     "Pescada do Pacífico a Granel Congelada",
+     "0.8 Kg",
+     5.99,
+     null,
+     ""
+    ],
+    [
+     "Barrinhas de Pescada sem Glúten Congeladas",
+     "1.2 Kg",
+     7.99,
+     6.66,
+     "kg"
+    ],
+    [
+     "Pescada da América do Sul a Granel Congelada",
+     "0.8 Kg",
+     6.99,
+     null,
+     ""
+    ],
+    [
+     "Pescada Média da África do Sul a Granel Congelada",
+     "0.7 Kg",
+     7.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Bacalhau demolhado congelado": {
+  "continente": {
+   "cost": 16.15,
+   "used": [
+    [
+     "Postas de Bacalhau MSC Demolhado Ultracongelado Pack Poupança Continente",
+     "emb. 1,2 kg",
+     13.99,
+     11.66,
+     "kg"
+    ],
+    [
+     "Postas Médias de Bacalhau MSC Demolhado Ultracongelado Continente",
+     "emb. 600 gr",
+     7.99,
+     null,
+     ""
+    ],
+    [
+     "Bacalhau Desfiado MSC Demolhado Ultracongelado Continente",
+     "emb. 500 gr",
+     9.49,
+     18.98,
+     "kg"
+    ],
+    [
+     "Postas de Bacalhau Demolhado e Ultracongelado Continente",
+     "emb. 700 g",
+     14.39,
+     20.56,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 11.99,
+   "used": [
+    [
+     "Posta de Bacalhau Demolhada Ultracongelada a Granel",
+     "0.3 Kg",
+     11.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Douradas ou robalos (1.ª semana)": {
+  "continente": {
+   "cost": 6.79,
+   "used": [
+    [
+     "Dourada Média Fresca",
+     "Quant. Mínima = 600 gr (1 un)",
+     7.99,
+     4.79,
+     "un"
+    ],
+    [
+     "Dourada Grande Fresca",
+     "Quant. Mínima = 700 gr (1 un)",
+     7.99,
+     5.59,
+     "un"
+    ],
+    [
+     "Dourada Grande Fresca Nacional",
+     "Quant. Mínima = 700 gr (1 un)",
+     8.99,
+     6.29,
+     "un"
+    ],
+    [
+     "Dourada Média Fresca Nacional",
+     "Quant. Mínima = 500 gr (1 un)",
+     8.99,
+     4.5,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.08,
+   "used": [
+    [
+     "Bolachas Maria Douradas Pack 4",
+     "0.8 Kg",
+     1.69,
+     2.11,
+     "kg"
+    ],
+    [
+     "Bolacha Maria Dourada",
+     "0.2 Kg",
+     1.14,
+     5.7,
+     "kg"
+    ],
+    [
+     "Dourada Fresca até 600g",
+     "0.5 Kg",
+     6.99,
+     null,
+     ""
+    ],
+    [
+     "Dourada Fresca Nacional até 600g",
+     "0.4 Kg",
+     9.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Atum em lata": {
+  "continente": {
+   "cost": 14.94,
+   "used": [
+    [
+     "Atum em Azeite Continente",
+     "emb. 120 gr (peso escorrido 78 gr)",
+     1.15,
+     13.53,
+     "kg"
+    ],
+    [
+     "Atum em Azeite Ramirez",
+     "emb. 120 gr (peso escorrido 86 gr)",
+     2.44,
+     28.37,
+     "kg"
+    ],
+    [
+     "Atum em Azeite Baixo Teor de Sal Ramirez",
+     "emb. 120 gr (peso escorrido 86 gr)",
+     2.54,
+     29.53,
+     "kg"
+    ],
+    [
+     "Atum em Azeite Continente",
+     "emb. 385 gr (peso escorrido 250 gr)",
+     3.35,
+     13.4,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 14.64,
+   "used": [
+    [
+     "Atum em Azeite",
+     "0.086 Kg",
+     2.44,
+     28.37,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Sardinhas em lata": {
+  "continente": {
+   "cost": 6.14,
+   "used": [
+    [
+     "Sardinha em Azeite Refinado Alva",
+     "emb. 120 gr (peso escorrido 85 gr)",
+     1.25,
+     14.71,
+     "kg"
+    ],
+    [
+     "Sardinha em Azeite Continente",
+     "emb. 120 gr (peso escorrido 85 gr)",
+     1.29,
+     15.18,
+     "kg"
+    ],
+    [
+     "Sardinha em Azeite Lider",
+     "emb. 120 gr (peso escorrido 84 gr)",
+     1.78,
+     21.19,
+     "kg"
+    ],
+    [
+     "Sardinha Portuguesa em Tomate e Azeite Virgem Extra Gallo",
+     "emb. 120 gr (peso escorrido 85 gr)",
+     1.99,
+     16.58,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 7.56,
+   "used": [
+    [
+     "Sardinhas em Azeite",
+     "0.084 Kg",
+     1.25,
+     14.88,
+     "kg"
+    ],
+    [
+     "Sardinhas em Azeite",
+     "0.084 Kg",
+     1.49,
+     17.74,
+     "kg"
+    ],
+    [
+     "Sardinhas em Azeite",
+     "0.088 Kg",
+     2.29,
+     26.02,
+     "kg"
+    ],
+    [
+     "Sardinhas em Azeite Baixo Teor de Sal",
+     "0.088 Kg",
+     2.29,
+     26.02,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Douradinhos de peixe": {
+  "continente": {
+   "cost": 4.49,
+   "used": [
+    [
+     "Douradinhos de Peixe Forníssimo Capitão Iglo",
+     "emb. 300 gr (12 un)",
+     2.99,
+     null,
+     ""
+    ],
+    [
+     "Douradinhos de Peixe Continente",
+     "emb. 450 gr (15 un)",
+     3.49,
+     7.76,
+     "kg"
+    ],
+    [
+     "Douradinhos de Peixe Capitão Iglo",
+     "emb. 420 gr (15 un)",
+     5.49,
+     13.07,
+     "kg"
+    ],
+    [
+     "Douradinhos de Salmão Capitão Iglo",
+     "emb. 280 gr (10 un)",
+     5.99,
+     21.39,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.99,
+   "used": [
+    [
+     "Douradinhos de Salmão",
+     "0.27 Kg",
+     2.99,
+     11.07,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Peito de frango": {
+  "continente": {
+   "cost": 6.54,
+   "used": [
+    [
+     "Peito de Frango em Vácuo Continente",
+     "emb. 2,2 kg (aprox.)",
+     5.99,
+     13.18,
+     "un"
+    ],
+    [
+     "Peito de Frango Continente",
+     "emb. 1,2 kg (aprox.)",
+     6.49,
+     7.79,
+     "un"
+    ],
+    [
+     "Peito de Frango Continente",
+     "emb. 700 gr (aprox.)",
+     6.59,
+     4.61,
+     "un"
+    ],
+    [
+     "Peito de Frango do Campo Continente Seleção",
+     "emb. 700 gr (aprox.)",
+     8.29,
+     5.8,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 6.54,
+   "used": [
+    [
+     "Bife/Peito de Frango a granel",
+     "0.5 Kg",
+     5.99,
+     null,
+     ""
+    ],
+    [
+     "Peito de Frango Embalado",
+     "1.1 Kg",
+     6.49,
+     null,
+     ""
+    ],
+    [
+     "Peito de Frango Embalado",
+     "0.6 Kg",
+     6.59,
+     null,
+     ""
+    ],
+    [
+     "Peito de Frango do Campo Embalado",
+     "0.6 Kg",
+     8.49,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Carne picada de vaca": {
+  "continente": {
+   "cost": 6.44,
+   "used": [
+    [
+     "Preparado de Carne Picada de Bovino Continente",
+     "emb. 900 gr",
+     10.49,
+     11.66,
+     "kg"
+    ],
+    [
+     "Preparado de Carne Picada de Bovino Continente",
+     "emb. 465 gr",
+     5.99,
+     12.88,
+     "kg"
+    ],
+    [
+     "Preparado de Carne Picada de Bovino Carnalentejana DOP Continente",
+     "emb. 400 gr",
+     7.59,
+     18.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.51,
+   "used": [
+    [
+     "Preparado de Carne Picada de Vitelão",
+     "0.5 Kg",
+     11.03,
+     null,
+     ""
+    ],
+    [
+     "Preparado de Carne Picada de Vitela",
+     "0.5 Kg",
+     11.03,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Bifes de peru": {
+  "continente": {
+   "cost": 5.39,
+   "used": [
+    [
+     "Bifes de Peru Continente",
+     "emb. 800 gr (aprox.)",
+     8.99,
+     7.19,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.24,
+   "used": [
+    [
+     "Peito/Bife de Peru Embalado",
+     "0.5 Kg",
+     8.49,
+     null,
+     ""
+    ],
+    [
+     "Bifes de Peru Embalados",
+     "0.6 Kg",
+     8.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Fiambre de peru": {
+  "continente": {
+   "cost": 5.31,
+   "used": [
+    [
+     "Fiambre de Peito de Peru Fatiado no Balcão Continente",
+     "Quant. Mínima = 150 gr (aprox. 6 fatias)",
+     12.99,
+     1.95,
+     "un"
+    ],
+    [
+     "Fiambre de Peito de Peru Fatiado Continente",
+     "emb. 150 gr",
+     1.99,
+     13.27,
+     "kg"
+    ],
+    [
+     "Fiambre de Peito de Peru Forno de Lenha Fatiado Continente",
+     "emb. 150 gr",
+     1.99,
+     13.27,
+     "kg"
+    ],
+    [
+     "Fiambre de Peru Fatiado Fatias Finas Nobre",
+     "emb. 140 gr",
+     2.1,
+     15.0,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.25,
+   "used": [
+    [
+     "Fiambre de Peru Maxi",
+     "0.4 Kg",
+     3.35,
+     8.38,
+     "kg"
+    ],
+    [
+     "Fiambre Peito de Peru (fatiado ao Balcão)",
+     "0.2 Kg",
+     12.99,
+     null,
+     ""
+    ],
+    [
+     "Fiambre Peito de Peru",
+     "0.15 Kg",
+     1.99,
+     13.27,
+     "kg"
+    ],
+    [
+     "Fiambre Peito de Peru Fatias Finas",
+     "0.15 Kg",
+     1.99,
+     13.27,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Salsichas de frango": {
+  "continente": {
+   "cost": 2.54,
+   "used": [
+    [
+     "Salsichas de Frango Frankfurt Campofrio",
+     "emb. 140 gr",
+     1.39,
+     9.93,
+     "kg"
+    ],
+    [
+     "Salsichas de Frango Cuida-t+ em Lata 8 un Nobre",
+     "emb. 350 gr (peso escorrido 160 gr)",
+     2.39,
+     14.94,
+     "kg"
+    ],
+    [
+     "Salsichas de Frango de Churrasco Carne Sorraia",
+     "emb. 360 gr",
+     2.69,
+     7.47,
+     "kg"
+    ],
+    [
+     "Salsichas de Frango Cuida-t+ em Frasco 4 un Nobre",
+     "emb. 430 gr (peso escorrido 210 gr)",
+     3.19,
+     15.19,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.84,
+   "used": [
+    [
+     "Salsicha de Churrasco",
+     "1 Un",
+     0.99,
+     0.99,
+     "un"
+    ],
+    [
+     "Salsicha de Frango Brasitas",
+     "0.16 Kg",
+     1.89,
+     11.81,
+     "kg"
+    ],
+    [
+     "Comida Húmida para Cão Salsicha de Frango",
+     "0.8 Kg",
+     3.79,
+     4.74,
+     "kg"
+    ],
+    [
+     "Menu Frango e 2 Salsichas de Frango",
+     "",
+     7.49,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Lombo de porco": {
+  "continente": {
+   "cost": 3.89,
+   "used": [
+    [
+     "Lombo de Porco sem Osso para Assar Continente",
+     "emb. 1,89 kg (aprox.)",
+     4.49,
+     8.49,
+     "un"
+    ],
+    [
+     "Lombo de Porco Duroc Balcão Continente Seleção",
+     "Quant. Mínima = 600 gr (1 un)",
+     6.49,
+     3.89,
+     "un"
+    ],
+    [
+     "Lombo de Porco Duroc para Assar Continente Seleção",
+     "emb. 1,2 kg (aprox.)",
+     6.49,
+     7.79,
+     "un"
+    ],
+    [
+     "Bifinhos do Lombo de Porco Continente",
+     "emb. 500 gr (aprox.)",
+     6.99,
+     3.5,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.19,
+   "used": [
+    [
+     "Lombo de Porco Embalado",
+     "1 Kg",
+     4.99,
+     null,
+     ""
+    ],
+    [
+     "Bifinhos do Lombo de Porco Embalados",
+     "1.1 Kg",
+     6.99,
+     null,
+     ""
+    ],
+    [
+     "Bifinhos do Lombo de Porco Embalados",
+     "0.6 Kg",
+     7.69,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Leite meio-gordo": {
+  "continente": {
+   "cost": 9.9,
+   "used": [
+    [
+     "Leite UHT Meio Gordo Mimosa",
+     "emb. 18 x 1 lt",
+     17.1,
+     0.95,
+     "lt"
+    ],
+    [
+     "Leite UHT Meio Gordo Matinal",
+     "emb. 12 x 1 lt",
+     11.76,
+     0.98,
+     "lt"
+    ],
+    [
+     "Leite UHT Meio Gordo Mimosa",
+     "emb. 6 x 1 lt",
+     6.0,
+     1.0,
+     "lt"
+    ],
+    [
+     "Leite UHT Meio Gordo Mimosa",
+     "emb. 1 lt",
+     1.0,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 9.85,
+   "used": [
+    [
+     "Leite UHT Meio Gordo",
+     "1 L",
+     0.85,
+     0.85,
+     "l"
+    ],
+    [
+     "Leite UHT Meio Gordo",
+     "1 L",
+     0.98,
+     0.98,
+     "l"
+    ],
+    [
+     "Leite Fresco Meio Gordo",
+     "1 L",
+     0.99,
+     0.99,
+     "l"
+    ],
+    [
+     "Leite UHT Meio Gordo",
+     "1 L",
+     1.0,
+     1.0,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Iogurte grego natural sem açúcar": {
+  "continente": {
+   "cost": 4.22,
+   "used": [
+    [
+     "Iogurte Grego Mythos Ligeiro Natural Continente Equilíbrio",
+     "emb. 1 kg",
+     2.25,
+     null,
+     ""
+    ],
+    [
+     "Iogurte Grego Mythos Natural Continente",
+     "emb. 1 kg",
+     2.25,
+     null,
+     ""
+    ],
+    [
+     "Iogurte Grego Mythos Ligeiro Natural Continente Equilíbrio",
+     "emb. 500 gr (4 un)",
+     1.69,
+     3.38,
+     "kg"
+    ],
+    [
+     "Iogurte Grego Mythos Natural Continente",
+     "emb. 460 gr (4 un)",
+     1.69,
+     3.67,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.21,
+   "used": [
+    [
+     "Iogurte Grego Ligeiro Natural",
+     "1 Kg",
+     2.25,
+     2.25,
+     "kg"
+    ],
+    [
+     "Iogurte Grego Natural",
+     "1 Kg",
+     2.25,
+     2.25,
+     "kg"
+    ],
+    [
+     "Iogurte Grego Magro Natural Pack 4",
+     "0.5 Kg",
+     1.68,
+     3.36,
+     "kg"
+    ],
+    [
+     "Iogurte Grego Natural Ligeiro",
+     "1 Kg",
+     3.49,
+     3.49,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Iogurtes do miúdo": {
+  "continente": {
+   "cost": 2.98,
+   "used": [
+    [
+     "Iogurte Aroma Morango Infantil Yoco",
+     "emb. 400 gr (4 un)",
+     1.29,
+     3.23,
+     "kg"
+    ],
+    [
+     "Iogurte Aroma Baunilha Infantil Yoco",
+     "emb. 400 gr (4 un)",
+     1.29,
+     3.23,
+     "kg"
+    ],
+    [
+     "Iogurte Aroma Baunilha Infantil Lanchinho Booom Mimosa",
+     "emb. 480 gr (4 un)",
+     1.69,
+     3.52,
+     "kg"
+    ],
+    [
+     "Iogurte Polpa Pera Infantil Lanchinho Booom Mimosa",
+     "emb. 480 gr (4 un)",
+     1.69,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.68,
+   "used": [
+    [
+     "Bolsa de Fruta Morango e Banana com Iogurte",
+     "0.09 Kg",
+     0.72,
+     8.0,
+     "kg"
+    ],
+    [
+     "Iogurte Petit Suisse Morango, Framboesa e Alperce Pack 6",
+     "0.36 Kg",
+     0.99,
+     2.75,
+     "kg"
+    ],
+    [
+     "Iogurte Fruta Batida Lanchinho Booom Banana, Laranja e Bolacha Pack 4",
+     "4 x0.12 Kg",
+     1.69,
+     3.52,
+     "kg"
+    ],
+    [
+     "Iogurte Morango com Drageias Super Mário Pack 2",
+     "0.22 Kg",
+     1.89,
+     8.59,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Ovos": {
+  "continente": {
+   "cost": 9.66,
+   "used": [
+    [
+     "Ovos de Solo Classe M Continente",
+     "emb. 12 un",
+     2.99,
+     null,
+     ""
+    ],
+    [
+     "Ovos Classe M/L Ruby Zêzerovo",
+     "emb. 12 un",
+     2.99,
+     null,
+     ""
+    ],
+    [
+     "Ovos de Ar Livre Classe M/L Continente",
+     "emb. 12 un",
+     3.45,
+     null,
+     ""
+    ],
+    [
+     "Ovos de Solo Classe M/L Superovo",
+     "emb. 12 un",
+     3.59,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 9.63,
+   "used": [
+    [
+     "Ovos de Solo Classe M",
+     "12 Un",
+     2.99,
+     0.25,
+     "un"
+    ],
+    [
+     "Ovos Classe M",
+     "24 Un",
+     6.35,
+     0.26,
+     "un"
+    ],
+    [
+     "Ovos de Solo Classe M",
+     "24 Un",
+     6.49,
+     0.27,
+     "un"
+    ],
+    [
+     "Ovos de Solo Classe M",
+     "6 Un",
+     1.79,
+     0.3,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Queijo flamengo fatiado": {
+  "continente": {
+   "cost": 3.35,
+   "used": [
+    [
+     "Queijo Flamengo Fatiado Continente",
+     "emb. 500 g",
+     3.99,
+     7.98,
+     "kg"
+    ],
+    [
+     "Queijo Flamengo Fatiado no Balcão Continente",
+     "Quant. Mínima = 150 gr (aprox. 6 fatias)",
+     7.99,
+     1.2,
+     "un"
+    ],
+    [
+     "Queijo Flamengo Fatiado Campainha",
+     "2 un x 400 gr (800 gr)",
+     6.99,
+     8.74,
+     "kg"
+    ],
+    [
+     "Queijo Flamengo Fatiado Continente",
+     "emb. 200 gr",
+     1.85,
+     9.25,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.14,
+   "used": [
+    [
+     "Queijo Flamengo Fatiado",
+     "0.2 Kg",
+     1.85,
+     9.25,
+     "kg"
+    ],
+    [
+     "Queijo Flamengo Fatia Redonda",
+     "0.2 Kg",
+     1.99,
+     9.95,
+     "kg"
+    ],
+    [
+     "Queijo Flamengo sem Lactose Fatiado Pack 2",
+     "0.4 Kg",
+     4.29,
+     10.73,
+     "kg"
+    ],
+    [
+     "Queijo Flamengo (fatiado ao Balcão)",
+     "0.2 Kg",
+     10.89,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Queijo fresco": {
+  "continente": {
+   "cost": 6.25,
+   "used": [
+    [
+     "Queijo Fresco de Vaca Tete",
+     "Quant. Mínima = 300 g (1 un)",
+     7.89,
+     2.37,
+     "un"
+    ],
+    [
+     "Queijo Fresco de Vaca A Nossa Queijaria",
+     "2 un x 80 gr (160 gr)",
+     1.29,
+     8.06,
+     "kg"
+    ],
+    [
+     "Queijo Fresco Santiago",
+     "emb. 80 gr",
+     0.69,
+     8.62,
+     "kg"
+    ],
+    [
+     "Queijo Fresco Montiqueijo",
+     "4 un x 85 gr (340 gr)",
+     3.16,
+     9.29,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.77,
+   "used": [
+    [
+     "Queijo Fresco de Vaca",
+     "0.2 Kg",
+     1.15,
+     5.75,
+     "kg"
+    ],
+    [
+     "Queijo Fresco de Vaca",
+     "0.08 Kg",
+     0.54,
+     6.75,
+     "kg"
+    ],
+    [
+     "Queijo Fresco Meio Gordo",
+     "0.08 Kg",
+     0.69,
+     8.63,
+     "kg"
+    ],
+    [
+     "Queijo Fresco de Vaca Meio Gordo",
+     "0.25 Kg",
+     2.69,
+     10.76,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Manteiga": {
+  "continente": {
+   "cost": 2.09,
+   "used": [
+    [
+     "Manteiga com Sal Primor",
+     "emb. 250 gr",
+     1.99,
+     7.96,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal Mimosa",
+     "emb. 250 gr",
+     2.09,
+     8.36,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal Primor",
+     "emb. 250 gr",
+     2.09,
+     8.36,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal Açores Continente",
+     "emb. 250 gr",
+     2.09,
+     8.36,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.09,
+   "used": [
+    [
+     "Manteiga com Sal",
+     "0.25 Kg",
+     1.99,
+     7.96,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal",
+     "0.25 Kg",
+     2.09,
+     8.36,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal Açores",
+     "0.25 Kg",
+     2.09,
+     8.36,
+     "kg"
+    ],
+    [
+     "Manteiga com Sal",
+     "0.25 Kg",
+     2.29,
+     9.16,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Mozzarella ralada": {
+  "continente": {
+   "cost": 3.09,
+   "used": [
+    [
+     "Queijo Mozzarella Ralado Campainha",
+     "emb. 150gr",
+     1.49,
+     9.93,
+     "kg"
+    ],
+    [
+     "Ralado Sabor Mozzarella Violife",
+     "emb. 200 gr",
+     4.19,
+     20.95,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.77,
+   "used": [
+    [
+     "Queijo Mozzarella Ralado",
+     "0.5 Kg",
+     3.89,
+     7.78,
+     "kg"
+    ],
+    [
+     "Queijo Mozzarella Ralado",
+     "0.15 Kg",
+     1.48,
+     9.87,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Kefir natural": {
+  "continente": {
+   "cost": 3.98,
+   "used": [
+    [
+     "Kefir Natural Continente Equilíbrio   ",
+     "emb. 480 gr",
+     0.99,
+     2.06,
+     "kg"
+    ],
+    [
+     "Kefir Natural Continente Equilíbrio   ",
+     "emb. 640 gr (4 un)",
+     2.29,
+     3.58,
+     "kg"
+    ],
+    [
+     "Kefir Natural Magro Nestlé   ",
+     "emb. 500 gr",
+     2.19,
+     4.38,
+     "kg"
+    ],
+    [
+     "Kefir Natural Nestlé   ",
+     "emb. 500 gr",
+     2.19,
+     4.38,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.73,
+   "used": [
+    [
+     "Kefir Natural",
+     "0.5 Kg",
+     0.99,
+     1.98,
+     "kg"
+    ],
+    [
+     "Kefir Natural",
+     "0.5 Kg",
+     2.24,
+     4.48,
+     "kg"
+    ],
+    [
+     "Kefir Magro Natural",
+     "0.6 Kg",
+     2.99,
+     4.98,
+     "kg"
+    ],
+    [
+     "Kefir Natural",
+     "0.5 Kg",
+     2.54,
+     5.08,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Bebida de soja sem açúcar": {
+  "continente": {
+   "cost": 8.56,
+   "used": [
+    [
+     "Bebida Vegetal de Soja sem Açúcar Continente Equilíbrio",
+     "emb. 1 lt",
+     0.99,
+     null,
+     ""
+    ],
+    [
+     "Bebida Vegetal de Soja Natural Light Alpro",
+     "emb. 1 lt",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Bebida Vegetal de Soja sem Açúcar Alpro",
+     "emb. 1 lt",
+     2.59,
+     null,
+     ""
+    ],
+    [
+     "Bebida Vegetal Coco e Soja Barista sem Açúcar Joya",
+     "emb. 1 lt",
+     2.89,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 6.76,
+   "used": [
+    [
+     "Bebida Vegetal de Soja sem Açúcar",
+     "1 L",
+     0.79,
+     0.79,
+     "l"
+    ],
+    [
+     "Bebida Vegetal de Soja sem Açúcar",
+     "1 L",
+     2.59,
+     2.59,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Arroz integral": {
+  "continente": {
+   "cost": 2.77,
+   "used": [
+    [
+     "Arroz Integral Extra Longo Caçarola",
+     "emb. 1 kg",
+     1.26,
+     null,
+     ""
+    ],
+    [
+     "Arroz Agulha Integral Cigala",
+     "emb. 1 kg",
+     1.29,
+     null,
+     ""
+    ],
+    [
+     "Arroz Integral Extra Longo Continente Equilíbrio",
+     "emb. 1 kg",
+     1.48,
+     null,
+     ""
+    ],
+    [
+     "Arroz Integral Extra Longo Saludães",
+     "emb. 1 kg",
+     1.49,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.37,
+   "used": [
+    [
+     "Arroz Integral",
+     "1 Kg",
+     1.48,
+     1.48,
+     "kg"
+    ],
+    [
+     "Arroz Integral",
+     "1 Kg",
+     1.59,
+     1.59,
+     "kg"
+    ],
+    [
+     "Arroz Integral",
+     "0.5 Kg",
+     0.89,
+     1.78,
+     "kg"
+    ],
+    [
+     "Tortitas de Arroz Integral",
+     "0.13 Kg",
+     2.15,
+     16.54,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Massa integral": {
+  "continente": {
+   "cost": 3.45,
+   "used": [
+    [
+     "Massa Fusilli Integral Continente Equilíbrio",
+     "emb. 500 gr",
+     1.15,
+     2.3,
+     "kg"
+    ],
+    [
+     "Massa Esparguete Integral Continente Equilíbrio",
+     "emb. 500 gr",
+     1.15,
+     2.3,
+     "kg"
+    ],
+    [
+     "Massa Penne Integral Continente Equilíbrio",
+     "emb. 500 gr",
+     1.15,
+     2.3,
+     "kg"
+    ],
+    [
+     "Massa Fusilli Integral Garofalo",
+     "emb. 500 gr",
+     1.99,
+     3.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.17,
+   "used": [
+    [
+     "Massa Esparguete Integral",
+     "0.5 Kg",
+     1.09,
+     2.18,
+     "kg"
+    ],
+    [
+     "Massa Macarrão Integral com Aveia",
+     "0.5 Kg",
+     1.39,
+     2.78,
+     "kg"
+    ],
+    [
+     "Massa Esparguete Integral",
+     "0.5 Kg",
+     1.39,
+     2.78,
+     "kg"
+    ],
+    [
+     "Massa Spaghetti Integral",
+     "0.5 Kg",
+     2.19,
+     4.38,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Massinhas para sopa": {
+  "continente": {
+   "cost": 1.26,
+   "used": [
+    [
+     "Massinha Letras Continente",
+     "emb. 250 gr",
+     0.54,
+     2.16,
+     "kg"
+    ],
+    [
+     "Massinha Argolinhas Nacional",
+     "emb. 250 gr",
+     0.63,
+     2.52,
+     "kg"
+    ],
+    [
+     "Massinha Pontinha Nacional",
+     "emb. 250 gr",
+     0.63,
+     2.52,
+     "kg"
+    ],
+    [
+     "Massinha Letras Nacional",
+     "emb. 250 gr",
+     0.63,
+     2.52,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Grão-de-bico": {
+  "continente": {
+   "cost": 4.42,
+   "used": [
+    [
+     "Grão de Bico Cozido sem Glúten Continente",
+     "emb. 540 gr (peso escorrido 400 gr)",
+     0.89,
+     2.23,
+     "kg"
+    ],
+    [
+     "Grão de Bico Cozido Continente",
+     "emb. 830 gr (peso escorrido 520 gr)",
+     1.19,
+     2.29,
+     "kg"
+    ],
+    [
+     "Grão de Bico Cozido Continente",
+     "emb. 420 gr (peso escorrido 260 gr)",
+     0.84,
+     3.23,
+     "kg"
+    ],
+    [
+     "Grão de Bico Cozido sem Glúten Compal da Horta",
+     "emb. 3 x 468 gr",
+     5.29,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 7.73,
+   "used": [
+    [
+     "Grão de Bico Cozido em Frasco",
+     "0.4 Kg",
+     0.85,
+     2.13,
+     "kg"
+    ],
+    [
+     "Grão de Bico Cozido",
+     "0.35 Kg",
+     1.69,
+     4.83,
+     "kg"
+    ],
+    [
+     "Grão de Bico Cozido em Lata",
+     "0.234 Kg",
+     1.19,
+     5.09,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Feijão": {
+  "continente": {
+   "cost": 3.62,
+   "used": [
+    [
+     "Feijão Encarnado Cozido Continente",
+     "emb. 540 gr (peso escorrido 400 gr)",
+     0.89,
+     2.23,
+     "kg"
+    ],
+    [
+     "Feijão Frade Cozido Continente",
+     "emb. 540 gr (peso escorrido 400 gr)",
+     0.89,
+     2.23,
+     "kg"
+    ],
+    [
+     "Feijão Preto Cozido Continente",
+     "emb. 820 gr (peso escorrido 520 gr)",
+     1.19,
+     2.29,
+     "kg"
+    ],
+    [
+     "Feijão Manteiga Cozido Continente",
+     "emb. 830 gr (peso escorrido 520 gr)",
+     1.19,
+     2.29,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.41,
+   "used": [
+    [
+     "Feijão Manteiga Cozido em Frasco",
+     "0.4 Kg",
+     0.85,
+     2.13,
+     "kg"
+    ],
+    [
+     "Feijão Branco Cozido em Frasco",
+     "0.4 Kg",
+     0.85,
+     2.13,
+     "kg"
+    ],
+    [
+     "Feijão Encarnado Cozido em Frasco",
+     "0.4 Kg",
+     0.85,
+     2.13,
+     "kg"
+    ],
+    [
+     "Feijão Frade Cozido em Frasco",
+     "0.4 Kg",
+     0.85,
+     2.13,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Lentilhas": {
+  "continente": {
+   "cost": 3.91,
+   "used": [
+    [
+     "Lentilhas Secas Continente",
+     "emb. 500 gr",
+     1.19,
+     2.38,
+     "kg"
+    ],
+    [
+     "Lentilhas Verdes Secas Cimarrom",
+     "emb 500 gr",
+     1.84,
+     3.68,
+     "kg"
+    ],
+    [
+     "Lentilha Vermelha Cimarrom",
+     "emb. 350 gr",
+     1.45,
+     4.14,
+     "kg"
+    ],
+    [
+     "Lentilhas Continente",
+     "emb. 140 gr",
+     0.66,
+     4.71,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.58,
+   "used": [
+    [
+     "Lentilhas Verdes",
+     "0.5 Kg",
+     1.19,
+     2.38,
+     "kg"
+    ],
+    [
+     "Lentilhas Verdes",
+     "0.5 Kg",
+     1.79,
+     3.58,
+     "kg"
+    ],
+    [
+     "Lentilhas Vermelhas",
+     "0.35 Kg",
+     1.45,
+     4.14,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Quinoa": {
+  "continente": {
+   "cost": 2.84,
+   "used": [
+    [
+     "Bola Quinoa Continente",
+     "Quant. Mínima = 2 un",
+     0.49,
+     5.44,
+     "kg"
+    ],
+    [
+     "Quinoa Continente Equilíbrio",
+     "emb. 500 gr",
+     2.69,
+     5.38,
+     "kg"
+    ],
+    [
+     "Quinoa Tricolor Continente Equilíbrio",
+     "emb. 500 gr",
+     2.99,
+     5.98,
+     "kg"
+    ],
+    [
+     "Quinoa Real em Grão Cem Porcento",
+     "emb. 400 gr",
+     2.79,
+     6.97,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.12,
+   "used": [
+    [
+     "Quinoa em Grão",
+     "0.5 Kg",
+     2.69,
+     5.38,
+     "kg"
+    ],
+    [
+     "Quinoa Tricolor",
+     "0.25 Kg",
+     1.99,
+     7.96,
+     "kg"
+    ],
+    [
+     "Veggie Bowl com Quinoa, Abóbora e Ervilhas",
+     "0.35 Kg",
+     2.99,
+     8.54,
+     "kg"
+    ],
+    [
+     "Cereais Fitness Proteína com Trigo, Aveia, Quinoa e Cacau",
+     "0.31 Kg",
+     2.99,
+     9.65,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Polpa de tomate": {
+  "continente": {
+   "cost": 3.03,
+   "used": [
+    [
+     "Polpa de Tomate Continente",
+     "emb. 1 kg",
+     1.69,
+     null,
+     ""
+    ],
+    [
+     "Polpa de Tomate Continente",
+     "emb. 500 gr",
+     0.99,
+     1.98,
+     "kg"
+    ],
+    [
+     "Polpa de Tomate Guloso",
+     "emb. 480 gr",
+     0.99,
+     2.06,
+     "kg"
+    ],
+    [
+     "Polpa de Tomate Guloso",
+     "emb. 1 kg",
+     2.19,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.79,
+   "used": [
+    [
+     "Polpa de Tomate",
+     "0.5 Kg",
+     0.99,
+     1.98,
+     "kg"
+    ],
+    [
+     "Polpa de Tomate Pack 3",
+     "3 x0.21 Kg",
+     1.49,
+     2.37,
+     "kg"
+    ],
+    [
+     "Polpa de Tomate",
+     "1 Kg",
+     2.69,
+     2.69,
+     "kg"
+    ],
+    [
+     "Polpa de Tomate com Manjericão e Oregãos",
+     "0.5 Kg",
+     1.39,
+     2.78,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Azeite": {
+  "continente": {
+   "cost": 4.72,
+   "used": [
+    [
+     "Azeite Virgem Extra Selecionado Oliveira da Serra",
+     "emb. 2 lt",
+     9.29,
+     4.64,
+     "lt"
+    ],
+    [
+     "Azeite Virgem Extra Continente",
+     "emb. 3 lt",
+     13.99,
+     4.66,
+     "lt"
+    ],
+    [
+     "Azeite Virgem Extra Selecionado Pet Oliveira da Serra",
+     "emb. 75 cl",
+     3.59,
+     4.79,
+     "lt"
+    ],
+    [
+     "Azeite Virgem Extra Continente",
+     "emb. 75 cl",
+     3.65,
+     4.87,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.88,
+   "used": [
+    [
+     "Azeite Virgem Extra Especial",
+     "3 L",
+     13.99,
+     4.66,
+     "l"
+    ],
+    [
+     "Azeite Virgem Extra Especial",
+     "0.75 L",
+     3.59,
+     4.79,
+     "l"
+    ],
+    [
+     "Azeite Virgem Extra Nossas Planicies",
+     "3 L",
+     14.95,
+     4.98,
+     "l"
+    ],
+    [
+     "Azeite Virgem Extra As Nossas Planícies",
+     "0.75 L",
+     3.85,
+     5.13,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Nozes e amêndoas": {
+  "continente": {
+   "cost": 5.74,
+   "used": [
+    [
+     "Miolo de Noz Pedaços Zero Desperdício Continente",
+     "emb. 200 gr",
+     1.99,
+     9.95,
+     "kg"
+    ],
+    [
+     "Miolo de Noz Continente",
+     "emb. 1 kg",
+     10.99,
+     null,
+     ""
+    ],
+    [
+     "Miolo de Noz Metades Pack Poupança Continente",
+     "emb. 400 gr",
+     4.79,
+     11.98,
+     "kg"
+    ],
+    [
+     "Miolo de Nozes Metades Continente",
+     "emb. 200 gr",
+     2.42,
+     12.1,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 6.18,
+   "used": [
+    [
+     "Noz com Casca",
+     "0.65 Kg",
+     3.99,
+     6.14,
+     "kg"
+    ],
+    [
+     "Miolo de Noz",
+     "0.2 Kg",
+     2.29,
+     11.45,
+     "kg"
+    ],
+    [
+     "Doce de Abóbora com Noz",
+     "0.15 Kg",
+     1.99,
+     13.27,
+     "kg"
+    ],
+    [
+     "Miolo de Noz do Chile Metades",
+     "0.125 Kg",
+     3.29,
+     26.32,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Sementes de chia ou linhaça": {
+  "continente": {
+   "cost": 2.9,
+   "used": [
+    [
+     "Sementes de Chia Continente",
+     "emb. 200 gr",
+     1.59,
+     7.95,
+     "kg"
+    ],
+    [
+     "Sementes de Chia Cem Porcento",
+     "emb. 150 gr",
+     2.29,
+     15.27,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.06,
+   "used": [
+    [
+     "Aveia Proteica Integral com Sementes de Chia e Linhaça",
+     "0.5 Kg",
+     2.29,
+     4.58,
+     "kg"
+    ],
+    [
+     "Bolsa de Multifrutos e Sementes de Chia",
+     "0.12 Kg",
+     0.99,
+     8.25,
+     "kg"
+    ],
+    [
+     "Sementes de Chia",
+     "0.3 Kg",
+     3.49,
+     11.63,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Manteiga de amendoim 100%": {
+  "continente": {
+   "cost": 2.27,
+   "used": [
+    [
+     "Manteiga de Amendoim Cremosa Continente Equilíbrio",
+     "emb. 500 gr",
+     2.49,
+     4.98,
+     "kg"
+    ],
+    [
+     "Manteiga de Amendoim com Pedaços Continente Equilíbrio",
+     "emb. 500 gr",
+     2.49,
+     4.98,
+     "kg"
+    ],
+    [
+     "Manteiga de Amendoim Prozis",
+     "emb. 1 kg",
+     7.99,
+     null,
+     ""
+    ],
+    [
+     "Manteiga de Amendoim Crocante Prozis",
+     "emb. 1 kg",
+     7.99,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.72,
+   "used": [
+    [
+     "Manteiga de Amendoim Cremosa",
+     "0.75 Kg",
+     2.99,
+     3.99,
+     "kg"
+    ],
+    [
+     "Manteiga de Amendoim Crunchy",
+     "0.5 Kg",
+     2.29,
+     4.58,
+     "kg"
+    ],
+    [
+     "Manteiga de Amendoim Cremosa",
+     "0.34 Kg",
+     1.79,
+     5.26,
+     "kg"
+    ],
+    [
+     "Manteiga de Amendoim com Pedaços",
+     "0.34 Kg",
+     1.79,
+     5.26,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Azeitonas": {
+  "continente": {
+   "cost": 2.41,
+   "used": [
+    [
+     "Azeitona Verde Continente",
+     "emb. 210 gr",
+     0.98,
+     4.67,
+     "kg"
+    ],
+    [
+     "Azeitona Preta Oxidada Continente",
+     "emb. 210 gr",
+     1.15,
+     5.48,
+     "kg"
+    ],
+    [
+     "Azeitona Verde Chupadedos Continente",
+     "emb. 500 g",
+     3.29,
+     6.58,
+     "kg"
+    ],
+    [
+     "Azeitona Dorotea Evaristo",
+     "3 un x 100 g (300 g)",
+     1.99,
+     6.63,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.09,
+   "used": [
+    [
+     "Azeitonas Verdes Hojiblanc",
+     "0.56 Kg",
+     2.59,
+     4.62,
+     "kg"
+    ],
+    [
+     "Mortadela com Azeitonas Fatiada",
+     "0.2 Kg",
+     0.99,
+     4.95,
+     "kg"
+    ],
+    [
+     "Azeitonas Pretas Oxidadas",
+     "0.21 Kg",
+     1.15,
+     5.48,
+     "kg"
+    ],
+    [
+     "Azeitona Galega",
+     "0.35 Kg",
+     2.25,
+     6.43,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Café": {
+  "continente": {
+   "cost": 2.95,
+   "used": [
+    [
+     "Café Moído Moagem Universal Intenso Int 10 Continente",
+     "emb. 250 gr",
+     2.95,
+     11.8,
+     "kg"
+    ],
+    [
+     "Café Moído Moagem Universal Aromático Int 8 Continente",
+     "emb. 250 gr",
+     2.95,
+     11.8,
+     "kg"
+    ],
+    [
+     "Café Moído Moagem Universal Fortíssimo Int 11 Continente",
+     "emb. 250 gr",
+     2.95,
+     11.8,
+     "kg"
+    ],
+    [
+     "Café Moído Moagem Universal Tradição Int 11 Sical",
+     "emb. 220 gr",
+     3.35,
+     15.23,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.11,
+   "used": [
+    [
+     "Café Moído Moagem Universal Envolvente",
+     "0.25 Kg",
+     2.95,
+     11.8,
+     "kg"
+    ],
+    [
+     "Café Moído Moagem Universal Tradição",
+     "0.22 Kg",
+     3.35,
+     15.23,
+     "kg"
+    ],
+    [
+     "Café Torrado Moído Moagem Universal Angola",
+     "0.22 Kg",
+     3.89,
+     17.68,
+     "kg"
+    ],
+    [
+     "Café Torrado Moído Moagem Universal Brazil",
+     "0.22 Kg",
+     3.89,
+     17.68,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Chá": {
+  "continente": {
+   "cost": 1.47,
+   "used": [
+    [
+     "Chá Infusão Nº 10 Colesterolcontrol Saquetas Cem Porcento",
+     "emb. 10 un",
+     0.99,
+     16.5,
+     "kg"
+    ],
+    [
+     "Chá Preto Saquetas Tetley",
+     "emb. 20 un",
+     1.34,
+     0.07,
+     "un"
+    ],
+    [
+     "Infusão Chá Verde Nº25 Saquetas Raízes da Natureza",
+     "emb. 10 un",
+     1.6,
+     0.16,
+     "un"
+    ],
+    [
+     "Chá Preto Yellow Label Saquetas Lipton",
+     "emb. 25 un",
+     1.69,
+     0.07,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Canela": {
+  "continente": {
+   "cost": 0.84,
+   "used": [
+    [
+     "Canela Moída em Frasco Continente",
+     "emb. 40 gr",
+     0.59,
+     14.75,
+     "kg"
+    ],
+    [
+     "Canela Moída em Saqueta Continente",
+     "emb. 45 gr",
+     0.59,
+     13.11,
+     "kg"
+    ],
+    [
+     "Canela Moída em Saqueta Continente",
+     "emb. 100 gr",
+     1.09,
+     10.9,
+     "kg"
+    ],
+    [
+     "Canela Moída em Saqueta Margão",
+     "emb. 35 gr",
+     1.79,
+     59.67,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Chocolate negro 85%": {
+  "continente": {
+   "cost": 2.34,
+   "used": [
+    [
+     "Tablete de Chocolate Negro com Amêndoa 85% Cacau sem Glúten Lacasa",
+     "emb. 200 gr",
+     3.34,
+     16.7,
+     "kg"
+    ],
+    [
+     "Tablete Chocolate Negro 85% Continente",
+     "emb. 100 gr",
+     1.99,
+     19.9,
+     "kg"
+    ],
+    [
+     "Tablete de Chocolate Negro 85% Cacau sem Glúten Cem Porcento",
+     "emb. 100 gr",
+     2.69,
+     26.9,
+     "kg"
+    ],
+    [
+     "Tablete de Chocolate Negro 85% Cacau sem Glúten Nestlé",
+     "emb. 120 gr",
+     3.99,
+     33.25,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.49,
+   "used": [
+    [
+     "Tablete de Chocolate Negro Excellence 85% Cacau",
+     "0.1 Kg",
+     5.49,
+     54.9,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Bolachas Maria ou integrais": {
+  "continente": {
+   "cost": 1.01,
+   "used": [
+    [
+     "Bolachas Maria Continente",
+     "emb. 800 gr (4 un)",
+     1.59,
+     1.99,
+     "kg"
+    ],
+    [
+     "Bolachas Maria Dourada Continente",
+     "emb. 800 gr (4 un)",
+     1.69,
+     2.11,
+     "kg"
+    ],
+    [
+     "Bolachas Maria Continente",
+     "emb. 200 gr",
+     0.59,
+     2.95,
+     "kg"
+    ],
+    [
+     "Bolachas Maria Gullón",
+     "emb. 800 gr (4 un)",
+     2.44,
+     3.05,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.01,
+   "used": [
+    [
+     "Bolacha Maria Pack 4",
+     "0.8 Kg",
+     1.59,
+     1.99,
+     "kg"
+    ],
+    [
+     "Bolachas Maria Douradas Pack 4",
+     "0.8 Kg",
+     1.69,
+     2.11,
+     "kg"
+    ],
+    [
+     "Bolacha Maria",
+     "0.2 Kg",
+     0.59,
+     2.95,
+     "kg"
+    ],
+    [
+     "Bolacha Maria",
+     "0.8 Kg",
+     2.89,
+     3.61,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pacotes de fruta (pouches)": {
+  "continente": {
+   "cost": 3.6,
+   "used": [
+    [
+     "Saqueta de Fruta Multifrutos +8M Continente",
+     "emb. 90 gr",
+     0.54,
+     6.0,
+     "kg"
+    ],
+    [
+     "Saqueta de Fruta Maçã e Pera +8M Continente",
+     "emb. 90 gr",
+     0.54,
+     6.0,
+     "kg"
+    ],
+    [
+     "Saqueta de Fruta Banana e Morango +8M Continente",
+     "emb. 90 gr",
+     0.54,
+     6.0,
+     "kg"
+    ],
+    [
+     "Saqueta de Fruta Maçã e Manga +8M Continente",
+     "emb. 90 gr",
+     0.54,
+     6.0,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.46,
+   "used": [
+    [
+     "Bolsa de Fruta Maçã e Pêra",
+     "0.09 Kg",
+     0.67,
+     7.44,
+     "kg"
+    ],
+    [
+     "Bolsa de Fruta Maçã, Manga e Pêssego",
+     "0.09 Kg",
+     0.67,
+     7.44,
+     "kg"
+    ],
+    [
+     "Bolsa de Fruta Maçã",
+     "0.09 Kg",
+     0.67,
+     7.44,
+     "kg"
+    ],
+    [
+     "Bolsa de Fruta Pêra",
+     "0.09 Kg",
+     0.67,
+     7.44,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Sumos 100% pequenos": {
+  "continente": {
+   "cost": 1.6,
+   "used": [
+    [
+     "Néctar Pêssego Continente",
+     "emb. 6 x 20 cl",
+     1.59,
+     1.33,
+     "lt"
+    ],
+    [
+     "Néctar 8 Frutos Infantil Continente Equilíbrio",
+     "emb. 6 x 20 cl",
+     1.59,
+     1.33,
+     "lt"
+    ],
+    [
+     "Néctar Pera Continente",
+     "emb. 6 x 20 cl",
+     1.59,
+     1.33,
+     "lt"
+    ],
+    [
+     "Néctar Ananás Infantil Continente Equilíbrio",
+     "emb. 6 x 20 cl",
+     1.89,
+     1.58,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.6,
+   "used": [
+    [
+     "Sumo de 100% Maçã Pack 6",
+     "6 x0.2 L",
+     1.49,
+     1.24,
+     "l"
+    ],
+    [
+     "Néctar de Pera Pack 6",
+     "6 x0.2 L",
+     1.59,
+     1.33,
+     "l"
+    ],
+    [
+     "Néctar de Pêssego Pack 6",
+     "6 x0.2 L",
+     1.59,
+     1.33,
+     "l"
+    ],
+    [
+     "Néctar Tutti Frutti Pack 6",
+     "6 x0.2 L",
+     1.59,
+     1.33,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Queijinhos": {
+  "continente": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Petit Queijinho Pouch Morango Infantil Continente",
+     "emb. 320 gr (4 un)",
+     1.85,
+     5.78,
+     "kg"
+    ],
+    [
+     "Queijinhos Cremosos Continente",
+     "16 un x 17,5 gr (280 gr)",
+     1.99,
+     7.11,
+     "kg"
+    ],
+    [
+     "Queijinho Polpa Morango Infantil Danonino Danone",
+     "emb. 300 gr (6 un)",
+     1.99,
+     6.63,
+     "kg"
+    ],
+    [
+     "Queijinho Polpa Morango Banana Pêssego Infantil Danonino Danone",
+     "emb. 300 gr (6 un)",
+     1.99,
+     3.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Iogurte Queijinho de Morango Pack 6",
+     "0.3 Kg",
+     1.99,
+     6.63,
+     "kg"
+    ],
+    [
+     "Iogurte Queijinho de Morango e Banana Pack 6",
+     "0.3 Kg",
+     1.99,
+     6.63,
+     "kg"
+    ],
+    [
+     "Iogurte Queijinho de Morango, Banana e Alperce -30% Açúcar Pack 6",
+     "0.3 Kg",
+     1.99,
+     6.63,
+     "kg"
+    ],
+    [
+     "Iogurte Queijinho de Morango Suissinho",
+     "0.3 Kg",
+     2.09,
+     6.97,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Barras de cereais": {
+  "continente": {
+   "cost": 1.54,
+   "used": [
+    [
+     "Barras de Cereais Original Shape & Go Continente",
+     "emb. 126 gr (6 un)",
+     1.39,
+     11.03,
+     "kg"
+    ],
+    [
+     "Barras de Cereais Caramelo Salgado Shape & Go Continente",
+     "emb. 129 gr (6 un)",
+     1.49,
+     11.29,
+     "kg"
+    ],
+    [
+     "Barras de Cereais Chocolate e Leite Continente",
+     "emb. 120 gr (6 un)",
+     1.59,
+     13.25,
+     "kg"
+    ],
+    [
+     "Barras de Cereais Chocolate Fitness",
+     "emb. 141 gr (6 un)",
+     1.99,
+     14.11,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.79,
+   "used": [
+    [
+     "Barras de Amendoins, Amêndoas, Avelãs e Mel",
+     "0.105 Kg",
+     1.79,
+     17.05,
+     "kg"
+    ],
+    [
+     "Barras de Amendoins, Amêndoas, Pistáchio e Chocolate Preto",
+     "0.105 Kg",
+     1.79,
+     17.05,
+     "kg"
+    ],
+    [
+     "Barras de Cereais com Chocolate",
+     "0.141 Kg",
+     1.99,
+     14.11,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Ervilhas": {
+  "continente": {
+   "cost": 2.66,
+   "used": [
+    [
+     "Ervilhas Continente",
+     "emb. 1 kg",
+     1.59,
+     null,
+     ""
+    ],
+    [
+     "Ervilhas Continente",
+     "emb. 400 gr",
+     0.99,
+     2.48,
+     "kg"
+    ],
+    [
+     "Ervilhas Natur Bonduelle",
+     "emb. 700 gr",
+     1.99,
+     2.84,
+     "kg"
+    ],
+    [
+     "Ervilhas Petit Pois Continente",
+     "emb. 400 gr",
+     1.29,
+     3.23,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.23,
+   "used": [
+    [
+     "Ervilhas Congeladas",
+     "1 Kg",
+     1.49,
+     1.49,
+     "kg"
+    ],
+    [
+     "Ervilhas e Cenouras Congeladas",
+     "0.4 Kg",
+     0.79,
+     1.98,
+     "kg"
+    ],
+    [
+     "Ervilhas Congeladas",
+     "0.4 Kg",
+     0.99,
+     2.47,
+     "kg"
+    ],
+    [
+     "Ervilhas Congeladas",
+     "1.125 Kg",
+     5.39,
+     4.79,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Espinafres congelados": {
+  "continente": {
+   "cost": 2.79,
+   "used": [
+    [
+     "Espinafres em Folha Continente",
+     "emb. 750 gr",
+     1.29,
+     1.72,
+     "kg"
+    ],
+    [
+     "Espinafres Mil-Folhas Bonduelle",
+     "emb. 400 gr",
+     2.59,
+     6.48,
+     "kg"
+    ],
+    [
+     "Fingers de Espinafres Iglo Green Cuisine",
+     "emb. 284 gr (10 un)",
+     2.99,
+     10.53,
+     "kg"
+    ],
+    [
+     "Ravioli Ricotta e Espinafres com Molho de Tomate Iglo",
+     "emb. 300 gr",
+     2.99,
+     9.97,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 11.99,
+   "used": [
+    [
+     "Espinafres em Folha Congelados",
+     "0.4 Kg",
+     0.75,
+     1.88,
+     "kg"
+    ],
+    [
+     "Bacalhau com Espinafres e Queijo de Cabra Congelado",
+     "0.7 Kg",
+     11.99,
+     17.13,
+     "kg"
+    ],
+    [
+     "Crepes de Ricotta e Espinafres",
+     "0.65 Kg",
+     14.99,
+     23.06,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Legumes para sopa": {
+  "continente": {
+   "cost": 6.98,
+   "used": [
+    [
+     "Sopa Legumes com Massa Iglo",
+     "emb. 470 gr",
+     2.49,
+     5.53,
+     "kg"
+    ],
+    [
+     "Sopa de Legumes Iglo",
+     "emb. 750 gr",
+     2.99,
+     3.99,
+     "kg"
+    ],
+    [
+     "Sopa de Abóbora e Cenoura Iglo",
+     "emb. 600 gr",
+     3.99,
+     6.65,
+     "kg"
+    ],
+    [
+     "Sopa de Ervilhas e Curgete Iglo",
+     "emb. 600 gr",
+     3.99,
+     6.65,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Brócolos congelados": {
+  "continente": {
+   "cost": 5.62,
+   "used": [
+    [
+     "Brócolos Bonduelle",
+     "emb. 400 gr",
+     2.59,
+     6.48,
+     "kg"
+    ],
+    [
+     "Brócolos Iglo",
+     "emb. 533 gr",
+     3.99,
+     7.49,
+     "kg"
+    ],
+    [
+     "Gratinado de Brócolos e Couve-flor Continente Seleção",
+     "emb. 400 gr",
+     3.89,
+     7.78,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.54,
+   "used": [
+    [
+     "Brócolos Congelados",
+     "0.4 Kg",
+     0.94,
+     2.35,
+     "kg"
+    ],
+    [
+     "Veggie Rice de Couve-Flor e Brócolos",
+     "0.45 Kg",
+     1.99,
+     4.42,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Frutos vermelhos": {
+  "continente": {
+   "cost": 1.84,
+   "used": [
+    [
+     "Frutos Vermelhos Continente",
+     "emb. 650 gr",
+     3.99,
+     6.14,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Edamame": {
+  "continente": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Edamame Descascado Continente",
+     "emb. 400 gr",
+     1.99,
+     4.98,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Água": {
+  "continente": {
+   "cost": 2.58,
+   "used": [
+    [
+     "Água sem Gás Garrafão Continente",
+     "emb. 6 lt",
+     0.96,
+     0.16,
+     "lt"
+    ],
+    [
+     "Água sem Gás Continente",
+     "emb. 6 x 1,5 lt",
+     1.92,
+     0.21,
+     "lt"
+    ],
+    [
+     "Água sem Gás Garrafão Caldas de Penacova",
+     "emb. 5 lt",
+     1.08,
+     0.22,
+     "lt"
+    ],
+    [
+     "Água sem Gás Garrafão Fastio",
+     "emb. 6 lt",
+     1.59,
+     0.27,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.66,
+   "used": [
+    [
+     "Água sem Gás Garrafão",
+     "6 L",
+     0.96,
+     0.16,
+     "l"
+    ],
+    [
+     "Água sem Gás Garrafão",
+     "6 L",
+     1.59,
+     0.27,
+     "l"
+    ],
+    [
+     "Água sem Gás Garrafão",
+     "5.4 L",
+     1.83,
+     0.34,
+     "l"
+    ],
+    [
+     "Água sem Gás",
+     "0.5 L",
+     0.67,
+     1.34,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Água com gás": {
+  "continente": {
+   "cost": 2.29,
+   "used": [
+    [
+     "Água com Gás Pedras Salgadas",
+     "emb. 4 x 25 cl",
+     1.99,
+     null,
+     ""
+    ],
+    [
+     "Água com Gás Tangerina Pedras Salgadas",
+     "emb. 4 x 25 cl",
+     2.29,
+     null,
+     ""
+    ],
+    [
+     "Água com Gás Maracujá Pedras Salgadas",
+     "emb. 4 x 25 cl",
+     2.29,
+     null,
+     ""
+    ],
+    [
+     "Água com Gás Continente",
+     "emb. 6 x 1,5 lt",
+     2.94,
+     0.33,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.15,
+   "used": [
+    [
+     "Água com Gás",
+     "0.25 L",
+     0.45,
+     1.8,
+     "l"
+    ],
+    [
+     "Água com Gás",
+     "0.5 L",
+     0.9,
+     1.8,
+     "l"
+    ],
+    [
+     "Água com Gás Pack 6",
+     "6 x0.25 L",
+     1.39,
+     0.93,
+     "l"
+    ],
+    [
+     "Água com Gás",
+     "0.75 L",
+     1.99,
+     2.65,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Sumo de laranja": {
+  "continente": {
+   "cost": 3.79,
+   "used": [
+    [
+     "Sumo 100% Laranja Continente Equilíbrio",
+     "emb. 1,5 lt",
+     1.99,
+     1.33,
+     "lt"
+    ],
+    [
+     "Sumo 100% Laranja Espremida com Polpa Continente Equilíbrio",
+     "emb. 2 lt",
+     3.59,
+     1.8,
+     "lt"
+    ],
+    [
+     "Sumo 100% Laranja Compal 100% Fruta",
+     "emb. 1 lt",
+     1.99,
+     null,
+     ""
+    ],
+    [
+     "Sumo 100% Laranja Continente Equilíbrio",
+     "emb. 6 x 20 cl",
+     2.39,
+     1.99,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Vinho": {
+  "continente": {
+   "cost": 4.14,
+   "used": [
+    [
+     "Vinhas de Monsaraz Alentejo Vinho Tinto",
+     "garrafa 75 cl",
+     1.99,
+     2.65,
+     "lt"
+    ],
+    [
+     "Cancellus Premium Douro Vinho Tinto",
+     "garrafa 75 cl",
+     3.99,
+     5.32,
+     "lt"
+    ],
+    [
+     "Cantarinha Vinho Tinto",
+     "Bag in Box 3 lt",
+     4.29,
+     1.43,
+     "lt"
+    ],
+    [
+     "Vinha Do Pastor Alentejano Vinho Tinto",
+     "garrafa 75 cl",
+     6.09,
+     8.12,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.49,
+   "used": [
+    [
+     "Vinho Tinto Alentejo Abelharuco",
+     "0.75 L",
+     2.99,
+     3.99,
+     "l"
+    ],
+    [
+     "Vinho Tinto Alentejo Arrabio",
+     "0.75 L",
+     2.99,
+     3.99,
+     "l"
+    ],
+    [
+     "Vinho Tinto Alentejo EA",
+     "0.75 L",
+     3.99,
+     5.32,
+     "l"
+    ],
+    [
+     "Vinho Tinto Alentejo Monte Velho",
+     "0.75 L",
+     3.99,
+     5.32,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Detergente da loiça": {
+  "continente": {
+   "cost": 1.32,
+   "used": [
+    [
+     "Detergente Manual Loiça Limão Continente",
+     "emb. 1 lt",
+     0.99,
+     null,
+     ""
+    ],
+    [
+     "Detergente Manual Loiça Clássico Continente",
+     "emb. 1 lt",
+     0.99,
+     null,
+     ""
+    ],
+    [
+     "Detergente Manual Loiça Power+ Limão Continente",
+     "emb. 2 lt",
+     1.65,
+     0.83,
+     "lt"
+    ],
+    [
+     "Detergente Manual Loiça Power+ Maçã Continente",
+     "emb. 2 lt",
+     1.65,
+     0.83,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.09,
+   "used": [
+    [
+     "Detergente Loiça Manual Clássico",
+     "1 L",
+     0.99,
+     0.99,
+     "l"
+    ],
+    [
+     "Detergente Loiça Manual Limão",
+     "1 L",
+     0.99,
+     0.99,
+     "l"
+    ],
+    [
+     "Detergente Loiça Manual Limão",
+     "1.5 L",
+     1.19,
+     0.79,
+     "l"
+    ],
+    [
+     "Detergente Loiça Manual Clássico",
+     "1 Un",
+     1.89,
+     1.89,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Pastilhas da máquina": {
+  "continente": {
+   "cost": 4.49,
+   "used": [
+    [
+     "Detergente Máquina Loiça Pastilhas Clássicas Continente",
+     "60 doses",
+     3.89,
+     0.06,
+     "un"
+    ],
+    [
+     "Detergente Máquina Loiça Pastilhas Power+ Continente",
+     "emb. 30 un",
+     3.99,
+     0.13,
+     "un"
+    ],
+    [
+     "Detergente Máquina Loiça Pastilhas All in One Continente",
+     "emb. 50 un",
+     4.99,
+     0.1,
+     "un"
+    ],
+    [
+     "Detergente Máquina Loiça Pastilhas Quantum Finish",
+     "30 doses",
+     6.99,
+     0.23,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Detergente da roupa": {
+  "continente": {
+   "cost": 4.44,
+   "used": [
+    [
+     "Detergente Máquina Roupa Líquido Colónia Continente",
+     "emb. 46 doses",
+     3.5,
+     null,
+     ""
+    ],
+    [
+     "Detergente Máquina Roupa Delicada Líquido Continente",
+     "100 doses",
+     3.89,
+     null,
+     ""
+    ],
+    [
+     "Detergente Máquina Roupa Líquido Rosa Soflan",
+     "28 doses",
+     4.99,
+     null,
+     ""
+    ],
+    [
+     "Detergente Máquina Roupa Líquido Escuro Soflan",
+     "28 doses",
+     4.99,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 9.48,
+   "used": [
+    [
+     "Detergente Máquina Roupa Líquido Baby",
+     "21 Dos",
+     3.99,
+     0.19,
+     "dos"
+    ],
+    [
+     "Detergente Máquina Roupa Líquido Baby",
+     "56 Dos",
+     8.99,
+     0.16,
+     "dos"
+    ],
+    [
+     "Detergente Máquina Roupa Líquido Sensitive",
+     "56 Dos",
+     9.98,
+     0.18,
+     "dos"
+    ],
+    [
+     "Detergente Máquina Roupa Líquido",
+     "96 Dos",
+     9.99,
+     0.1,
+     "dos"
+    ]
+   ]
+  }
+ },
+ "Papel de cozinha": {
+  "continente": {
+   "cost": 1.72,
+   "used": [
+    [
+     "Rolo de Cozinha 2 Folhas Compacto Continente",
+     "2 rolos = 4 rolos",
+     1.09,
+     0.55,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha 2 Folhas Continente",
+     "2 rolos = 6 rolos",
+     1.59,
+     0.8,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha Clássico Continente",
+     "4 rolos",
+     1.85,
+     0.46,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha Pack Familiar Continente",
+     "4 rolos = 8 rolos",
+     2.19,
+     0.55,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.49,
+   "used": [
+    [
+     "Rolo de Cozinha 2 Folhas Compacto 2=4 Rolos",
+     "2 Un",
+     0.99,
+     0.5,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha Max-Absorption Extra XXL",
+     "1 Un",
+     1.19,
+     1.19,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha Max-Absorption XXL Decorado",
+     "2 Un",
+     1.79,
+     0.9,
+     "un"
+    ],
+    [
+     "Rolo de Cozinha 2 Folhas - 4 un",
+     "4 Un",
+     1.85,
+     0.46,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Sacos do lixo": {
+  "continente": {
+   "cost": 1.57,
+   "used": [
+    [
+     "Sacos Lixo Fecho Fácil 100 lt Continente",
+     "emb. 10 un",
+     1.45,
+     0.15,
+     "un"
+    ],
+    [
+     "Sacos Lixo Fecho Fácil 50 lt Continente",
+     "emb. 15 un",
+     1.49,
+     0.1,
+     "un"
+    ],
+    [
+     "Sacos Lixo Fecho Fácil 20 lt Continente",
+     "emb. 30 un",
+     1.65,
+     0.06,
+     "un"
+    ],
+    [
+     "Sacos Lixo Fecho Fácil 30 lt Continente",
+     "emb. 40 un",
+     2.29,
+     0.06,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.44,
+   "used": [
+    [
+     "Sacos do Lixo Lavanda com Fecho Fácil 20L",
+     "15 Un",
+     1.29,
+     0.09,
+     "un"
+    ],
+    [
+     "Sacos de Lixo com Atilho 100L",
+     "10 Un",
+     1.39,
+     0.14,
+     "un"
+    ],
+    [
+     "Sacos do Lixo Lavanda Fecho Fácil 30L",
+     "20 Un",
+     1.49,
+     0.07,
+     "un"
+    ],
+    [
+     "Saco do Lixo para Sanitário 5L",
+     "1 Un",
+     1.59,
+     1.59,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Esponjas": {
+  "continente": {
+   "cost": 1.09,
+   "used": [
+    [
+     "Pano Esponja Cozinha Continente",
+     "3 un",
+     0.69,
+     0.23,
+     "un"
+    ],
+    [
+     "Pano Esponja Cozinha Continente",
+     "5 un",
+     0.99,
+     0.2,
+     "un"
+    ],
+    [
+     "Esponja Cozinha Natsil",
+     "emb. 1 un",
+     1.19,
+     null,
+     ""
+    ],
+    [
+     "Dispensador Porta Panos e Esponja Kasa",
+     "1 un",
+     6.0,
+     null,
+     ""
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 0.69,
+   "used": [
+    [
+     "Esfregão Esponja Salva Unhas 3un",
+     "3 Un",
+     0.45,
+     0.15,
+     "un"
+    ],
+    [
+     "Esponja Mágica",
+     "1 Un",
+     0.69,
+     0.69,
+     "un"
+    ],
+    [
+     "Pano Esponja 3un",
+     "3 Un",
+     0.69,
+     0.23,
+     "un"
+    ],
+    [
+     "Esponja Puff",
+     "1 Un",
+     0.99,
+     0.99,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Multiusos": {
+  "continente": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Multiusos com Lixívia Spray Power+ Continente",
+     "emb. 750 ml",
+     1.59,
+     2.12,
+     "lt"
+    ],
+    [
+     "Multiusos Spray Sonasol",
+     "emb. 500 ml",
+     1.99,
+     3.98,
+     "lt"
+    ],
+    [
+     "Mousse Spray Multiusos Ajax",
+     "emb. 500 ml",
+     1.99,
+     3.98,
+     "lt"
+    ],
+    [
+     "Multiusos com Vinagre Spray Power+ Continente",
+     "emb. 750 ml",
+     1.99,
+     2.65,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.64,
+   "used": [
+    [
+     "Spray Multiusos Perfumado",
+     "1 L",
+     1.24,
+     1.24,
+     "l"
+    ],
+    [
+     "Spray Multiusos Colónia Lima",
+     "0.75 L",
+     1.49,
+     1.99,
+     "l"
+    ],
+    [
+     "Spray Multiusos com Lixívia",
+     "1 L",
+     1.79,
+     1.79,
+     "l"
+    ],
+    [
+     "Spray Desinfetante Multiusos",
+     "0.5 L",
+     1.99,
+     3.98,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Papel higiénico": {
+  "continente": {
+   "cost": 2.64,
+   "used": [
+    [
+     "Papel Higiénico Suave Compacto 2 Folhas Continente",
+     "emb. 6 rolos = 12 rolos",
+     2.39,
+     0.4,
+     "un"
+    ],
+    [
+     "Papel Higiénico 2 Folhas Suave Continente",
+     "emb. 12 rolos",
+     2.59,
+     0.22,
+     "un"
+    ],
+    [
+     "Papel Higiénico Mega3 Foxy",
+     "emb. 4 rolos = 12 rolos",
+     2.69,
+     0.67,
+     "un"
+    ],
+    [
+     "Papel Higiénico Super Compact Renova",
+     "emb. 4 rolos = 12 rolos",
+     2.69,
+     0.67,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.39,
+   "used": [
+    [
+     "Papel Higiénico Super Compact 2 Folhas 4=12 Rolos",
+     "4 Ro",
+     2.29,
+     0.57,
+     "ro"
+    ],
+    [
+     "Papel Higiénico Compacto 6=12 Rolos",
+     "6 Un",
+     2.39,
+     0.4,
+     "un"
+    ],
+    [
+     "Papel Higiénico Reciclado 2 Folhas 12 Rolos",
+     "12 Un",
+     2.39,
+     0.2,
+     "un"
+    ],
+    [
+     "Papel Higiénico 2 Folhas 12 Rolos",
+     "12 Un",
+     2.59,
+     0.22,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Pasta de dentes": {
+  "continente": {
+   "cost": 1.19,
+   "used": [
+    [
+     "Pasta de Dentes Herbal Continente",
+     "emb. 100 ml",
+     1.05,
+     10.5,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes Whitening Continente",
+     "emb. 100 ml",
+     1.09,
+     10.9,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes Anti-Cáries Continente",
+     "emb. 125 ml",
+     1.29,
+     10.32,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes Carvão Continente",
+     "emb. 100 ml",
+     1.39,
+     13.9,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.74,
+   "used": [
+    [
+     "Pasta de Dentes Tripla Ação Sabor Menta",
+     "0.1 L",
+     2.14,
+     21.4,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Protetora Dentagard",
+     "0.075 L",
+     2.49,
+     33.2,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Branqueadora",
+     "0.075 L",
+     2.99,
+     39.87,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Pro-Expert Dentes Sensíveis",
+     "0.075 L",
+     2.99,
+     39.87,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Pasta de dentes infantil": {
+  "continente": {
+   "cost": 1.04,
+   "used": [
+    [
+     "Pasta de Dentes Infantil 2-6 Anos Continente",
+     "emb. 75 ml",
+     0.99,
+     13.2,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes Júnior +6 Anos Continente",
+     "emb. 75 ml",
+     0.99,
+     13.2,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes de Leite Criança Morango 2 a 6 Anos Continente",
+     "emb. 100 ml",
+     1.09,
+     10.9,
+     "lt"
+    ],
+    [
+     "Pasta de Dentes Criança Bluey 0 a 5 Anos Colgate",
+     "emb. 50 ml",
+     2.24,
+     44.8,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.67,
+   "used": [
+    [
+     "Pasta de Dentes Infantil +6 Anos",
+     "0.075 L",
+     0.89,
+     11.87,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Infantil +6 meses",
+     "0.1 L",
+     1.09,
+     10.9,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Infantil Sabor Frutas 0-5 Anos",
+     "0.05 L",
+     2.24,
+     44.8,
+     "l"
+    ],
+    [
+     "Pasta de Dentes Infantil Morango 0-5 anos",
+     "0.05 L",
+     2.89,
+     57.8,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Gel de banho": {
+  "continente": {
+   "cost": 1.34,
+   "used": [
+    [
+     "Gel de Banho Multifrutos MYLABEL",
+     "emb. 1 lt",
+     1.05,
+     null,
+     ""
+    ],
+    [
+     "Gel de Banho Aveia MYLABEL",
+     "emb. 1 lt",
+     1.19,
+     null,
+     ""
+    ],
+    [
+     "Gel de Banho Cremoso MYLABEL",
+     "emb. 750 ml",
+     1.49,
+     1.99,
+     "lt"
+    ],
+    [
+     "Gel de Banho Monoi MYLABEL",
+     "emb. 750 ml",
+     1.49,
+     1.99,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.77,
+   "used": [
+    [
+     "Gel de Banho Frutado",
+     "1 L",
+     0.99,
+     0.99,
+     "l"
+    ],
+    [
+     "Gel de Banho Hibiscus",
+     "0.5 L",
+     1.69,
+     3.38,
+     "l"
+    ],
+    [
+     "Gel de Banho Natura Suave",
+     "1 L",
+     1.84,
+     1.84,
+     "l"
+    ],
+    [
+     "Gel de Banho Mel e Coco",
+     "1 L",
+     1.84,
+     1.84,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Champô de criança": {
+  "continente": {
+   "cost": 3.99,
+   "used": [
+    [
+     "Champô Alperce Criança Garnier Ultra Suave",
+     "emb. 400 ml",
+     3.82,
+     9.55,
+     "lt"
+    ],
+    [
+     "Champô Não Arde nos Olhos Criança Continente do Bebé",
+     "emb. 500 ml",
+     3.99,
+     7.98,
+     "lt"
+    ],
+    [
+     "Champô Suave Bebé Johnsons Baby",
+     "emb. 300 ml",
+     3.99,
+     13.3,
+     "lt"
+    ],
+    [
+     "Champô Gotas de Brilho Criança Johnsons Baby",
+     "emb. 500 ml",
+     4.49,
+     8.98,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.99,
+   "used": [
+    [
+     "Champô de Camomila",
+     "0.5 L",
+     1.99,
+     3.98,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Toalhitas": {
+  "continente": {
+   "cost": 1.12,
+   "used": [
+    [
+     "Toalhitas Bebé Azul Sempre Limpo Dodot",
+     "emb. 52 un",
+     0.99,
+     0.02,
+     "un"
+    ],
+    [
+     "Toalhitas Bebé Perfumadas Continente do Bebé",
+     "emb. 80 un",
+     1.05,
+     0.01,
+     "un"
+    ],
+    [
+     "Toalhitas Bebé Hidratação Continente do Bebé",
+     "emb. 72 un",
+     1.19,
+     0.02,
+     "un"
+    ],
+    [
+     "Toalhitas Bebé 99% Água Continente do Bebé",
+     "emb. 60 un",
+     1.39,
+     0.02,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 4.34,
+   "used": [
+    [
+     "Toalhitas Bebé Pack",
+     "288 Un",
+     3.59,
+     0.01,
+     "un"
+    ],
+    [
+     "Toalhitas Bebé 99% Água e Biodegradáveis",
+     "192 Un",
+     3.99,
+     0.02,
+     "un"
+    ],
+    [
+     "Toalhitas Dodot Pure Aqua Pack Poupança",
+     "144 Un",
+     4.69,
+     0.03,
+     "un"
+    ],
+    [
+     "Toalhitas Dodot Azul Pack 25% Grátis",
+     "384 Un",
+     5.84,
+     0.02,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Lenços de papel": {
+  "continente": {
+   "cost": 1.17,
+   "used": [
+    [
+     "Lenços Faciais Continente",
+     "emb. 60 un",
+     0.89,
+     0.01,
+     "un"
+    ],
+    [
+     "Lenços de Bolso Extra Suaves Mini 4 Folhas Continente",
+     "emb. 10 un",
+     1.15,
+     0.12,
+     "un"
+    ],
+    [
+     "Lenços Faciais Continente",
+     "emb. 200 un",
+     1.19,
+     0.01,
+     "un"
+    ],
+    [
+     "Lenços de Bolso Extra Suave Mentol 4 Folhas Continente",
+     "emb. 10 un",
+     1.65,
+     0.17,
+     "un"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.04,
+   "used": [
+    [
+     "Lenços de Bolso Mentol Pack 6",
+     "6 x6 Un",
+     0.84,
+     0.02,
+     "un"
+    ],
+    [
+     "Lenços de Bolso Kids Pack 6",
+     "6 x6 Un",
+     0.89,
+     0.02,
+     "un"
+    ],
+    [
+     "Lenços de Bolso 3 Folhas Compactos Pack 10",
+     "10 x10 Un",
+     1.19,
+     0.01,
+     "un"
+    ],
+    [
+     "Lenços Faciais",
+     "200 Un",
+     1.19,
+     0.01,
+     "un"
+    ]
+   ]
+  }
+ },
+ "Coentros ou salsa": {
+  "continente": {
+   "cost": 1.04,
+   "used": [
+    [
+     "Coentros Natura Frescos Vitacress",
+     "emb. 30 gr",
+     0.98,
+     32.67,
+     "kg"
+    ],
+    [
+     "Coentros Frescos Continente",
+     "emb. 50 gr",
+     0.99,
+     19.8,
+     "kg"
+    ],
+    [
+     "Coentros Lavados Frescos Vitacress",
+     "emb. 30 gr",
+     1.09,
+     36.33,
+     "kg"
+    ],
+    [
+     "Coentros Frescos Continente",
+     "emb. 100 g",
+     1.69,
+     16.9,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.72,
+   "used": [
+    [
+     "Coentros em Folha",
+     "0.007 Kg",
+     0.69,
+     98.57,
+     "kg"
+    ],
+    [
+     "Coentros Embalados",
+     "0.05 Kg",
+     0.99,
+     19.8,
+     "kg"
+    ],
+    [
+     "Maionese com Coentros e Alho",
+     "0.25 L",
+     2.45,
+     9.8,
+     "l"
+    ],
+    [
+     "Lombinho de Porco com Camarão e Coentros",
+     "1.6 Kg",
+     18.99,
+     11.87,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Morangos ou uvas": {
+  "continente": {
+   "cost": 4.34,
+   "used": [
+    [
+     "Morango Sem Resíduos de Pesticidas Candela",
+     "emb. 400 gr",
+     2.49,
+     6.23,
+     "kg"
+    ],
+    [
+     "Mochi de Morango Niji",
+     "emb. 130 gr (2 un)",
+     3.69,
+     56.77,
+     "kg"
+    ],
+    [
+     "Morango Premium Continente",
+     "emb. 400 gr",
+     4.99,
+     12.48,
+     "kg"
+    ],
+    [
+     "Pérolas de Morango Spherika",
+     "emb. 55 g",
+     5.79,
+     115.8,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 5.99,
+   "used": [
+    [
+     "Morango Embalado",
+     "0.5 Kg",
+     5.99,
+     11.98,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Tortilhas (wraps)": {
+  "continente": {
+   "cost": 1.49,
+   "used": [
+    [
+     "Tortilhas de Trigo Fajita Continente",
+     "emb. 320 gr",
+     1.09,
+     3.41,
+     "kg"
+    ],
+    [
+     "Tortilhas de Trigo Integral Continente",
+     "emb. 320 gr",
+     1.39,
+     4.34,
+     "kg"
+    ],
+    [
+     "Wrap de Trigo Continente",
+     "emb. 370 gr",
+     1.59,
+     4.3,
+     "kg"
+    ],
+    [
+     "Wrap Bimbo",
+     "emb. 240 gr (6 un)",
+     1.99,
+     8.29,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.72,
+   "used": [
+    [
+     "Tortilhas Wrap",
+     "0.32 Un",
+     1.09,
+     3.41,
+     "un"
+    ],
+    [
+     "Tortilhas Mexicanas de Trigo",
+     "0.244 Kg",
+     2.35,
+     9.63,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Tostas": {
+  "continente": {
+   "cost": 1.29,
+   "used": [
+    [
+     "Tostas de Trigo Integrais Continente Equilíbrio",
+     "2 un x 112.5 (225 gr)",
+     0.99,
+     4.4,
+     "kg"
+    ],
+    [
+     "Tostas Suecas Integrais Continente Equilíbrio",
+     "emb. 225gr",
+     1.28,
+     5.69,
+     "kg"
+    ],
+    [
+     "Tostas Extra Finas Integrais Continente Equilíbrio",
+     "emb. 100 gr",
+     1.29,
+     12.9,
+     "kg"
+    ],
+    [
+     "Mini Tostas Integrais Bimbo",
+     "emb. 100 gr",
+     1.49,
+     14.9,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.28,
+   "used": [
+    [
+     "Tostas Suecas Integrais",
+     "0.225 Kg",
+     1.28,
+     5.69,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Camarão congelado": {
+  "continente": {
+   "cost": 3.4,
+   "used": [
+    [
+     "Camarão Vannamei 60/80 Congelado",
+     "Quant. Mínima = 400 gr (10 un)",
+     5.79,
+     null,
+     ""
+    ],
+    [
+     "Camarão Vannamei 20/30 Congelado",
+     "Quant. Mínima = 500 gr (10 un)",
+     7.99,
+     0.4,
+     "un"
+    ],
+    [
+     "Camarão Black Tiger 20/30 Congelado",
+     "Quant. Mínima = 500 gr (10 un)",
+     8.99,
+     null,
+     ""
+    ],
+    [
+     "Miolo de Camarão Selvagem 80/100 Congelado Pack Poupança Continente",
+     "emb. 500 gr",
+     6.19,
+     12.38,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.65,
+   "used": [
+    [
+     "Rissóis de Camarão Congelados",
+     "0.5 Kg",
+     2.19,
+     4.38,
+     "kg"
+    ],
+    [
+     "Camarão 60/80 Vannamei Congelado",
+     "0.5 Kg",
+     5.79,
+     null,
+     ""
+    ],
+    [
+     "Rissóis de Camarão Pré-Fritos Congelados",
+     "0.4 Kg",
+     2.99,
+     7.48,
+     "kg"
+    ],
+    [
+     "Camarão 20/30 Vannamei Congelado",
+     "0.5 Kg",
+     7.99,
+     null,
+     ""
+    ]
+   ]
+  }
+ },
+ "Tempeh ou seitan": {
+  "continente": {
+   "cost": 3.99,
+   "used": [
+    [
+     "Tempeh Refrigerado Biológico Seara",
+     "emb. 250 gr",
+     3.99,
+     15.96,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Hambúrgueres de tofu ou leguminosas": {
+  "continente": {
+   "cost": 3.49,
+   "used": [
+    [
+     "Hambúrguer de Cogumelos Veg In",
+     "emb. 160 gr (2 un)",
+     3.49,
+     21.81,
+     "kg"
+    ],
+    [
+     "Hambúrguer de Espinafres Veg In",
+     "emb. 160 gr (2 un)",
+     3.49,
+     21.81,
+     "kg"
+    ],
+    [
+     "Hambúrguer de Caril Veg In",
+     "emb. 160 gr (2 un)",
+     3.49,
+     21.81,
+     "kg"
+    ],
+    [
+     "Hambúrguer Abóbora Veg In",
+     "emb. 160 gr (2 un)",
+     3.49,
+     21.81,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Natas": {
+  "continente": {
+   "cost": 1.73,
+   "used": [
+    [
+     "Natas UHT para Culinária Continente",
+     "emb. 200 ml",
+     0.79,
+     3.95,
+     "lt"
+    ],
+    [
+     "Natas para Culinária Leve Continente",
+     "emb. 200 ml",
+     0.84,
+     4.2,
+     "lt"
+    ],
+    [
+     "Natas para Culinária Mimosa",
+     "emb. 200 ml",
+     0.89,
+     4.45,
+     "lt"
+    ],
+    [
+     "Natas para Culinária sem Lactose  Continente",
+     "emb. 200 ml",
+     0.89,
+     4.45,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.73,
+   "used": [
+    [
+     "Natas UHT para Culinária",
+     "0.2 L",
+     0.79,
+     3.95,
+     "l"
+    ],
+    [
+     "Natas UHT Light para Culinária",
+     "0.2 L",
+     0.84,
+     4.2,
+     "l"
+    ],
+    [
+     "Natas UHT para Culinária",
+     "0.2 L",
+     0.89,
+     4.45,
+     "l"
+    ],
+    [
+     "Natas para Culinária sem Lactose",
+     "0.2 L",
+     1.09,
+     5.45,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Molho de soja": {
+  "continente": {
+   "cost": 1.62,
+   "used": [
+    [
+     "Molho de Soja Continente",
+     "emb. 200 ml",
+     0.99,
+     4.95,
+     "lt"
+    ],
+    [
+     "Molho de Soja Paladin",
+     "emb. 200 ml",
+     1.25,
+     6.25,
+     "lt"
+    ],
+    [
+     "Molho de Soja sem Glúten Continente",
+     "emb. 200 ml",
+     1.99,
+     9.95,
+     "lt"
+    ],
+    [
+     "Molho de Soja para Sushi Miyata",
+     "emb. 150 ml",
+     2.19,
+     14.6,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 3.29,
+   "used": [
+    [
+     "Molho de Soja",
+     "0.2 L",
+     0.99,
+     4.95,
+     "l"
+    ],
+    [
+     "Molho de Soja",
+     "0.2 L",
+     1.79,
+     8.95,
+     "l"
+    ],
+    [
+     "Molho de Soja",
+     "0.15 L",
+     4.79,
+     31.93,
+     "l"
+    ],
+    [
+     "Molho de Soja com Teor Reduzido de Sal",
+     "0.15 L",
+     4.79,
+     31.93,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Farinha": {
+  "continente": {
+   "cost": 3.38,
+   "used": [
+    [
+     "Farinha de Trigo Branca Seara",
+     "emb. 500 gr",
+     1.69,
+     3.38,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": null
+ },
+ "Sal": {
+  "continente": {
+   "cost": 0.55,
+   "used": [
+    [
+     "Sal Marinho Grosso Ibersal",
+     "emb. 1 kg",
+     0.25,
+     null,
+     ""
+    ],
+    [
+     "Sal Marinho Grosso Vatel",
+     "emb. 1 kg",
+     0.54,
+     null,
+     ""
+    ],
+    [
+     "Sal Marinho Iodado Continente",
+     "emb. 1 kg",
+     0.55,
+     null,
+     ""
+    ],
+    [
+     "Sal Marinho Fino Ibersal",
+     "emb. 250 gr",
+     0.64,
+     2.56,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 1.24,
+   "used": [
+    [
+     "Sal Marinho Tradicional Grosso",
+     "1 Kg",
+     0.95,
+     0.95,
+     "kg"
+    ],
+    [
+     "Sal Marinho Grosso Iodado",
+     "1 Kg",
+     1.09,
+     1.09,
+     "kg"
+    ],
+    [
+     "Sal Marinho Moinho em Frasco",
+     "0.1 Kg",
+     1.39,
+     13.9,
+     "kg"
+    ],
+    [
+     "Snacks Sunbites com Sal Marinho",
+     "0.095 Kg",
+     1.39,
+     14.63,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Especiarias (ver o que falta)": {
+  "continente": {
+   "cost": 0.74,
+   "used": [
+    [
+     "Orégãos Folha em Saqueta Continente",
+     "emb. 10 gr",
+     0.49,
+     49.0,
+     "kg"
+    ],
+    [
+     "Orégãos Folha em Frasco Continente",
+     "emb. 11 gr",
+     0.59,
+     53.64,
+     "kg"
+    ],
+    [
+     "Orégãos Folha em Saqueta Margão",
+     "emb. 8 gr",
+     0.89,
+     111.25,
+     "kg"
+    ],
+    [
+     "Tomate em Pedaços com Manjericão e Orégãos Continente",
+     "emb. 380 gr",
+     0.99,
+     2.61,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 0.99,
+   "used": [
+    [
+     "Orégãos Folha em Frasco",
+     "0.011 Kg",
+     0.69,
+     62.73,
+     "kg"
+    ],
+    [
+     "Tomate em Pedaços com Oregãos e Manjericão",
+     "0.39 Kg",
+     0.99,
+     2.54,
+     "kg"
+    ],
+    [
+     "Passata de Tomate com Manjericão e Orégãos",
+     "0.21 Kg",
+     0.99,
+     4.71,
+     "kg"
+    ],
+    [
+     "Orégãos Folha Saqueta",
+     "0.008 Kg",
+     1.14,
+     142.5,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Pipocas para micro-ondas": {
+  "continente": {
+   "cost": 1.47,
+   "used": [
+    [
+     "Pipocas Salgadas Micro-ondas Continente",
+     "emb. 3 x 90 gr",
+     1.35,
+     5.0,
+     "kg"
+    ],
+    [
+     "Pipocas Doces Micro-ondas Continente",
+     "emb. 3 x 90 gr",
+     1.35,
+     5.0,
+     "kg"
+    ],
+    [
+     "Pipocas Micro-ondas Continente Equilíbrio",
+     "emb. 3 x 75 gr",
+     1.59,
+     7.07,
+     "kg"
+    ],
+    [
+     "Pipocas Doces Caramelo Micro-ondas Popz",
+     "emb. 3 x 90 gr",
+     2.99,
+     11.07,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 0.82,
+   "used": [
+    [
+     "Pipocas Doces para Micro-Ondas",
+     "0.09 Kg",
+     0.45,
+     5.0,
+     "kg"
+    ],
+    [
+     "Pipocas Salgadas para Micro-ondas ",
+     "0.27 Kg",
+     1.19,
+     4.41,
+     "kg"
+    ]
+   ]
+  }
+ },
+ "Gelado": {
+  "continente": {
+   "cost": 2.79,
+   "used": [
+    [
+     "Gelado Exotic Freezy Continente",
+     "emb. 360 ml (6 un)",
+     2.49,
+     8.83,
+     "kg"
+    ],
+    [
+     "Gelado Tropical Fresh Continente",
+     "emb. 340 ml (6 un)",
+     2.59,
+     7.62,
+     "lt"
+    ],
+    [
+     "Gelado Rol Olá",
+     "emb. 360 ml (4 un)",
+     2.99,
+     8.31,
+     "lt"
+    ],
+    [
+     "Gelado Sorvete de Framboesa Gelataria Continente",
+     "emb. 450 ml",
+     3.99,
+     8.87,
+     "lt"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.89,
+   "used": [
+    [
+     "Gelado Fruit Mix",
+     "0.34 L",
+     2.59,
+     7.62,
+     "l"
+    ],
+    [
+     "Gelado 3 Sabores",
+     "1 L",
+     2.79,
+     2.79,
+     "l"
+    ],
+    [
+     "Gelados Mini Majestic Mix",
+     "0.48 L",
+     2.99,
+     6.23,
+     "l"
+    ],
+    [
+     "Gelado Peanut Butter Cup",
+     "0.5 L",
+     3.45,
+     6.9,
+     "l"
+    ]
+   ]
+  }
+ },
+ "Mel ou compota": {
+  "continente": {
+   "cost": 3.59,
+   "used": [
+    [
+     "Mel Flores Continente",
+     "emb. 500 gr",
+     3.09,
+     6.18,
+     "kg"
+    ],
+    [
+     "Mel Montanha Continente Seleção",
+     "emb. 300 gr",
+     3.29,
+     10.97,
+     "kg"
+    ],
+    [
+     "Mel Flores de Laranjeira do Algarve Serramel",
+     "emb. 300 gr",
+     3.89,
+     12.97,
+     "kg"
+    ],
+    [
+     "Mel Multifloral Abeelha",
+     "emb. 250 gr",
+     4.48,
+     17.92,
+     "kg"
+    ]
+   ]
+  },
+  "pingodoce": {
+   "cost": 2.62,
+   "used": [
+    [
+     "Nestum de Mel",
+     "0.3 Kg",
+     2.09,
+     6.97,
+     "kg"
+    ],
+    [
+     "Nestum de Mel Zero Açúcar",
+     "0.25 Kg",
+     2.24,
+     8.96,
+     "kg"
+    ],
+    [
+     "Mel em Frasco",
+     "0.5 Kg",
+     2.99,
+     5.98,
+     "kg"
+    ],
+    [
+     "Mel Top Down",
+     "0.45 Kg",
+     3.14,
+     6.98,
+     "kg"
+    ]
+   ]
+  }
+ }
+}

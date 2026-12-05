@@ -69,7 +69,13 @@ li.done .ck span{background:var(--green2)}
 li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .nm{flex:1;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
 li.done .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--tom)}
-.who{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.who{font-size:12px;color:var(--green2);background:var(--chip);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.pr{display:block;font-size:13px;color:var(--mute)}
+li.done .pr{text-decoration:none}
+.tot{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.tot b{font:400 clamp(28px,6vw,38px)/1 "Young Serif",Georgia,serif;color:#fff;white-space:nowrap}
+.tot span{font-size:14px;color:#d6e6da}
+.diet{margin:0 0 8px;font-size:15px;color:#d6e6da;max-width:60ch}
 .qty{flex:none;width:96px;border:1px solid transparent;border-radius:8px;background:none;text-align:right;padding:6px 8px;font-size:16px;color:var(--mute)}
 .qty:hover,.qty:focus{border-color:var(--line);background:var(--bg);outline:none}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;border-radius:10px}
@@ -103,7 +109,9 @@ details.sug summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 <header>
   <div class="wrap">
     <h1>Lista de compras</h1>
+    <p class="diet">Proposta para 15 dias: o pai faz dieta anti-insulina e não come carne (só peixe e tofu); a mãe come de tudo e o miúdo quase tudo.</p>
     <div class="trip"><span id="tripTxt">Uma ida ao supermercado a cada 15 dias</span><button id="tripBtn" type="button">Fiz compras hoje</button></div>
+    <div class="tot"><b id="totA">—</b><span id="totS"></span></div>
     <div class="dict">
       <button class="mic" id="mic" type="button" aria-label="Ditar artigos" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
@@ -130,7 +138,8 @@ details.sug summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
     <button class="btn" id="finish" type="button">Terminar compras</button>
     <button class="btn alt" id="reset" type="button">Recomeçar com a lista base</button>
   </div>
-  <p class="foot" id="foot">Toque no nome ou no quadrado para pôr no carrinho. Toque na quantidade para a mudar.</p>
+  <p class="foot" id="foot">Toque no nome ou no quadrado para pôr no carrinho. Toque na quantidade para a mudar: o preço acompanha se usar a mesma unidade.</p>
+  <p class="foot">Preços médios consultados em continente.pt e pingodoce.pt a 5 de dezembro de 2026, para a quantidade indicada: média dos produtos mais baratos que correspondem a cada artigo, quase sempre de marca própria. As promoções e as marcas que escolherem mudam o valor final. Artigos que acrescentarem à mão ficam sem preço.</p>
 </main>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Desfazer</button></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
@@ -139,49 +148,133 @@ details.sug summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
 <script>
 {
 const CATS=[
- ["fru","Frutas e legumes","Para durar 15 dias: fruta em vários pontos de maturação; folhas e tomate na 1.ª semana, congelados na 2.ª."],
- ["pad","Padaria e cereais","Congele metade do pão logo ao chegar."],
+ ["fru","Frutas e legumes","Para durar 15 dias: fruta em vários pontos de maturação; folhas e tomate na 1.ª semana, congelados na 2.ª. Fruta inteira, não em sumo."],
+ ["pad","Padaria e cereais","Pão 100% integral ou de centeio; congele metade logo ao chegar."],
  ["pei","Peixe e tofu",""],
  ["car","Carne — mãe e filho","Divida em doses e congele o que for para a 2.ª semana."],
  ["lat","Laticínios e ovos",""],
- ["mer","Mercearia",""],
- ["lan","Lanches do miúdo",""],
+ ["mer","Mercearia","Integrais e leguminosas em vez de arroz e massa brancos."],
+ ["lan","Lanches do miúdo","Só para o miúdo: fora da dieta anti-insulina."],
  ["con","Congelados",""],
  ["beb","Bebidas",""],
  ["lim","Limpeza",""],
  ["hig","Higiene",""],
  ["out","Outros",""]];
 const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
-// [categoria, nome, quantidade, 1 = entra na lista base, 0 = só sugestão]
-const BASE=[
-["fru","Bananas","2 kg",1],["fru","Maçãs","2 kg",1],["fru","Laranjas","3 kg",1],["fru","Peras","1,5 kg",1],["fru","Kiwis","1 kg",1],["fru","Limões","6",1],
-["fru","Morangos ou uvas","1 cuvete",0],["fru","Abacates","3",0],
-["fru","Batatas","5 kg",1],["fru","Batata-doce","2 kg",1],["fru","Cebolas","2 kg",1],["fru","Alho","2 cabeças",1],["fru","Cenouras","2 kg",1],
-["fru","Tomate","1,5 kg",1],["fru","Alface ou rúcula","2 embalagens",1],["fru","Pepino","2",1],["fru","Pimentos","3",1],["fru","Courgettes","3",1],
-["fru","Brócolos","2",1],["fru","Abóbora","1",1],["fru","Espinafres frescos","1 embalagem",0],["fru","Coentros ou salsa","1 molho",0],
-["pad","Pão de forma integral","2",1],["pad","Pão para congelar","1 saco",1],["pad","Flocos de aveia","1 kg",1],["pad","Cereais do miúdo","1 caixa",1],
-["pad","Tortilhas (wraps)","1 embalagem",0],["pad","Tostas","1 embalagem",0],
-["pei","Tofu firme","4 blocos",1],["pei","Tofu fumado","2 blocos",1],["pei","Salmão (postas)","4",1],["pei","Pescada congelada","1 kg",1],
-["pei","Bacalhau demolhado congelado","1 kg",1],["pei","Douradas ou robalos (1.ª semana)","2",1],["pei","Atum em lata","6",1],["pei","Sardinhas em lata","4",1],
-["pei","Camarão congelado","1 embalagem",0],["pei","Douradinhos de peixe","1 embalagem",1],["pei","Tempeh ou seitan","1",0],["pei","Hambúrgueres de tofu ou leguminosas","1 embalagem",0],
-["car","Peito de frango","1 kg",1],["car","Carne picada de vaca","500 g",1],["car","Bifes de peru","600 g",1],["car","Fiambre de peru","2 embalagens",1],
-["car","Salsichas de frango","1 embalagem",0],["car","Lombo de porco","600 g",0],
-["lat","Leite meio-gordo","12 L",1],["lat","Iogurtes naturais","12",1],["lat","Iogurtes do miúdo","8",1],["lat","Ovos","2 dúzias",1],
-["lat","Queijo flamengo fatiado","2 embalagens",1],["lat","Queijo fresco","3",1],["lat","Manteiga","1",1],["lat","Mozzarella ralada","1",0],
-["lat","Bebida de aveia ou soja","4 L",0],["lat","Natas","2",0],
-["mer","Arroz","2 kg",1],["mer","Massa","3 embalagens",1],["mer","Massinhas para sopa","1",1],["mer","Grão-de-bico","3 frascos",1],
-["mer","Feijão","3 frascos",1],["mer","Lentilhas","1 kg",1],["mer","Polpa de tomate","3",1],["mer","Azeite","1 L",1],
-["mer","Molho de soja","1",0],["mer","Manteiga de amendoim","1",0],["mer","Mel ou compota","1",0],["mer","Frutos secos","500 g",1],
-["mer","Café","1",1],["mer","Chá","1 caixa",0],["mer","Farinha","1 kg",0],["mer","Especiarias (ver o que falta)","",0],["mer","Sal","1",0],
-["lan","Bolachas Maria ou integrais","2 pacotes",1],["lan","Pacotes de fruta (pouches)","6",1],["lan","Sumos 100% pequenos","6",1],
-["lan","Queijinhos","1 embalagem",1],["lan","Barras de cereais","1 caixa",0],["lan","Pipocas para micro-ondas","1",0],
-["con","Ervilhas","1 kg",1],["con","Espinafres congelados","1 embalagem",1],["con","Legumes para sopa","2 embalagens",1],
-["con","Brócolos congelados","1 embalagem",0],["con","Frutos vermelhos","1 embalagem",1],["con","Edamame","1 embalagem",0],["con","Gelado","1",0],
-["beb","Água","12 L",1],["beb","Sumo de laranja","2 L",0],["beb","Vinho","1 garrafa",0],
-["lim","Detergente da loiça","1",0],["lim","Pastilhas da máquina","1 embalagem",0],["lim","Detergente da roupa","1",0],["lim","Papel de cozinha","1 pack",1],
-["lim","Sacos do lixo","1 rolo",0],["lim","Esponjas","1 pack",0],["lim","Multiusos","1",0],
-["hig","Papel higiénico","1 pack",1],["hig","Pasta de dentes","1",0],["hig","Pasta de dentes infantil","1",0],["hig","Gel de banho","1",0],
-["hig","Champô de criança","1",0],["hig","Toalhitas","1 pack",0],["hig","Lenços de papel","1 pack",0]];
+// [categoria, nome, quantidade, 1 = lista base / 0 = sugestão, para quem]
+const BASE=[["fru", "Maçãs", "2 kg", 1],
+["fru", "Laranjas", "2 kg", 1],
+["fru", "Peras", "1,5 kg", 1],
+["fru", "Kiwis", "1 kg", 1],
+["fru", "Bananas", "1 kg", 1, "miúdo"],
+["fru", "Limões", "6", 1],
+["fru", "Abacates", "4", 1],
+["fru", "Morangos ou uvas", "1 cuvete", 0],
+["fru", "Batata-doce", "1,5 kg", 1],
+["fru", "Batatas", "2 kg", 1, "mãe e filho"],
+["fru", "Cebolas", "2 kg", 1],
+["fru", "Alho", "1 embalagem", 1],
+["fru", "Cenouras", "2 kg", 1],
+["fru", "Tomate", "1,5 kg", 1],
+["fru", "Alface ou rúcula", "2 embalagens", 1],
+["fru", "Espinafres frescos", "1 embalagem", 1],
+["fru", "Pepino", "2", 1],
+["fru", "Pimentos", "3", 1],
+["fru", "Courgettes", "3", 1],
+["fru", "Brócolos", "2", 1],
+["fru", "Couve-flor", "1", 1],
+["fru", "Cogumelos", "2 embalagens", 1],
+["fru", "Abóbora", "1", 1],
+["fru", "Coentros ou salsa", "1 molho", 0],
+["pad", "Pão de centeio ou integral 100%", "2", 1],
+["pad", "Pão integral para congelar", "1 saco", 1],
+["pad", "Flocos de aveia", "1 kg", 1],
+["pad", "Cereais do miúdo", "1 caixa", 1, "miúdo"],
+["pad", "Tortilhas (wraps)", "1 embalagem", 0],
+["pad", "Tostas", "1 embalagem", 0],
+["pei", "Tofu firme", "4 blocos", 1],
+["pei", "Tofu fumado", "2 blocos", 1],
+["pei", "Salmão (postas)", "4", 1],
+["pei", "Pescada congelada", "1 kg", 1],
+["pei", "Bacalhau demolhado congelado", "1 kg", 1],
+["pei", "Douradas ou robalos (1.ª semana)", "2", 1],
+["pei", "Atum em lata", "6", 1],
+["pei", "Sardinhas em lata", "4", 1],
+["pei", "Douradinhos de peixe", "1 embalagem", 1, "miúdo"],
+["pei", "Camarão congelado", "1 embalagem", 0],
+["pei", "Tempeh ou seitan", "1", 0],
+["pei", "Hambúrgueres de tofu ou leguminosas", "1 embalagem", 0],
+["car", "Peito de frango", "1 kg", 1],
+["car", "Carne picada de vaca", "500 g", 1],
+["car", "Bifes de peru", "600 g", 1],
+["car", "Fiambre de peru", "2 embalagens", 1],
+["car", "Salsichas de frango", "1 embalagem", 0],
+["car", "Lombo de porco", "600 g", 0],
+["lat", "Leite meio-gordo", "10 L", 1],
+["lat", "Iogurte grego natural sem açúcar", "12", 1],
+["lat", "Iogurtes do miúdo", "8", 1, "miúdo"],
+["lat", "Ovos", "3 dúzias", 1],
+["lat", "Queijo flamengo fatiado", "2 embalagens", 1],
+["lat", "Queijo fresco", "3", 1],
+["lat", "Manteiga", "1", 1],
+["lat", "Kefir natural", "2", 0],
+["lat", "Mozzarella ralada", "1", 0],
+["lat", "Bebida de soja sem açúcar", "4 L", 0],
+["lat", "Natas", "2", 0],
+["mer", "Arroz integral", "2 kg", 1],
+["mer", "Massa integral", "3 embalagens", 1],
+["mer", "Massinhas para sopa", "1", 1, "miúdo"],
+["mer", "Grão-de-bico", "3 frascos", 1],
+["mer", "Feijão", "3 frascos", 1],
+["mer", "Lentilhas", "1 kg", 1],
+["mer", "Quinoa", "500 g", 1],
+["mer", "Polpa de tomate", "3", 1],
+["mer", "Azeite", "1 L", 1],
+["mer", "Nozes e amêndoas", "500 g", 1],
+["mer", "Sementes de chia ou linhaça", "1", 1],
+["mer", "Manteiga de amendoim 100%", "1", 1],
+["mer", "Café", "1", 1],
+["mer", "Azeitonas", "1", 0],
+["mer", "Chá", "1 caixa", 0],
+["mer", "Canela", "1", 0],
+["mer", "Chocolate negro 85%", "1", 0],
+["mer", "Molho de soja", "1", 0],
+["mer", "Mel ou compota", "1", 0, "miúdo"],
+["mer", "Farinha", "1 kg", 0],
+["mer", "Sal", "1", 0],
+["mer", "Especiarias (ver o que falta)", "", 0],
+["lan", "Bolachas Maria ou integrais", "2 pacotes", 1, "miúdo"],
+["lan", "Pacotes de fruta (pouches)", "6", 1, "miúdo"],
+["lan", "Queijinhos", "1 embalagem", 1, "miúdo"],
+["lan", "Sumos 100% pequenos", "6", 0, "miúdo"],
+["lan", "Barras de cereais", "1 caixa", 0, "miúdo"],
+["lan", "Pipocas para micro-ondas", "1", 0],
+["con", "Ervilhas", "1 kg", 1],
+["con", "Espinafres congelados", "1 embalagem", 1],
+["con", "Legumes para sopa", "2 embalagens", 1],
+["con", "Brócolos congelados", "1 embalagem", 1],
+["con", "Frutos vermelhos", "1 embalagem", 1],
+["con", "Edamame", "1 embalagem", 1],
+["con", "Gelado", "1", 0, "miúdo"],
+["beb", "Água", "12 L", 1],
+["beb", "Água com gás", "1", 0],
+["beb", "Sumo de laranja", "2 L", 0, "mãe e filho"],
+["beb", "Vinho", "1 garrafa", 0],
+["lim", "Detergente da loiça", "1", 0],
+["lim", "Pastilhas da máquina", "1 embalagem", 0],
+["lim", "Detergente da roupa", "1", 0],
+["lim", "Papel de cozinha", "1 pack", 1],
+["lim", "Sacos do lixo", "1 rolo", 0],
+["lim", "Esponjas", "1 pack", 0],
+["lim", "Multiusos", "1", 0],
+["hig", "Papel higiénico", "1 pack", 1],
+["hig", "Pasta de dentes", "1", 0],
+["hig", "Pasta de dentes infantil", "1", 0],
+["hig", "Gel de banho", "1", 0],
+["hig", "Champô de criança", "1", 0],
+["hig", "Toalhitas", "1 pack", 0],
+["hig", "Lenços de papel", "1 pack", 0]];
+const PR={"Maçãs":[3.58,3.48],"Laranjas":[2.42,3.32],"Peras":[2.63,2.91],"Kiwis":[6.49,6.98],"Bananas":[3.19,1.99],"Limões":[1.19,1.37],"Abacates":[3.18,3.87],"Batata-doce":[3.58,3.65],"Batatas":[2.28,2.93],"Cebolas":[3.42,3.98],"Alho":[2.39,3.99],"Cenouras":[2.18,2.18],"Tomate":[3.31,3.08],"Alface ou rúcula":[2.68,2.58],"Espinafres frescos":[1.54,null],"Pepino":[0.89,null],"Pimentos":[2.66,2.48],"Courgettes":[2.19,1.89],"Brócolos":[null,1.99],"Couve-flor":[1.92,2.49],"Cogumelos":[2.8,2.79],"Abóbora":[2.47,1.79],"Pão de centeio ou integral 100%":[3.88,2.38],"Pão integral para congelar":[1.54,1.59],"Flocos de aveia":[2.21,2.01],"Cereais do miúdo":[2.74,1.54],"Tofu firme":[13.84,12.74],"Tofu fumado":[6.78,null],"Salmão (postas)":[16.37,12.39],"Pescada congelada":[6.99,6.83],"Bacalhau demolhado congelado":[16.15,11.99],"Douradas ou robalos (1.ª semana)":[6.79,5.08],"Atum em lata":[14.94,14.64],"Sardinhas em lata":[6.14,7.56],"Douradinhos de peixe":[4.49,2.99],"Peito de frango":[6.54,6.54],"Carne picada de vaca":[6.44,5.51],"Bifes de peru":[5.39,5.24],"Fiambre de peru":[5.31,5.25],"Salsichas de frango":[2.54,2.84],"Lombo de porco":[3.89,4.19],"Leite meio-gordo":[9.9,9.85],"Iogurte grego natural sem açúcar":[4.22,4.21],"Iogurtes do miúdo":[2.98,2.68],"Ovos":[9.66,9.63],"Queijo flamengo fatiado":[3.35,4.14],"Queijo fresco":[6.25,5.77],"Manteiga":[2.09,2.09],"Mozzarella ralada":[3.09,1.77],"Kefir natural":[3.98,4.73],"Bebida de soja sem açúcar":[8.56,6.76],"Arroz integral":[2.77,3.37],"Massa integral":[3.45,4.17],"Massinhas para sopa":[1.26,null],"Grão-de-bico":[4.42,7.73],"Feijão":[3.62,3.41],"Lentilhas":[3.91,3.58],"Quinoa":[2.84,4.12],"Polpa de tomate":[3.03,3.79],"Azeite":[4.72,4.88],"Nozes e amêndoas":[5.74,6.18],"Sementes de chia ou linhaça":[2.9,2.06],"Manteiga de amendoim 100%":[2.27,1.72],"Azeitonas":[2.41,2.09],"Café":[2.95,4.11],"Chá":[1.47,null],"Canela":[0.84,null],"Chocolate negro 85%":[2.34,null],"Bolachas Maria ou integrais":[1.01,1.01],"Pacotes de fruta (pouches)":[3.6,4.46],"Sumos 100% pequenos":[1.6,1.6],"Queijinhos":[1.99,1.99],"Barras de cereais":[1.54,1.79],"Ervilhas":[2.66,2.23],"Espinafres congelados":[2.79,null],"Legumes para sopa":[6.98,null],"Brócolos congelados":[null,2.54],"Frutos vermelhos":[1.84,null],"Edamame":[1.99,null],"Água":[2.58,3.66],"Água com gás":[2.29,1.15],"Sumo de laranja":[3.79,null],"Vinho":[4.14,3.49],"Detergente da loiça":[1.32,1.09],"Pastilhas da máquina":[4.49,null],"Detergente da roupa":[4.44,9.48],"Papel de cozinha":[1.72,1.49],"Sacos do lixo":[1.57,1.44],"Esponjas":[1.09,0.69],"Multiusos":[1.99,1.64],"Papel higiénico":[2.64,2.39],"Pasta de dentes":[1.19,null],"Pasta de dentes infantil":[1.04,1.67],"Gel de banho":[1.34,1.77],"Champô de criança":[3.99,1.99],"Toalhitas":[1.12,null],"Lenços de papel":[1.17,1.04],"Coentros ou salsa":[1.04,1.72],"Morangos ou uvas":[4.34,5.99],"Tortilhas (wraps)":[1.49,1.72],"Tostas":[1.29,1.28],"Camarão congelado":[3.4,2.65],"Tempeh ou seitan":[3.99,null],"Hambúrgueres de tofu ou leguminosas":[3.49,null],"Natas":[1.73,1.73],"Molho de soja":[1.62,3.29],"Farinha":[3.38,null],"Sal":[0.55,null],"Especiarias (ver o que falta)":[0.74,0.99],"Pipocas para micro-ondas":[1.47,0.82],"Gelado":[2.79,2.89],"Mel ou compota":[3.59,2.62]};
 const KW={fru:"fruta banana maca laranja pera kiwi limao morango uva abacate melao melancia ananas manga batata cebola alho cenoura tomate alface rucula pepino pimento courgette curgete brocolo abobora espinafre coentro salsa couve cogumelo feijao-verde nabo alho-frances beringela legume",
 pad:"pao paes broa cereal aveia tortilha wrap tosta bolo croissant",
 pei:"peixe tofu salmao pescada bacalhau dourada robalo atum sardinha camarao douradinho tempeh seitan polvo lula carapau marisco",
@@ -200,6 +293,17 @@ const sing=w=>w.replace(/(oes|aes)$/,"ao").replace(/es$/,"").replace(/s$/,"");
 const key=s=>norm(s).split(" ").map(sing).join(" ");
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const parseDay=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const WHO=Object.fromEntries(BASE.filter(b=>b[4]).map(b=>[key(b[1]),b[4]]));
+const PB=Object.fromEntries(BASE.filter(b=>PR[b[1]]).map(b=>[key(b[1]),{c:PR[b[1]][0],p:PR[b[1]][1],q:b[2]}]));
+const qn=q=>{const m=String(q||"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
+const qu=q=>norm(q||"").replace(/[\d.,\s]+/,"").trim().slice(0,3);
+function price(it){
+  const b=PB[key(it.n)];if(!b)return null;
+  let f=1;const a=qn(b.q),n=qn(it.q);if(a&&n&&qu(b.q)===qu(it.q))f=n/a;
+  const c=b.c!=null?b.c*f:null,p=b.p!=null?b.p*f:null,avg=c!=null&&p!=null?(c+p)/2:(c??p);
+  return {c:c??avg,p:p??avg,a:avg};
+}
+const eur=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR",maximumFractionDigits:v>=100?0:2});
 function guessCat(name){
   const k=key(name);
   for(const b of BASE){const bk=key(b[1]);if(k===bk||bk.split(" ")[0]===k.split(" ")[0])return b[0]}
@@ -228,6 +332,10 @@ function render(){
   const done=all.filter(i=>i.d).length;
   $("#count").textContent=all.length?done+" de "+all.length+" no carrinho":"Lista vazia";
   $("#meterI").style.width=all.length?(done/all.length*100)+"%":"0";
+  let tc=0,tp=0,ta=0,left=0,np=0;
+  for(const i of all){const pr=price(i);if(!pr){np++;continue}tc+=pr.c;tp+=pr.p;ta+=pr.a;if(!i.d)left+=pr.a}
+  $("#totA").textContent=all.length?"≈ "+eur(ta):"—";
+  $("#totS").textContent=all.length?"Continente "+eur(tc)+" · Pingo Doce "+eur(tp)+(done?" · falta "+eur(left):"")+(np?" · "+np+(np>1?" artigos":" artigo")+" sem preço":""):"";
   const box=$("#list");
   if(!all.length&&!$("#status").dataset.loading){
     box.innerHTML='<div class="empty"><p>A lista está vazia. Quer começar com a proposta para 15 dias (2 adultos e 1 criança, peixe e tofu para o pai, carne para a mãe e o filho)?</p><button class="btn" id="fill" type="button">Preencher com a lista base</button></div>';
@@ -236,10 +344,11 @@ function render(){
       let rows=all.filter(i=>(CN[i.c]?i.c:"out")===c);
       if(!rows.length)return"";
       const left=rows.filter(i=>!i.d).length;
+      const sub=rows.reduce((t,i)=>t+(price(i)?.a||0),0);
       if(hideDone)rows=rows.filter(i=>!i.d);
       rows.sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0)));
-      return '<section class="cat"><h2><span>'+esc(label)+'</span><span>'+(left?left+" por comprar":"tudo comprado")+'</span></h2>'+(tip&&left?'<p class="tip">'+esc(tip)+'</p>':'')+
-       (rows.length?'<ul>'+rows.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm">'+esc(i.n)+'</span><input class="qty" value="'+esc(i.q)+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'">×</button></li>').join("")+'</ul>':'')+'</section>';
+      return '<section class="cat"><h2><span>'+esc(label)+'</span><span>'+(left?left+" por comprar":"tudo comprado")+(sub?" · "+eur(sub):"")+'</span></h2>'+(tip&&left?'<p class="tip">'+esc(tip)+'</p>':'')+
+       (rows.length?'<ul>'+rows.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm">'+esc(i.n)+(WHO[key(i.n)]?'<span class="who">'+esc(WHO[key(i.n)])+'</span>':'')+(price(i)?'<span class="pr">≈ '+eur(price(i).a)+'</span>':'')+'</span><input class="qty" value="'+esc(i.q)+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'">×</button></li>').join("")+'</ul>':'')+'</section>';
     }).join("");
   }
   const have=new Set(all.map(i=>key(i.n)));
