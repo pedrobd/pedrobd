@@ -61,22 +61,22 @@ section.cat{margin-top:22px}
 .cat h2 span:first-child{font-size:15px;color:var(--ink)}
 .tip{font-size:13px;color:var(--mute);margin:-2px 0 8px}
 ul{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);min-height:54px;padding-inline:4px 2px}
-li:first-child{border-top:0}
+#list li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);min-height:54px;padding-inline:4px 2px}
+#list li:first-child{border-top:0}
 .ck{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
 .ck span{width:24px;height:24px;border-radius:7px;border:2px solid var(--green2);display:grid;place-items:center}
-li.done .ck span{background:var(--green2)}
-li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+#list li.done .ck span{background:var(--green2)}
+#list li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .nm{flex:1;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
-li.done .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--tom)}
+#list li.done .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--tom)}
 .who{font-size:12px;color:var(--green2);background:var(--chip);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .pr{display:block;font-size:13px;color:var(--mute)}
-li.done .pr{text-decoration:none}
+#list li.done .pr{text-decoration:none}
 .tot{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .tot b{font:400 clamp(28px,6vw,38px)/1 "Young Serif",Georgia,serif;color:#fff;white-space:nowrap}
 .tot span{font-size:14px;color:#d6e6da}
 .diet{margin:0 0 8px;font-size:15px;color:#d6e6da;max-width:60ch}
-.qty{flex:none;width:96px;border:1px solid transparent;border-radius:8px;background:none;text-align:right;padding:6px 8px;font-size:16px;color:var(--mute)}
+.qty{flex:none;width:118px;border:1px solid transparent;border-radius:8px;background:none;text-align:right;padding:6px 8px;font-size:16px;color:var(--mute)}
 .qty:hover,.qty:focus{border-color:var(--line);background:var(--bg);outline:none}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;border-radius:10px}
 .x:hover{color:var(--tom);background:var(--tomS)}
@@ -104,11 +104,12 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .routine>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .routine h3{margin:0 0 6px;font-size:15px}.routine p{margin:0 0 6px;font-size:15px}
 .days{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
-.day{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.day{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .day.today{border:2px solid var(--tom)}
 .day h3{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between;gap:8px}
 .day .dn{font:400 20px/1.2 "Young Serif",Georgia,serif;margin:0 0 6px;color:var(--ink)}
-.day p{margin:2px 0;font-size:15px}.day .sm{font-size:14px;color:var(--mute)}
+.day p{margin:4px 0;font-size:15px}.day .sm{font-size:14px;color:var(--mute);margin-top:8px}
+.day .ag{color:var(--green2)}
 .tag{background:var(--tomS);color:var(--tom);border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
 .toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:18px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;max-width:min(92vw,560px);box-shadow:0 8px 30px #0004;z-index:20}
 .toast[hidden]{display:none}
@@ -119,7 +120,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .dlg h3{font:400 24px/1.15 "Young Serif",serif;margin:0 0 8px}
 .dlg p{margin:0 0 16px;color:var(--mute)}
 .dlg .acts{margin-top:0;flex-direction:column}
-@media(max-width:600px){.qty{width:76px}.dict{gap:8px}.mic{width:58px;height:58px}form.add button{padding:0 12px}}
+@media(max-width:600px){.qty{width:104px;font-size:15px}.dict{gap:8px}.mic{width:58px;height:58px}form.add button{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -176,12 +177,12 @@ body:not([data-view=refeicoes]) #meals{display:none}
 <script>
 {
 const CATS=[
- ["fru","Frutas e legumes","Para durar 15 dias: fruta em vários pontos de maturação; folhas e tomate na 1.ª semana, congelados na 2.ª. Fruta doce só para a mãe e o filho; para o pai, abacate, limão e frutos vermelhos."],
- ["pad","Padaria e cereais","Só para a mãe e o filho; congele metade do pão logo ao chegar."],
+ ["fru","Frutas e legumes","Para durar 15 dias: fruta em vários pontos de maturação; folhas e tomate na 1.ª semana, congelados na 2.ª. Fruta doce só para a Ana e o Gabriel; para o pai, abacate, limão e frutos vermelhos."],
+ ["pad","Padaria e cereais","Só para a Ana e o Gabriel; congele metade do pão logo ao chegar."],
  ["pei","Peixe e tofu",""],
- ["car","Carne — mãe e filho","Divida em doses e congele o que for para a 2.ª semana."],
+ ["car","Carne — Ana e Gabriel","Divida em doses e congele o que for para a 2.ª semana."],
  ["lat","Laticínios e ovos",""],
- ["mer","Mercearia","Arroz, massa e leguminosas só para a mãe e o filho. Para o pai: azeite, frutos secos, sementes e azeitonas."],
+ ["mer","Mercearia","Arroz, massa e leguminosas só para a Ana e o Gabriel. Para o pai: azeite, frutos secos, sementes e azeitonas."],
  ["lan","Lanches do miúdo","Só para o miúdo."],
  ["con","Congelados",""],
  ["beb","Bebidas",""],
@@ -382,7 +383,7 @@ function render(){
   $("#totS").textContent=all.length?"Continente "+eur(tc)+" · Pingo Doce "+eur(tp)+(done?" · falta "+eur(left):"")+(np?" · "+np+(np>1?" artigos":" artigo")+" sem preço":""):"";
   const box=$("#list");
   if(!all.length&&!$("#status").dataset.loading){
-    box.innerHTML='<div class="empty"><p>A lista está vazia. Quer começar com a proposta para 15 dias (2 adultos e 1 criança, peixe e tofu para o pai, carne para a mãe e o filho)?</p><button class="btn" id="fill" type="button">Preencher com a lista base</button></div>';
+    box.innerHTML='<div class="empty"><p>A lista está vazia. Quer começar com a lista que sai do plano de refeições para 15 dias?</p><button class="btn" id="fill" type="button">Preencher com a lista base</button></div>';
   }else{
     box.innerHTML=CATS.map(([c,label,tip])=>{
       let rows=all.filter(i=>(CN[i.c]?i.c:"out")===c);
@@ -475,11 +476,19 @@ function renderMeals(){
     const tue=wd===2, school=wd>=1&&wd<=5;
     const agTxt=tue?"Pizza margherita do Continente":(ag.startsWith("+")?t+" "+ag:ag);
     const paiTxt=pai||t;
-    return '<li class="day'+(d.getTime()===t0?' today':'')+'"><h3><span>Dia '+(i+1)+' · '+esc(lbl)+'</span>'+(d.getTime()===t0?'<span class="tag">hoje</span>':tue?'<span class="tag">pizza</span>':'')+'</h3>'+
-      '<p class="dn">'+esc(tue?paiTxt:t)+'</p>'+
-      (tue||pai||ag?'<p><b>Pai:</b> '+esc(paiTxt)+'</p><p><b>'+(ag.startsWith("Gabriel")&&!tue?'Ana:':'Ana e Gabriel:')+'</b> '+esc(ag.startsWith("Gabriel")&&!tue?t:agTxt)+'</p>'+(ag.startsWith("Gabriel")&&!tue?'<p><b>Gabriel:</b> douradinhos com arroz</p>':''):'')+
+    const same=!pai&&ag.startsWith("+");
+    const dish=tue?paiTxt:(pai?paiTxt:t);
+    let agLine;
+    if(tue)agLine="<b>Ana e Gabriel:</b> pizza margherita do Continente";
+    else if(ag.startsWith("Gabriel"))agLine="<b>Ana:</b> o mesmo · <b>Gabriel:</b> douradinhos com arroz";
+    else if(same)agLine="<b>Ana e Gabriel:</b> o mesmo "+esc(ag);
+    else agLine="<b>Ana e Gabriel:</b> "+esc(ag);
+    const isT=d.getTime()===t0;
+    return '<li class="day'+(isT?' today':'')+'"><h3><span>Dia '+(i+1)+' · '+esc(lbl)+'</span>'+(isT?'<span class="tag">hoje</span>':tue?'<span class="tag">pizza</span>':'')+'</h3>'+
+      '<p class="dn">'+esc(dish)+'</p>'+
+      '<p class="ag">'+(pai||tue?'<b>Pai:</b> este prato · ':'')+agLine+'</p>'+
       '<p class="sm">Pequeno-almoço: pai '+(i%2?'2 ovos e queijo fresco':'3 ovos e manteiga de amendoim')+' · Gabriel '+esc(GB[i%3].toLowerCase())+' · Ana tapioca com claras</p>'+
-      '<p class="sm">Almoço do pai: '+esc(PL[i%3])+(school?' · Lanche da escola do Gabriel':'')+'</p></li>';
+      '<p class="sm">Almoço do pai: '+esc(PL[i%3])+(school?' · Gabriel leva lanche para a escola':'')+'</p></li>';
   }).join("");
 }
 function route(){
