@@ -139,7 +139,7 @@ details.sug summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;
     <button class="btn alt" id="reset" type="button">Recomeçar com a lista base</button>
   </div>
   <p class="foot" id="foot">Toque no nome ou no quadrado para pôr no carrinho. Toque na quantidade para a mudar: o preço acompanha se usar a mesma unidade.</p>
-  <p class="foot">Preços médios consultados em continente.pt e pingodoce.pt a 5 de dezembro de 2026, para a quantidade indicada: média dos produtos mais baratos que correspondem a cada artigo, quase sempre de marca própria. As promoções e as marcas que escolherem mudam o valor final. Artigos que acrescentarem à mão ficam sem preço.</p>
+  <p class="foot">Preços médios consultados em continente.pt e pingodoce.pt a 5 de dezembro de 2026, para a quantidade indicada: média dos produtos mais baratos que correspondem a cada artigo, quase sempre de marca própria. As promoções e as marcas que escolherem mudam o valor final. Para artigos novos, a página mostra logo uma estimativa e, uma vez por dia, o Claude vai buscar o preço real aos dois sites.</p>
 </main>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Desfazer</button></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
@@ -299,7 +299,10 @@ const PB=Object.fromEntries(BASE.filter(b=>PR[b[1]]).map(b=>[key(b[1]),{c:PR[b[1
 const qn=q=>{const m=String(q||"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
 const qu=q=>norm(q||"").replace(/[\d.,\s]+/,"").trim().slice(0,3);
 function price(it){
-  const b=PB[key(it.n)];if(!b)return null;
+  const num=v=>typeof v==="number"&&isFinite(v)&&v>0&&v<1000;
+  let b=PB[key(it.n)];
+  if(!b&&Array.isArray(it.pw)&&(num(it.pw[0])||num(it.pw[1])))b={c:num(it.pw[0])?it.pw[0]:null,p:num(it.pw[1])?it.pw[1]:null,q:String(it.pq||"")};
+  if(!b){if(!num(it.pe))return null;let f=1;const a=qn(it.peq),n=qn(it.q);if(a&&n&&qu(it.peq)===qu(it.q))f=n/a;const v=it.pe*f;return {c:v,p:v,a:v,est:true}}
   let f=1;const a=qn(b.q),n=qn(it.q);if(a&&n&&qu(b.q)===qu(it.q))f=n/a;
   const c=b.c!=null?b.c*f:null,p=b.p!=null?b.p*f:null,avg=c!=null&&p!=null?(c+p)/2:(c??p);
   return {c:c??avg,p:p??avg,a:avg};
@@ -349,7 +352,7 @@ function render(){
       if(hideDone)rows=rows.filter(i=>!i.d);
       rows.sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0)));
       return '<section class="cat"><h2><span>'+esc(label)+'</span><span>'+(left?left+" por comprar":"tudo comprado")+(sub?" · "+eur(sub):"")+'</span></h2>'+(tip&&left?'<p class="tip">'+esc(tip)+'</p>':'')+
-       (rows.length?'<ul>'+rows.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm">'+esc(i.n)+(WHO[key(i.n)]?'<span class="who">'+esc(WHO[key(i.n)])+'</span>':'')+(price(i)?'<span class="pr">≈ '+eur(price(i).a)+'</span>':'')+'</span><input class="qty" value="'+esc(i.q)+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'">×</button></li>').join("")+'</ul>':'')+'</section>';
+       (rows.length?'<ul>'+rows.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm">'+esc(i.n)+(WHO[key(i.n)]?'<span class="who">'+esc(WHO[key(i.n)])+'</span>':'')+(price(i)?'<span class="pr">≈ '+eur(price(i).a)+(price(i).est?' · estimativa, o preço real chega no próximo dia':'')+'</span>':(i.pn?'<span class="pr">Sem preço nos sites</span>':'<span class="pr">Preço a caminho</span>'))+'</span><input class="qty" value="'+esc(i.q)+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'">×</button></li>').join("")+'</ul>':'')+'</section>';
     }).join("");
   }
   const have=new Set(all.map(i=>key(i.n)));
@@ -401,8 +404,18 @@ async function handleText(text){
     const b=BASE.find(b=>key(b[1])===key(c.name));
     const id=await addItem({n:b?b[1]:c.name,q:c.q||(b?b[2]:""),c:b?b[0]:guessCat(c.name),d:false,t:Date.now()}).catch(err);
     if(id)undo.add.push(id);added.push(b?b[1]:c.name);
+    if(id&&!b&&!PB[key(c.name)])estimate(id,c.name,c.q);
   }
   toast([added.length?"Na lista: "+added.join(", "):"",removed.length?"Removido: "+removed.join(", "):""].filter(Boolean).join(" · ")||"Não encontrei esse artigo",undo);
+}
+let sampleFn=null;
+async function estimate(id,name,q){
+  if(!sampleFn)return;
+  try{
+    const r=await sampleFn.json('Estima o preço médio atual, em euros, num supermercado em Portugal (Continente ou Pingo Doce, marca própria ou normal), do artigo "'+name.replace(/"/g,"'")+'" na quantidade "'+(q||"1 embalagem").replace(/"/g,"'")+'". Responde só com JSON: {"preco": número}.',{modelTier:"quick"});
+    const v=Number(r&&r.preco);
+    if(isFinite(v)&&v>0&&v<500&&items.has(id))await updItem(id,{pe:Math.round(v*100)/100,peq:q||""});
+  }catch(e){if(e&&e.code==="not_granted")sampleFn=null}
 }
 let tT;
 function toast(msg,undo){
@@ -476,6 +489,7 @@ $("#status").dataset.loading="1";render();
     },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
     db.doc("meta/state").onSnapshot(s=>{meta=s.exists?{...s.data()}:{};render()},()=>{});
   }).catch(startLocal);
+  c.use("sample").then(sm=>{sampleFn=sm||null}).catch(()=>{});
   c.use("dictation").then(d=>{
     if(!d)return;
     const mic=$("#mic");mic.hidden=false;$("#hint").textContent="Toque no microfone e diga, por exemplo: “leite, duas dúzias de ovos, tofu e tirar o fiambre”.";

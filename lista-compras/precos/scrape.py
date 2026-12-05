@@ -79,8 +79,9 @@ def job(name):
         try: res[st]=pick(f(q),inc,exc,meas,q+' '+name)
         except Exception as e: res[st]=None
     return name,res
-names=sys.argv[1:] or list(S)
-R={}
-with cf.ThreadPoolExecutor(6) as ex:
-    for n,r in ex.map(job,names): R[n]=r; print(n, {k:(v and v["cost"]) for k,v in r.items()},flush=True)
-json.dump(R,open(''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/res.json' if not sys.argv[1:] else ''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/res_part.json','w'),ensure_ascii=False,indent=1)
+if __name__=="__main__":
+    names=sys.argv[1:] or list(S)
+    R={}
+    with cf.ThreadPoolExecutor(6) as ex:
+        for n,r in ex.map(job,names): R[n]=r; print(n, {k:(v and v["cost"]) for k,v in r.items()},flush=True)
+    json.dump(R,open(''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/res.json' if not sys.argv[1:] else ''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/res_part.json','w'),ensure_ascii=False,indent=1)
