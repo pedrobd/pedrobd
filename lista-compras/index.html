@@ -369,7 +369,9 @@ async function delItem(id){if(db)return db.collection("items").doc(id).delete();
 async function setMeta(m){meta={...meta,...m};if(db)return db.doc("meta/state").set(meta);saveLocal();render()}
 async function many(fns){for(let i=0;i<fns.length;i+=8)await Promise.all(fns.slice(i,i+8).map(f=>f().catch(err)))}
 function err(e){$("#status").textContent=e&&e.code==="quota_exceeded"?"A lista está cheia: apague alguns artigos.":"Não foi possível guardar. Tente outra vez daqui a pouco.";}
-const baseItems=()=>BASE.filter(b=>b[3]).map((b,i)=>({n:b[1],q:b[2],c:b[0],d:false,t:Date.now()+i}));
+// Artigos das refeições entram já marcados no carrinho; os de casa (água, café, papel, Coca-Cola) ficam por marcar.
+const NOT_MEAL=new Set(["Água","Café","Papel de cozinha","Papel higiénico","Coca-Cola Zero"]);
+const baseItems=()=>BASE.filter(b=>b[3]).map((b,i)=>({n:b[1],q:b[2],c:b[0],d:!NOT_MEAL.has(b[1]),t:Date.now()+i}));
 // ---------- desenho ----------
 function render(){
   if(document.body.dataset.view==="refeicoes")renderMeals();
