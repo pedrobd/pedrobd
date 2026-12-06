@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lista de compras</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E %3Cdefs%3E %3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E %3Cstop offset='0' stop-color='#22804f'/%3E%3Cstop offset='1' stop-color='#0f4129'/%3E %3C/linearGradient%3E %3CradialGradient id='glow' cx='.85' cy='.1' r='.7'%3E %3Cstop offset='0' stop-color='#5cc48a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='#5cc48a' stop-opacity='0'/%3E %3C/radialGradient%3E %3C/defs%3E %3Crect width='512' height='512' rx='116' fill='url%28#bg%29'/%3E %3Crect width='512' height='512' rx='116' fill='url%28#glow%29'/%3E %3Cpath d='M262 150c6-46 40-78 92-82-4 52-36 86-84 90' fill='#7fd6a1'/%3E %3Cpath d='M266 160c14-30 36-52 64-66' fill='none' stroke='#17583a' stroke-width='7' stroke-linecap='round'/%3E %3Ccircle cx='204' cy='176' r='44' fill='#ff6b52'/%3E %3Cpath d='M186 138c10 8 26 8 36 0M204 128v14' stroke='#2a8a55' stroke-width='9' stroke-linecap='round' fill='none'/%3E %3Cpath d='M104 214h304l-30 176a34 34 0 0 1-33 28H167a34 34 0 0 1-33-28z' fill='#f2f8f3'/%3E %3Crect x='88' y='198' width='336' height='40' rx='20' fill='#ffffff'/%3E %3Cpath d='M196 270v104M256 270v104M316 270v104' stroke='#17583a' stroke-width='18' stroke-linecap='round' opacity='.85'/%3E %3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#17583a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -26,8 +30,8 @@ button{cursor:pointer}
 /* cabeçalho */
 header{background:radial-gradient(120% 90% at 100% 0%,var(--green2) 0%,transparent 55%),linear-gradient(160deg,var(--green),var(--green3));color:var(--onG);padding:18px 0 22px;border-radius:0 0 28px 28px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{flex:none;width:44px;height:44px;border-radius:14px;background:#ffffff1f;display:grid;place-items:center}
-.logo svg{width:24px;height:24px}
+.logo{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0003,0 0 0 1px #ffffff26}
+.logo svg{width:100%;height:100%;display:block}
 .brand>div{flex:1}
 h1{font:700 clamp(22px,5vw,28px)/1.1 var(--disp);margin:0;letter-spacing:-.02em}
 .trip{display:block;font-size:14px;color:#cfe3d6;margin-top:12px}
@@ -204,7 +208,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 <header>
   <div class="wrap">
     <div class="brand">
-      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg></span>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#22804f"/><stop offset="1" stop-color="#0f4129"/> </linearGradient> <radialGradient id="lgglow" cx=".85" cy=".1" r=".7"> <stop offset="0" stop-color="#5cc48a" stop-opacity=".55"/><stop offset="1" stop-color="#5cc48a" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" rx="116" fill="url(#lgbg)"/> <rect width="512" height="512" rx="116" fill="url(#lgglow)"/> <path d="M262 150c6-46 40-78 92-82-4 52-36 86-84 90" fill="#7fd6a1"/> <path d="M266 160c14-30 36-52 64-66" fill="none" stroke="#17583a" stroke-width="7" stroke-linecap="round"/> <circle cx="204" cy="176" r="44" fill="#ff6b52"/> <path d="M186 138c10 8 26 8 36 0M204 128v14" stroke="#2a8a55" stroke-width="9" stroke-linecap="round" fill="none"/> <path d="M104 214h304l-30 176a34 34 0 0 1-33 28H167a34 34 0 0 1-33-28z" fill="#f2f8f3"/> <rect x="88" y="198" width="336" height="40" rx="20" fill="#ffffff"/> <path d="M196 270v104M256 270v104M316 270v104" stroke="#17583a" stroke-width="18" stroke-linecap="round" opacity=".85"/> </svg></span>
       <div><h1>Lista de compras</h1></div>
       <button id="tripBtn" type="button">Fiz compras hoje</button>
     </div>

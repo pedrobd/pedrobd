@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22804f"/><stop offset="1" stop-color="#0f4129"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".1" r=".7">
+      <stop offset="0" stop-color="#5cc48a" stop-opacity=".55"/><stop offset="1" stop-color="#5cc48a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <!-- folha -->
+  <path d="M262 150c6-46 40-78 92-82-4 52-36 86-84 90" fill="#7fd6a1"/>
+  <path d="M266 160c14-30 36-52 64-66" fill="none" stroke="#17583a" stroke-width="7" stroke-linecap="round"/>
+  <!-- tomate -->
+  <circle cx="204" cy="176" r="44" fill="#ff6b52"/>
+  <path d="M186 138c10 8 26 8 36 0M204 128v14" stroke="#2a8a55" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- cesto -->
+  <path d="M104 214h304l-30 176a34 34 0 0 1-33 28H167a34 34 0 0 1-33-28z" fill="#f2f8f3"/>
+  <rect x="88" y="198" width="336" height="40" rx="20" fill="#ffffff"/>
+  <path d="M196 270v104M256 270v104M316 270v104" stroke="#17583a" stroke-width="18" stroke-linecap="round" opacity=".85"/>
+</svg>
