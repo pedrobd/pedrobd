@@ -238,7 +238,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
   <p class="diet">15 dias de refeições: o pai não come hidratos, fruta doce nem carne; a Ana come de tudo, tofu incluído, e às vezes também não come hidratos (cada dia diz como fica); o Gabriel come peixe ou carne, ovos cozidos ou estrelados, e janta pizza à terça com a Ana.</p>
   <div class="routine">
     <div><h3>Pequeno-almoço</h3><p><b>Ana:</b> tapioca com claras.</p><p><b>Pai:</b> 3 ovos com claras e manteiga de amendoim, ou 2 ovos com claras e um queijo fresco (alterna).</p><p><b>Gabriel:</b> ao jantar come peixe ou carne (não come tofu; ovos só cozidos ou estrelados). Ao pequeno-almoço roda entre panquecas caseiras com Nutella e iogurte Smarties, iogurte natural, ou Estrelitas com leite.</p></div>
-    <div><h3>Almoço</h3><p><b>Pai, em casa:</b> salada grande (folhas, tomate, pepino, abacate, azeitonas, nozes e sementes) com atum, salmão em lata ou ovos cozidos.</p><p>A Ana e o Gabriel almoçam fora.</p></div>
+    <div><h3>Almoço</h3><p><b>Pai, em casa:</b> salada grande (folhas, tomate, pepino, abacate, azeitonas, nozes e sementes), temperada com manteiga de amendoim em vez de azeite, com atum, salmão em lata ou ovos cozidos.</p><p>A Ana e o Gabriel almoçam fora.</p></div>
     <div><h3>Lanche da escola</h3><p><b>Gabriel, dias úteis:</b> croissant, 1 Babybel, uma peça de fruta, marinheiras, um saquinho de Estrelitas e um pacote de snacks de bebé.</p></div>
   </div>
   <p class="tip">As quantidades e calorias em cada dia são estimativas por pessoa, com valores médios de tabela (peixe e carne já cozinhados, arroz e massa cozidos). Servem para ter uma ideia, não substituem um plano de um nutricionista.</p>
@@ -611,9 +611,9 @@ const DQ=[
 const PQ=s=>s.split(",").map(x=>{const [k,v]=x.trim().split(" ");return [k,+v]});
 const BRK={pai:["ovo 3, mamendoim 20, claras 100","ovo 2, qfresco 1, claras 100"],ana:"tapioca 40, claras 150",
  g:["panq 70, nutella 15, smarties 1","iognat 1","estrel 30, leite 200"]};
-const LUN=["folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, atum 120",
- "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, salmaolata 110",
- "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, ovo 3"];
+const LUN=["folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, mamendoim 20, atum 120",
+ "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, mamendoim 20, salmaolata 110",
+ "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, mamendoim 20, ovo 3"];
 const SNK="croissant 1, babybel 1, fruta 1, marinh 20, estrel 20, snack 1";
 const kc=l=>Math.round(l.reduce((t,[k,v])=>{const n=NUT[k];return t+(n[2]?n[1]*v:n[1]*v/100)},0)/10)*10;
 const frac=v=>({0.3:"um fio de",0.5:"½",1.5:"1½"})[v]??String(v).replace(".",",");
