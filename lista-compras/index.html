@@ -146,6 +146,8 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .day p{margin:4px 0;font-size:14.5px}.day .sm{font-size:13.5px;color:var(--mute);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .day .sm+.sm{border-top:0;padding-top:0;margin-top:2px}
 .day .ag{color:var(--green2);font-weight:600}
+.day .low{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--chip);color:var(--ink);font-size:13.5px}
+.day .low+.sm{border-top:0}
 .tag{background:var(--tomS);color:var(--tomT);font-weight:700;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.04em;white-space:nowrap}
 /* avisos */
 .toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:18px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:min(92vw,560px);box-shadow:0 12px 40px #0005;z-index:20;animation:up .25s ease-out}
@@ -197,7 +199,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 </div></div>
 <section class="wrap" id="meals" aria-labelledby="mealsT">
   <h2 class="mt" id="mealsT">Refeições para 15 dias</h2>
-  <p class="diet">15 dias de refeições: o pai não come hidratos, fruta doce nem carne; a Ana come de tudo, tofu incluído; o Gabriel come peixe ou carne, ovos cozidos ou estrelados, e janta pizza à terça com a Ana.</p>
+  <p class="diet">15 dias de refeições: o pai não come hidratos, fruta doce nem carne; a Ana come de tudo, tofu incluído, e às vezes também não come hidratos (cada dia diz como fica); o Gabriel come peixe ou carne, ovos cozidos ou estrelados, e janta pizza à terça com a Ana.</p>
   <div class="routine">
     <div><h3>Pequeno-almoço</h3><p><b>Ana:</b> tapioca com claras.</p><p><b>Pai:</b> 3 ovos com claras e manteiga de amendoim, ou 2 ovos com claras e um queijo fresco (alterna).</p><p><b>Gabriel:</b> ao jantar come peixe ou carne (não come tofu; ovos só cozidos ou estrelados). Ao pequeno-almoço roda entre panquecas caseiras com Nutella e iogurte Smarties, iogurte natural, ou Estrelitas com leite.</p></div>
     <div><h3>Almoço</h3><p><b>Pai, em casa:</b> salada grande (folhas, tomate, pepino, abacate, azeitonas, nozes e sementes) com atum, salmão em lata ou ovos cozidos.</p><p>A Ana e o Gabriel almoçam fora.</p></div>
@@ -537,10 +539,13 @@ function renderMeals(){
     else if(g)agLine="<b>Ana:</b> "+(!ag?"o mesmo":ag.startsWith("+")?"o mesmo "+esc(ag):esc(ag))+" · <b>Gabriel:</b> "+esc(g);
     else if(same)agLine="<b>Ana e Gabriel:</b> o mesmo "+esc(ag);
     else agLine="<b>Ana e Gabriel:</b> "+esc(ag);
+    const carb=tue||/arroz|batata|esparguete|massa|pão|grão|pizza/i.test(ag);
+    const cm=ag.match(/batata(?: cozida| assada)?|arroz|esparguete|massa|pão|grão-de-bico/i), cw=cm?(/^batata/i.test(cm[0])?"a ":"o ")+cm[0].toLowerCase():"";
+    const anaLow=carb?'<p class="sm low"><b>Ana sem hidratos:</b> '+(tue?'come o mesmo que o pai em vez da pizza':pai?'o prato dela sem '+cw+', com mais salada':'come o mesmo que o pai, sem '+cw)+'</p>':'';
     const isT=d.getTime()===t0;
     return '<li class="day'+(isT?' today':'')+'"><h3><span>Dia '+(i+1)+' · '+esc(lbl)+'</span>'+(isT?'<span class="tag">hoje</span>':tue?'<span class="tag">pizza</span>':'')+'</h3>'+
       '<p class="dn">'+esc(dish)+'</p>'+
-      '<p class="ag">'+(pai||tue||(ag&&!ag.startsWith("+")&&!g)?'<b>Pai:</b> este prato · ':'')+agLine+'</p>'+
+      '<p class="ag">'+(pai||tue||(ag&&!ag.startsWith("+")&&!g)?'<b>Pai:</b> este prato · ':'')+agLine+'</p>'+anaLow+
       '<p class="sm">Pequeno-almoço: pai '+(i%2?'2 ovos e queijo fresco':'3 ovos e manteiga de amendoim')+' · Gabriel '+esc(GB[i%3].toLowerCase())+' · Ana tapioca com claras</p>'+
       '<p class="sm">Almoço do pai: '+esc(PL[i%3])+(school?' · Gabriel leva lanche para a escola':'')+'</p></li>';
   }).join("");
