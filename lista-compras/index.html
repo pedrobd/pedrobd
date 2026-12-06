@@ -146,6 +146,17 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .day p{margin:4px 0;font-size:14.5px}.day .sm{font-size:13.5px;color:var(--mute);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .day .sm+.sm{border-top:0;padding-top:0;margin-top:2px}
 .day .ag{color:var(--green2);font-weight:600}
+.nut{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.nut summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-weight:700;font-size:14px;color:var(--green2)}
+.nut summary span{font-weight:600;color:var(--mute);font-size:13px}
+.nut table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13.5px;background:none;box-shadow:none}
+.nut caption{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:4px 0}
+.nut th{text-align:left;font-weight:700;padding:6px 8px 6px 0;vertical-align:top;width:30%;font-size:13px}
+.nut td{padding:6px 0;vertical-align:top;color:var(--ink)}
+.nut td.k{text-align:right;white-space:nowrap;font-weight:700;padding-left:8px;font-variant-numeric:tabular-nums}
+.nut td.k::after{content:" kcal";font-weight:500;color:var(--mute);font-size:12px}
+.nut tr+tr{border-top:1px solid var(--line)}
+.nut .kt{font-size:13px;color:var(--mute);margin:4px 0 6px}
 .day .low{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--chip);color:var(--ink);font-size:13.5px}
 .day .low+.sm{border-top:0}
 .tag{background:var(--tomS);color:var(--tomT);font-weight:700;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.04em;white-space:nowrap}
@@ -205,6 +216,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
     <div><h3>Almoço</h3><p><b>Pai, em casa:</b> salada grande (folhas, tomate, pepino, abacate, azeitonas, nozes e sementes) com atum, salmão em lata ou ovos cozidos.</p><p>A Ana e o Gabriel almoçam fora.</p></div>
     <div><h3>Lanche da escola</h3><p><b>Gabriel, dias úteis:</b> croissant, 1 Babybel, uma peça de fruta, marinheiras, um saquinho de Estrelitas e um pacote de snacks de bebé.</p></div>
   </div>
+  <p class="tip">As quantidades e calorias em cada dia são estimativas por pessoa, com valores médios de tabela (peixe e carne já cozinhados, arroz e massa cozidos). Servem para ter uma ideia, não substituem um plano de um nutricionista.</p>
   <p class="tip">Sopa: 1 sopa camponesa familiar já feita (0,9 kg) por semana, para acompanhar os jantares. Os dias contam a partir da última ida às compras. Peixe fresco e folhas nos primeiros dias; congele o salmão do dia 11 logo ao chegar.</p>
   <ol class="days" id="days"></ol>
 </section>
@@ -523,6 +535,63 @@ const DIN=[
  ["Omelete de atum com salada","","","douradinhos com arroz"]];
 const GB=["Panquecas com Nutella e iogurte Smarties","Iogurte natural","Estrelitas com leite"];
 const PL=["salada com atum","salada com salmão em lata","salada com 3 ovos cozidos"];
+// ---------- quantidades e calorias (estimativas) ----------
+// [nome, kcal por 100 g] ou [nome, kcal por unidade, singular, plural]
+const NUT={dourada:["dourada",135],salmao:["salmão",206],pescada:["pescada",85],camarao:["camarão",99],atum:["atum ao natural",110],
+salmaolata:["salmão em lata",150],tofu:["tofu firme",120],tofufum:["tofu fumado",160],frango:["peito de frango",165],peru:["bifes de peru",135],
+carne:["carne picada",215],hamb:["hambúrguer",230],dourad:["douradinhos",210],ovo:["ovo",76,"ovo","ovos"],claras:["claras",52],
+salada:["salada (folhas, tomate, pepino)",18],brocolos:["brócolos",35],espinafres:["espinafres",23],courgette:["courgette",17],cogumelos:["cogumelos",22],
+abobora:["abóbora",26],cenoura:["cenoura",41],tomate:["tomate",18],cebola:["cebola",40],polpa:["polpa de tomate",30],sopa:["sopa camponesa",38],
+azeite:["azeite",88,"c. sopa de azeite","c. sopa de azeite"],arroz:["arroz cozido",130],batata:["batata",80],esparguete:["esparguete cozido",158],
+fritas:["batata frita (forno)",160],pao:["pão",265],grao:["grão-de-bico",140],pizza:["pizza margherita",245],
+tapioca:["goma de tapioca",340],mamendoim:["manteiga de amendoim",588],qfresco:["queijo fresco",145,"queijo fresco individual","queijos frescos individuais"],
+panq:["panquecas caseiras",227],nutella:["Nutella",539],smarties:["iogurte Smarties",168,"iogurte Smarties","iogurtes Smarties"],
+iognat:["iogurte natural",88,"iogurte natural","iogurtes naturais"],estrel:["Estrelitas",380],leite:["leite meio-gordo",47],
+folhas:["folhas",18],pepino:["pepino",15],abacate:["abacate",160],azeitonas:["azeitonas",145],nozes:["nozes",654],sementes:["sementes",570],
+croissant:["croissant",180,"croissant","croissants"],babybel:["Babybel",61,"Babybel","Babybel"],fruta:["peça de fruta",72,"peça de fruta","peças de fruta"],
+marinh:["marinheiras",470],snack:["snack de bebé",80,"pacote de snacks de bebé","pacotes de snacks de bebé"]};
+const CARB=new Set(["arroz","batata","esparguete","fritas","pao","grao","pizza"]);
+// por jantar: [pai, Ana, Gabriel]; cada um "chave quantidade, …" (gramas, ou unidades quando o alimento as tem)
+const DQ=[
+["dourada 200, salada 200, azeite 1","dourada 160, salada 120, batata 150, azeite 1","dourada 90, batata 100, azeite .5"],
+["salmao 180, brocolos 200, azeite 1","salmao 150, brocolos 120, arroz 150, azeite .5","salmao 80, brocolos 60, arroz 90"],
+["ovo 3, claras 100, espinafres 80, cogumelos 80, salada 150, azeite 1","ovo 2, claras 60, espinafres 60, cogumelos 60, salada 100, batata 150, azeite .5","ovo 2, fritas 100, azeite .5"],
+["ovo 3, claras 100, espinafres 100, salada 150, azeite 1","frango 150, arroz 150, salada 120, azeite .5","frango 80, arroz 90, salada 30"],
+["tofu 200, courgette 150, cogumelos 100, azeite 1","tofu 150, courgette 100, cogumelos 60, arroz 150, azeite .5","frango 80, arroz 90, azeite .3"],
+["tofu 200, polpa 150, courgette 200, azeite 1","carne 120, polpa 100, esparguete 180, azeite .5","carne 60, polpa 50, esparguete 100"],
+["pescada 220, tomate 100, cebola 50, brocolos 150, azeite 1","pescada 170, tomate 70, cebola 30, brocolos 80, batata 150, azeite 1","pescada 100, batata 100, brocolos 40"],
+["sopa 300, ovo 3, polpa 150, cebola 40, azeite 1","sopa 250, ovo 2, polpa 100, cebola 30, pao 50, azeite .5","hamb 110, fritas 100"],
+["tofufum 200, brocolos 200, azeite 1","peru 150, arroz 150, brocolos 100, azeite .5","peru 80, arroz 90, brocolos 50"],
+["pescada 200, espinafres 150, ovo 1, azeite 1","pescada 150, espinafres 100, ovo 1, grao 120, azeite 1","pescada 90, ovo 1, grao 60"],
+["salmao 180, abobora 150, courgette 150, azeite 1","salmao 150, abobora 100, courgette 80, arroz 150, azeite .5","salmao 80, abobora 60, arroz 90"],
+["camarao 200, courgette 250, azeite 1.5","camarao 150, courgette 120, esparguete 180, azeite 1","camarao 70, esparguete 100, azeite .5"],
+["pescada 220, cenoura 100, brocolos 150, ovo 1, azeite 1","pescada 170, cenoura 80, brocolos 80, ovo 1, batata 150, azeite 1","pescada 100, cenoura 40, brocolos 40, batata 100"],
+["tofu 200, abobora 200, cogumelos 100, azeite 1","tofu 150, abobora 120, cogumelos 60, batata 150, azeite 1","frango 80, batata 100, brocolos 50, azeite .3"],
+["ovo 3, atum 80, salada 200, azeite 1","ovo 2, atum 60, salada 150, azeite .5","dourad 120, arroz 90"]];
+const PQ=s=>s.split(",").map(x=>{const [k,v]=x.trim().split(" ");return [k,+v]});
+const BRK={pai:["ovo 3, mamendoim 20, claras 100","ovo 2, qfresco 1, claras 100"],ana:"tapioca 40, claras 150",
+ g:["panq 70, nutella 15, smarties 1","iognat 1","estrel 30, leite 200"]};
+const LUN=["folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, atum 120",
+ "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, salmaolata 110",
+ "folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 15, sementes 10, azeite 1, ovo 3"];
+const SNK="croissant 1, babybel 1, fruta 1, marinh 20, estrel 20, snack 1";
+const kc=l=>Math.round(l.reduce((t,[k,v])=>{const n=NUT[k];return t+(n[2]?n[1]*v:n[1]*v/100)},0)/10)*10;
+const frac=v=>({0.3:"um fio de",0.5:"½",1.5:"1½"})[v]??String(v).replace(".",",");
+const qtxt=l=>l.map(([k,v])=>{const n=NUT[k];if(k==="azeite")return v===.3?"um fio de azeite":frac(v)+" c. sopa de azeite";
+ return n[2]?frac(v)+" "+(v>1?n[3]:n[2]):(k==="leite"?v+" ml de leite":v+" g de "+n[0])}).join(", ");
+const lowOf=l=>{const r=l.filter(([k])=>!CARB.has(k));const s=r.find(x=>x[0]==="salada");if(s)s[1]+=100;else r.push(["salada",150]);return r};
+function nutBlock(i,tue,school){
+  let [p,a,g]=DQ[i].map(PQ);
+  if(tue){a=[["pizza",180]];g=[["pizza",120]]}
+  const aLow=tue?p.map(([k,v])=>[k,k==="ovo"||k==="azeite"?v:Math.round(v*.8/10)*10]):lowOf(a);
+  const bp=PQ(BRK.pai[i%2]),ba=PQ(BRK.ana),bg=PQ(BRK.g[i%3]),lp=PQ(LUN[i%3]),sn=PQ(SNK);
+  const row=(who,l,extra)=>'<tr><th>'+who+'</th><td>'+esc(qtxt(l))+(extra||'')+'</td><td class="k">'+kc(l)+'</td></tr>';
+  const tp=kc(bp)+kc(lp)+kc(p), ta=kc(ba)+kc(a), tg=kc(bg)+kc(g)+(school?kc(sn):0);
+  return '<details class="nut"><summary>Quantidades e calorias <span>em casa: pai ≈ '+tp+' · Ana ≈ '+ta+' · Gabriel ≈ '+tg+' kcal</span></summary>'+
+   '<table><caption>Jantar, por pessoa</caption><tbody>'+row("Pai",p)+row("Ana",a)+row("Ana sem hidratos",aLow)+row("Gabriel",g)+'</tbody></table>'+
+   '<table><caption>Resto do dia</caption><tbody>'+row("Pai · pequeno-almoço",bp)+row("Pai · almoço",lp)+row("Ana · pequeno-almoço",ba)+row("Gabriel · pequeno-almoço",bg)+(school?row("Gabriel · lanche da escola",sn):'')+'</tbody></table>'+
+   '<p class="kt"><b>Total do dia em casa:</b> pai ≈ '+tp+' kcal · Ana ≈ '+ta+' kcal (sem hidratos ao jantar ≈ '+(kc(ba)+kc(aLow))+') · Gabriel ≈ '+tg+' kcal. Não conta o almoço fora da Ana nem o almoço da escola do Gabriel.</p></details>';
+}
 function renderMeals(){
   const start=meta.lastTrip?parseDay(meta.lastTrip):parseDay(today());
   const t0=parseDay(today()).getTime();
@@ -547,7 +616,7 @@ function renderMeals(){
       '<p class="dn">'+esc(dish)+'</p>'+
       '<p class="ag">'+(pai||tue||(ag&&!ag.startsWith("+")&&!g)?'<b>Pai:</b> este prato · ':'')+agLine+'</p>'+anaLow+
       '<p class="sm">Pequeno-almoço: pai '+(i%2?'2 ovos e queijo fresco':'3 ovos e manteiga de amendoim')+' · Gabriel '+esc(GB[i%3].toLowerCase())+' · Ana tapioca com claras</p>'+
-      '<p class="sm">Almoço do pai: '+esc(PL[i%3])+(school?' · Gabriel leva lanche para a escola':'')+'</p></li>';
+      '<p class="sm">Almoço do pai: '+esc(PL[i%3])+(school?' · Gabriel leva lanche para a escola':'')+'</p>'+nutBlock(i,tue,school)+'</li>';
   }).join("");
 }
 function route(){
