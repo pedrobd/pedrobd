@@ -171,7 +171,8 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .nut th{text-align:left;font-weight:700;padding:6px 8px 6px 0;vertical-align:top;width:30%;font-size:13px}
 .nut td{padding:6px 0;vertical-align:top;color:var(--ink)}
 .nut td.k{text-align:right;white-space:nowrap;font-weight:700;padding-left:8px;font-variant-numeric:tabular-nums}
-.nut td.k::after{content:" kcal";font-weight:500;color:var(--mute);font-size:12px}
+.nut td.k i{font-style:normal;font-weight:500;color:var(--mute);font-size:12px}
+.nut td.k small{display:block;font-weight:700;color:var(--green2);font-size:12px}
 .nut tr+tr{border-top:1px solid var(--line)}
 .nut .kt{font-size:13px;color:var(--mute);margin:4px 0 6px}
 .day .low{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--chip);color:var(--ink);font-size:13.5px}
@@ -576,6 +577,12 @@ iognat:["iogurte natural",88,"iogurte natural","iogurtes naturais"],estrel:["Est
 folhas:["folhas",18],pepino:["pepino",15],abacate:["abacate",160],azeitonas:["azeitonas",145],nozes:["nozes",654],sementes:["sementes",570],
 croissant:["croissant",180,"croissant","croissants"],babybel:["Babybel",61,"Babybel","Babybel"],fruta:["peça de fruta",72,"peça de fruta","peças de fruta"],
 marinh:["marinheiras",470],snack:["snack de bebé",80,"pacote de snacks de bebé","pacotes de snacks de bebé"]};
+// proteína: g por 100 g, ou por unidade quando o alimento tem unidade
+const PROT={dourada:24,salmao:25,pescada:18,camarao:24,atum:25,salmaolata:23,tofu:13,tofufum:16,frango:31,peru:29,carne:19,hamb:17,dourad:12,
+ovo:6.3,claras:11,salada:1,brocolos:2.8,espinafres:2.9,courgette:1.2,cogumelos:3.1,abobora:1,cenoura:.9,tomate:.9,cebola:1.1,polpa:1.3,sopa:1.5,
+azeite:0,arroz:2.7,batata:2,esparguete:5.8,fritas:2.5,pao:9,grao:8,pizza:10,tapioca:0,mamendoim:25,qfresco:11,panq:6,nutella:6,smarties:4.5,
+iognat:4.5,estrel:7,leite:3.3,folhas:1.3,pepino:.7,abacate:2,azeitonas:1,nozes:15,sementes:20,croissant:4,babybel:4.4,fruta:.6,marinh:7,snack:1};
+const pg=l=>Math.round(l.reduce((t,[k,v])=>t+(NUT[k][2]?PROT[k]*v:PROT[k]*v/100),0));
 const CARB=new Set(["arroz","batata","esparguete","fritas","pao","grao","pizza"]);
 // por jantar: [pai, Ana, Gabriel]; cada um "chave quantidade, …" (gramas, ou unidades quando o alimento as tem)
 const DQ=[
@@ -605,18 +612,19 @@ const kc=l=>Math.round(l.reduce((t,[k,v])=>{const n=NUT[k];return t+(n[2]?n[1]*v
 const frac=v=>({0.3:"um fio de",0.5:"½",1.5:"1½"})[v]??String(v).replace(".",",");
 const qtxt=l=>l.map(([k,v])=>{const n=NUT[k];if(k==="azeite")return v===.3?"um fio de azeite":frac(v)+" c. sopa de azeite";
  return n[2]?frac(v)+" "+(v>1?n[3]:n[2]):(k==="leite"?v+" ml de leite":v+" g de "+n[0])}).join(", ");
-const lowOf=l=>{const r=l.filter(([k])=>!CARB.has(k));const s=r.find(x=>x[0]==="salada");if(s)s[1]+=100;else r.push(["salada",150]);return r};
+const lowOf=l=>{const r=l.filter(([k])=>!CARB.has(k)).map(([k,v])=>[k,v]);const s=r.find(x=>x[0]==="salada");if(s)s[1]+=100;else r.push(["salada",150]);return r};
 function nutBlock(i,tue,school){
   let [p,a,g]=DQ[i].map(PQ);
   if(tue){a=[["pizza",180]];g=[["pizza",120]]}
   const aLow=tue?p.map(([k,v])=>[k,k==="ovo"||k==="azeite"?v:Math.round(v*.8/10)*10]):lowOf(a);
   const bp=PQ(BRK.pai[i%2]),ba=PQ(BRK.ana),bg=PQ(BRK.g[i%3]),lp=PQ(LUN[i%3]),sn=PQ(SNK);
-  const row=(who,l,extra)=>'<tr><th>'+who+'</th><td>'+esc(qtxt(l))+(extra||'')+'</td><td class="k">'+kc(l)+'</td></tr>';
+  const row=(who,l,pro)=>'<tr><th>'+who+'</th><td>'+esc(qtxt(l))+'</td><td class="k">'+kc(l)+'<i> kcal</i>'+(pro?'<small>'+pg(l)+' g prot.</small>':'')+'</td></tr>';
+  const ptp=pg(bp)+pg(lp)+pg(p);
   const tp=kc(bp)+kc(lp)+kc(p), ta=kc(ba)+kc(a), tg=kc(bg)+kc(g)+(school?kc(sn):0);
-  return '<details class="nut"><summary>Quantidades e calorias <span>em casa: pai ≈ '+tp+' · Ana ≈ '+ta+' · Gabriel ≈ '+tg+' kcal</span></summary>'+
-   '<table><caption>Jantar, por pessoa</caption><tbody>'+row("Pai",p)+row("Ana",a)+row("Ana sem hidratos",aLow)+row("Gabriel",g)+'</tbody></table>'+
-   '<table><caption>Resto do dia</caption><tbody>'+row("Pai · pequeno-almoço",bp)+row("Pai · almoço",lp)+row("Ana · pequeno-almoço",ba)+row("Gabriel · pequeno-almoço",bg)+(school?row("Gabriel · lanche da escola",sn):'')+'</tbody></table>'+
-   '<p class="kt"><b>Total do dia em casa:</b> pai ≈ '+tp+' kcal · Ana ≈ '+ta+' kcal (sem hidratos ao jantar ≈ '+(kc(ba)+kc(aLow))+') · Gabriel ≈ '+tg+' kcal. Não conta o almoço fora da Ana nem o almoço da escola do Gabriel.</p></details>';
+  return '<details class="nut"><summary>Quantidades e calorias <span>em casa: pai ≈ '+tp+' kcal e '+ptp+' g de proteína · Ana ≈ '+ta+' · Gabriel ≈ '+tg+' kcal</span></summary>'+
+   '<table><caption>Jantar, por pessoa</caption><tbody>'+row("Pai",p,1)+row("Ana",a)+row("Ana sem hidratos",aLow)+row("Gabriel",g)+'</tbody></table>'+
+   '<table><caption>Resto do dia</caption><tbody>'+row("Pai · pequeno-almoço",bp,1)+row("Pai · almoço",lp,1)+row("Ana · pequeno-almoço",ba)+row("Gabriel · pequeno-almoço",bg)+(school?row("Gabriel · lanche da escola",sn):'')+'</tbody></table>'+
+   '<p class="kt"><b>Proteína do Pedro:</b> ≈ '+ptp+' g no dia (pequeno-almoço '+pg(bp)+' g · almoço '+pg(lp)+' g · jantar '+pg(p)+' g).</p><p class="kt"><b>Total do dia em casa:</b> pai ≈ '+tp+' kcal · Ana ≈ '+ta+' kcal (sem hidratos ao jantar ≈ '+(kc(ba)+kc(aLow))+') · Gabriel ≈ '+tg+' kcal. Não conta o almoço fora da Ana nem o almoço da escola do Gabriel.</p></details>';
 }
 function renderMeals(){
   const start=meta.lastTrip?parseDay(meta.lastTrip):parseDay(today());
