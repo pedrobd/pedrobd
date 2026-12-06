@@ -174,6 +174,8 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .nut td.k i{font-style:normal;font-weight:500;color:var(--mute);font-size:12px}
 .nut td.k small{display:block;font-weight:700;color:var(--green2);font-size:12px}
 .nut tr+tr{border-top:1px solid var(--line)}
+.nut .it{display:block;padding:1px 0 1px 12px;position:relative}.nut .it::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+.nut tr.fam th,.nut tr.fam td{background:var(--chip);padding:8px 10px}.nut tr.fam th{border-radius:10px 0 0 10px;color:var(--green2)}.nut tr.fam td{border-radius:0 10px 10px 0}
 .nut .kt{font-size:13px;color:var(--mute);margin:4px 0 6px}
 .day .low{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--chip);color:var(--ink);font-size:13.5px}
 .day .low+.sm{border-top:0}
@@ -610,19 +612,42 @@ const LUN=["folhas 100, tomate 150, pepino 100, abacate 70, azeitonas 20, nozes 
 const SNK="croissant 1, babybel 1, fruta 1, marinh 20, estrel 20, snack 1";
 const kc=l=>Math.round(l.reduce((t,[k,v])=>{const n=NUT[k];return t+(n[2]?n[1]*v:n[1]*v/100)},0)/10)*10;
 const frac=v=>({0.3:"um fio de",0.5:"½",1.5:"1½"})[v]??String(v).replace(".",",");
-const qtxt=l=>l.map(([k,v])=>{const n=NUT[k];if(k==="azeite")return v===.3?"um fio de azeite":frac(v)+" c. sopa de azeite";
- return n[2]?frac(v)+" "+(v>1?n[3]:n[2]):(k==="leite"?v+" ml de leite":v+" g de "+n[0])}).join(", ");
+// medidas caseiras: [gramas por unidade, singular, plural, passo]
+const HU={salmao:[125,"lombo de salmão","lombos de salmão",.5],dourada:[180,"dourada","douradas",.5],pescada:[110,"filete de pescada","filetes de pescada",.5],
+camarao:[12,"camarão","camarões",1],atum:[80,"lata de atum","latas de atum",.5],salmaolata:[110,"lata de salmão","latas de salmão",.5],
+tofu:[200,"bloco de tofu","blocos de tofu",.25],tofufum:[200,"bloco de tofu fumado","blocos de tofu fumado",.25],frango:[150,"peito de frango","peitos de frango",.5],
+peru:[100,"bife de peru","bifes de peru",.5],hamb:[110,"hambúrguer","hambúrgueres",1],dourad:[30,"douradinho","douradinhos",1],
+salada:[100,"taça de salada mista","taças de salada mista",.5],brocolos:[25,"raminho de brócolos","raminhos de brócolos",1],
+espinafres:[30,"mão-cheia de espinafres","mãos-cheias de espinafres",1],courgette:[250,"courgette","courgettes",.5],cogumelos:[20,"cogumelo","cogumelos",1],
+abobora:[120,"chávena de abóbora em cubos","chávenas de abóbora em cubos",.5],cenoura:[80,"cenoura","cenouras",.5],tomate:[120,"tomate","tomates",.5],
+cebola:[150,"cebola","cebolas",.25],polpa:[240,"chávena de polpa de tomate","chávenas de polpa de tomate",.25],sopa:[280,"prato de sopa","pratos de sopa",.5],
+arroz:[160,"chávena de arroz cozido","chávenas de arroz cozido",.25],batata:[150,"batata média","batatas médias",.5],esparguete:[140,"chávena de esparguete cozido","chávenas de esparguete cozido",.25],
+fritas:[100,"tigela pequena de batata frita","tigelas pequenas de batata frita",.5],pao:[25,"fatia de pão","fatias de pão",1],grao:[240,"lata de grão (escorrido)","latas de grão (escorrido)",.25],
+pizza:[50,"fatia de pizza","fatias de pizza",1],claras:[33,"clara","claras",1],abacate:[140,"abacate","abacates",.25],azeitonas:[3.5,"azeitona","azeitonas",1],
+nozes:[5,"noz","nozes",1],sementes:[10,"c. sopa de sementes","c. sopa de sementes",.5],folhas:[30,"mão-cheia de folhas","mãos-cheias de folhas",1],
+pepino:[200,"pepino","pepinos",.25],mamendoim:[20,"c. sopa de manteiga de amendoim","c. sopa de manteiga de amendoim",.5],tapioca:[13,"c. sopa de goma de tapioca","c. sopa de goma de tapioca",1],
+panq:[35,"panqueca pequena","panquecas pequenas",1],nutella:[15,"c. sobremesa de Nutella","c. sobremesa de Nutella",.5],estrel:[30,"taça de Estrelitas","taças de Estrelitas",.5],
+leite:[200,"copo de leite","copos de leite",.5],marinh:[7,"bolacha marinheira","bolachas marinheiras",1]};
+const FR={0.25:"¼",0.5:"½",0.75:"¾"};
+const nfmt=v=>{const i=Math.floor(v),f=+(v-i).toFixed(2);return (i?String(i):"")+(FR[f]||(f?String(f).slice(1).replace(".",","):""))||"0"};
+const hu=(k,g)=>{const h=HU[k];if(!h)return null;const n=Math.max(h[3],Math.round(g/h[0]/h[3])*h[3]);return nfmt(n)+" "+(n>1?h[2]:h[1])};
+const qlist=l=>l.map(([k,v])=>{const n=NUT[k];if(k==="azeite"){const r=Math.round(v*2)/2;return v<.5?"um fio de azeite":nfmt(r||.5)+" c. sopa de azeite"}
+ if(n[2])return frac(v)+" "+(v>1?n[3]:n[2]);const h=hu(k,v);const w=k==="leite"?v+" ml":(k==="arroz"?v+" g, ≈ "+Math.round(v/2.8/5)*5+" g cru":k==="esparguete"?v+" g, ≈ "+Math.round(v/2.4/5)*5+" g cru":"≈ "+v+" g");
+ return (h?h+" ("+w+")":v+" g de "+n[0]).replace(/(≈|\d) (g|ml|\d)/g,"$1\u00a0$2").replace(/≈ /g,"≈\u00a0")});
+const qtxt=l=>qlist(l).join(", ");
+const qhtml=l=>qlist(l).map(x=>'<span class="it">'+esc(x)+'</span>').join("");
+const famOf=(...ls)=>{const m=new Map();for(const l of ls)for(const [k,v] of l)m.set(k,(m.get(k)||0)+v);return [...m]};
 const lowOf=l=>{const r=l.filter(([k])=>!CARB.has(k)).map(([k,v])=>[k,v]);const s=r.find(x=>x[0]==="salada");if(s)s[1]+=100;else r.push(["salada",150]);return r};
 function nutBlock(i,tue,school){
   let [p,a,g]=DQ[i].map(PQ);
-  if(tue){a=[["pizza",180]];g=[["pizza",120]]}
+  if(tue){a=[["pizza",200]];g=[["pizza",100]]}
   const aLow=tue?p.map(([k,v])=>[k,k==="ovo"||k==="azeite"?v:Math.round(v*.8/10)*10]):lowOf(a);
   const bp=PQ(BRK.pai[i%2]),ba=PQ(BRK.ana),bg=PQ(BRK.g[i%3]),lp=PQ(LUN[i%3]),sn=PQ(SNK);
-  const row=(who,l,pro)=>'<tr><th>'+who+'</th><td>'+esc(qtxt(l))+'</td><td class="k">'+kc(l)+'<i> kcal</i>'+(pro?'<small>'+pg(l)+' g prot.</small>':'')+'</td></tr>';
+  const row=(who,l,pro)=>'<tr><th>'+who+'</th><td>'+qhtml(l)+'</td><td class="k">'+kc(l)+'<i> kcal</i>'+(pro?'<small>'+pg(l)+' g prot.</small>':'')+'</td></tr>';
   const ptp=pg(bp)+pg(lp)+pg(p);
   const tp=kc(bp)+kc(lp)+kc(p), ta=kc(ba)+kc(a), tg=kc(bg)+kc(g)+(school?kc(sn):0);
   return '<details class="nut"><summary>Quantidades e calorias <span>em casa: pai ≈ '+tp+' kcal e '+ptp+' g de proteína · Ana ≈ '+ta+' · Gabriel ≈ '+tg+' kcal</span></summary>'+
-   '<table><caption>Jantar, por pessoa</caption><tbody>'+row("Pai",p,1)+row("Ana",a)+row("Ana sem hidratos",aLow)+row("Gabriel",g)+'</tbody></table>'+
+   '<table><caption>Jantar, por pessoa</caption><tbody>'+'<tr class="fam"><th>Para cozinhar (os três)</th><td colspan="2">'+qhtml(famOf(p,a,g))+'</td></tr>'+row("Pai",p,1)+row("Ana",a)+(tue||a.some(([k])=>CARB.has(k))?row("Ana sem hidratos",aLow):'')+row("Gabriel",g)+'</tbody></table>'+
    '<table><caption>Resto do dia</caption><tbody>'+row("Pai · pequeno-almoço",bp,1)+row("Pai · almoço",lp,1)+row("Ana · pequeno-almoço",ba)+row("Gabriel · pequeno-almoço",bg)+(school?row("Gabriel · lanche da escola",sn):'')+'</tbody></table>'+
    '<p class="kt"><b>Proteína do Pedro:</b> ≈ '+ptp+' g no dia (pequeno-almoço '+pg(bp)+' g · almoço '+pg(lp)+' g · jantar '+pg(p)+' g).</p><p class="kt"><b>Total do dia em casa:</b> pai ≈ '+tp+' kcal · Ana ≈ '+ta+' kcal (sem hidratos ao jantar ≈ '+(kc(ba)+kc(aLow))+') · Gabriel ≈ '+tg+' kcal. Não conta o almoço fora da Ana nem o almoço da escola do Gabriel.</p></details>';
 }
