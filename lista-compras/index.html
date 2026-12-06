@@ -81,6 +81,23 @@ form.add button{border:0;background:var(--green);color:var(--onG);font-weight:70
 .jump svg{width:20px;height:20px}
 .tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 main{padding-bottom:48px}
+.spend{margin-top:16px;background:var(--paper);border-radius:var(--r);padding:14px 16px 12px;box-shadow:var(--shadow)}
+.sp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sp-h h2{margin:0;font:700 17px/1.2 var(--disp);letter-spacing:-.01em}
+#spSum{font-weight:700;font-size:14px;color:var(--green2);white-space:nowrap}
+.sp-p{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+.sp-f{display:flex;flex-wrap:wrap;gap:8px}
+.sp-f input{flex:1 1 180px;min-height:48px;border:0;border-radius:14px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font-size:16px}
+.sp-f select{flex:0 1 auto;min-height:48px;border:0;border-radius:14px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--line);padding:0 10px;font:inherit;font-size:15px;color:var(--ink)}
+.sp-f input:focus,.sp-f select:focus{outline:2px solid var(--green2)}
+.sp-err{margin:6px 0 0;font-size:13px;color:var(--tomT);min-height:0}.sp-err:empty{display:none}
+ul.sp-l{background:none;box-shadow:none;border-radius:0;margin-top:8px}
+.sp-l li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sp-l li span{flex:1}.sp-l li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-l li small{color:var(--mute);font-size:12.5px}
+.sp-l .x{width:40px;height:40px}
+.sp-hist summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--mute)}
+#meals .plan{background:var(--tomS)}
 .status{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--tomS);font-size:14px}
 .status:empty{display:none}
 /* categorias e artigos */
@@ -217,10 +234,23 @@ body:not([data-view=refeicoes]) #meals{display:none}
     <div><h3>Lanche da escola</h3><p><b>Gabriel, dias úteis:</b> croissant, 1 Babybel, uma peça de fruta, marinheiras, um saquinho de Estrelitas e um pacote de snacks de bebé.</p></div>
   </div>
   <p class="tip">As quantidades e calorias em cada dia são estimativas por pessoa, com valores médios de tabela (peixe e carne já cozinhados, arroz e massa cozidos). Servem para ter uma ideia, não substituem um plano de um nutricionista.</p>
+  <p class="tip plan" id="mealNote" hidden></p>
   <p class="tip">Sopa: 1 sopa camponesa familiar já feita (0,9 kg) por semana, para acompanhar os jantares. Os dias contam a partir da última ida às compras. Peixe fresco e folhas nos primeiros dias; congele o salmão do dia 11 logo ao chegar.</p>
   <ol class="days" id="days"></ol>
 </section>
 <main class="wrap">
+  <section class="spend" id="spend" aria-labelledby="spendT">
+    <div class="sp-h"><h2 id="spendT">Valor da compra</h2><span id="spSum"></span></div>
+    <p class="sp-p" id="spP">Quando for às compras, cole aqui o total do talão.</p>
+    <form class="sp-f" id="spForm" autocomplete="off">
+      <input id="spIn" inputmode="decimal" placeholder="Ex.: 187,45 ou cole o texto do talão" aria-label="Total pago, em euros">
+      <select id="spStore" aria-label="Supermercado"><option>Continente</option><option>Pingo Doce</option><option>Outro</option></select>
+      <button class="btn" type="submit">Guardar</button>
+    </form>
+    <p class="sp-err" id="spErr" aria-live="polite"></p>
+    <ul class="sp-l" id="spList"></ul>
+    <details class="sp-hist" id="spHist" hidden><summary>Idas anteriores</summary><ul class="sp-l" id="spOld"></ul></details>
+  </section>
   <p class="status" id="status">A carregar a lista…</p>
   <div id="list"></div>
   <details class="sug" id="sugBox" open><summary>Sugestões que não estão na lista</summary><div class="chips" id="sug"></div></details>
@@ -416,10 +446,10 @@ function guessCat(name){
   for(const [c,words] of Object.entries(KW))for(const w of words.split(" "))if(k.split(" ").some(t=>t.startsWith(sing(w))))return c;
   return "out";
 }
-let items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
+let trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
 // ---------- armazenamento: partilhado (db) ou só neste aparelho ----------
 const LS="lista-compras-v1";
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()]}))}catch(e){}}
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 async function addItem(it){
   if(db){const ref=db.collection("items").doc();await ref.set(it);return ref.id}
@@ -428,6 +458,8 @@ async function addItem(it){
 async function putItem(id,it){if(db)return db.collection("items").doc(id).set(it);items.set(id,{...it,id});saveLocal();render()}
 async function updItem(id,p){if(db)return db.collection("items").doc(id).update(p);const o=items.get(id);if(o){items.set(id,{...o,...p});saveLocal();render()}}
 async function delItem(id){if(db)return db.collection("items").doc(id).delete();items.delete(id);saveLocal();render()}
+async function addTrip(t){if(db){await db.collection("trips").doc().set(t);return}const id=rid();trips.set(id,{...t,id});saveLocal();render()}
+async function delTrip(id){if(db)return db.collection("trips").doc(id).delete();trips.delete(id);saveLocal();render()}
 async function setMeta(m){meta={...meta,...m};if(db)return db.doc("meta/state").set(meta);saveLocal();render()}
 async function many(fns){for(let i=0;i<fns.length;i+=8)await Promise.all(fns.slice(i,i+8).map(f=>f().catch(err)))}
 function err(e){$("#status").textContent=e&&e.code==="quota_exceeded"?"A lista está cheia: apague alguns artigos.":"Não foi possível guardar. Tente outra vez daqui a pouco.";}
@@ -467,13 +499,7 @@ function render(){
   const sug=BASE.filter(b=>!have.has(key(b[1])));
   $("#sugBox").hidden=!sug.length;
   $("#sug").innerHTML=CATS.map(([c,label])=>{const s=sug.filter(b=>b[0]===c);return s.length?'<h3>'+esc(label)+'</h3>'+s.map(b=>'<button type="button" data-b="'+BASE.indexOf(b)+'">'+esc(b[1])+'</button>').join(""):""}).join("");
-  if(meta.lastTrip){
-    const next=parseDay(meta.lastTrip);next.setDate(next.getDate()+15);
-    const days=Math.round((next-parseDay(today()))/864e5);
-    const nd=next.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
-    $("#tripTxt").innerHTML="Próxima ida: <b>"+esc(nd)+"</b> · "+(days>1?"faltam "+days+" dias":days===1?"amanhã":days===0?"hoje":"já passou "+(-days)+(days===-1?" dia":" dias"));
-  }
-}
+  renderTrip(ta);}
 $("#addJump").onclick=()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});$("#addIn").focus({preventScroll:true})};
 // ---------- ditado e texto livre ----------
 const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12,quinze:15,vinte:20};
@@ -684,12 +710,60 @@ $("#finish").addEventListener("click",()=>{
    {label:"Recomeçar com a lista base",fn:async()=>{await resetBase(true);setMeta({lastTrip:today()}).catch(err)}},
    {label:"Só tirar o que comprei",cls:"alt",fn:async()=>{await clearDone();setMeta({lastTrip:today()}).catch(err)}}]);
 });
-$("#tripBtn").addEventListener("click",()=>setMeta({lastTrip:today()}).catch(err));
+$("#tripBtn").addEventListener("click",()=>{
+  if(!meta.lastTrip){setMeta({lastTrip:today()}).catch(err);toast("Boas compras! Os 15 dias contam a partir de hoje.");return}
+  const d=parseDay(meta.lastTrip).toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+  dialog("Ida às compras","A ida atual começou "+(meta.lastTrip===today()?"hoje":"a "+d)+".",[
+   {label:"Hoje vou outra vez às compras",fn:()=>setMeta({lastTrip:today()}).catch(err)},
+   {label:"Afinal ainda não fui",cls:"alt",fn:()=>setMeta({lastTrip:null}).catch(err)}]);
+});
+const eur2=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+function renderTrip(ta){
+  const lt=meta.lastTrip;
+  $("#tripBtn").textContent=lt?(lt===today()?"Às compras hoje":"Mudar ida"):"Hoje vou às compras";
+  const note=$("#mealNote");
+  if(!lt){
+    $("#tripTxt").innerHTML="Ainda não foi às compras. Carregue em <b>Hoje vou às compras</b> no dia em que for: os 15 dias começam aí.";
+    note.hidden=false;note.textContent="Ainda não foi às compras: por agora as datas contam a partir de hoje e acertam-se sozinhas quando carregar em “Hoje vou às compras”.";
+  }else{
+    note.hidden=true;
+    const next=parseDay(lt);next.setDate(next.getDate()+15);
+    const days=Math.round((next-parseDay(today()))/864e5);
+    const nd=next.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+    const sd=lt===today()?"hoje":parseDay(lt).toLocaleDateString("pt-PT",{day:"numeric",month:"short"});
+    $("#tripTxt").innerHTML="Compras: <b>"+esc(sd)+"</b> · próxima ida <b>"+esc(nd)+"</b> ("+(days>1?"faltam "+days+" dias":days===1?"amanhã":days===0?"hoje":"já passou "+(-days)+(days===-1?" dia":" dias"))+")";
+  }
+  // valor da compra
+  const cur=[...trips.values()].filter(t=>lt&&t.d===lt).sort((a,b)=>a.t-b.t);
+  const sum=cur.reduce((t,x)=>t+x.v,0);
+  $("#spSum").textContent=cur.length?"Pago "+eur2(sum)+(ta?" · estimativa "+eur(ta):""):"";
+  $("#spP").textContent=!lt?"Quando for às compras, carregue em “Hoje vou às compras” e depois cole aqui o total do talão.":cur.length?(ta?(sum<=ta?"Ficou "+eur2(ta-sum)+" abaixo da estimativa.":"Ficou "+eur2(sum-ta)+" acima da estimativa."):"")+" Se foi a mais de um supermercado, junte cada talão.":"Cole aqui o total do talão desta ida. Se for a dois supermercados, guarde os dois.";
+  $("#spList").innerHTML=cur.map(t=>'<li data-t="'+esc(t.id)+'"><span>'+esc(t.s||"")+' <small>'+esc(parseDay(t.d).toLocaleDateString("pt-PT",{day:"numeric",month:"short"}))+'</small></span><b>'+eur2(t.v)+'</b><button class="x" type="button" aria-label="Apagar talão de '+eur2(t.v)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></li>').join("");
+  const old={};for(const t of trips.values())if(t.d!==lt)(old[t.d]=old[t.d]||[]).push(t);
+  const ks=Object.keys(old).sort().reverse();
+  $("#spHist").hidden=!ks.length;
+  $("#spOld").innerHTML=ks.map(d=>{const l=old[d],v=l.reduce((a,x)=>a+x.v,0),e=l.find(x=>x.e)?.e;return '<li><span>'+esc(parseDay(d).toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"}))+' <small>'+esc([...new Set(l.map(x=>x.s))].join(" + "))+(e?' · estimativa '+eur(e):'')+'</small></span><b>'+eur2(v)+'</b></li>'}).join("");
+}
+function parseEuro(txt){
+  const m=[...String(txt).replace(/\s/g," ").matchAll(/(\d{1,3}(?:[ .]\d{3})*|\d+)[,.](\d{2})(?!\d)/g)];
+  if(m.length){const v=m.map(x=>+(x[1].replace(/[ .]/g,"")+"."+x[2]));const t=String(txt).toLowerCase();const i=t.lastIndexOf("total");
+    if(i>=0){const after=m.find(x=>x.index>i);if(after)return +(after[1].replace(/[ .]/g,"")+"."+after[2])}return Math.max(...v)}
+  const n=String(txt).match(/\d+/);return n?+n[0]:NaN;
+}
+$("#spForm").addEventListener("submit",e=>{
+  e.preventDefault();const v=parseEuro($("#spIn").value);
+  if(!(v>0&&v<5000)){$("#spErr").textContent="Não encontrei um valor. Escreva só o total, por exemplo 187,45.";return}
+  $("#spErr").textContent="";
+  if(!meta.lastTrip)setMeta({lastTrip:today()}).catch(err);
+  let ta=0;for(const i of items.values()){const pr=price(i);if(pr)ta+=pr.a}
+  addTrip({d:meta.lastTrip||today(),v:Math.round(v*100)/100,s:$("#spStore").value,e:Math.round(ta*100)/100,t:Date.now()}).then(()=>{$("#spIn").value="";toast("Guardado: "+eur2(v))}).catch(err);
+});
+$("#spList").addEventListener("click",e=>{const li=e.target.closest("li");if(li&&e.target.closest(".x"))delTrip(li.dataset.t).catch(err)});
 $("#reset").addEventListener("click",()=>dialog("Recomeçar a lista?","Apaga a lista atual e volta à proposta base para 15 dias.",[{label:"Sim, recomeçar",cls:"warn",fn:()=>resetBase(false)}]));
 // ---------- arranque ----------
 function startLocal(){
   local=true;
-  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i)}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t)}}catch(e){}
   if(!items.size)for(const it of baseItems()){const id=rid();items.set(id,{...it,id})}
   $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();
 }
@@ -706,6 +780,7 @@ $("#status").dataset.loading="1";route();render();
       if(!snap.metadata.fromCache){clearTimeout(timer);$("#status").textContent="";delete $("#status").dataset.loading}
       render();
     },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
+    db.collection("trips").onSnapshot(snap=>{trips=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));render()},()=>{});
     db.doc("meta/state").onSnapshot(s=>{meta=s.exists?{...s.data()}:{};render()},()=>{});
   }).catch(startLocal);
   c.use("sample").then(sm=>{sampleFn=sm||null}).catch(()=>{});
