@@ -127,7 +127,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 <header>
   <div class="wrap">
     <h1>Lista de compras</h1>
-    <p class="diet">15 dias de refeições: o pai não come hidratos, fruta doce nem carne (legumes, saladas com peixe, tofu ou ovos, e frutos secos); a Ana e o Gabriel comem de tudo e jantam pizza à terça.</p>
+    <p class="diet">15 dias de refeições: o pai não come hidratos, fruta doce nem carne; a Ana come de tudo, tofu incluído; o Gabriel come peixe ou carne, ovos cozidos ou estrelados, e janta pizza à terça com a Ana.</p>
     <div class="trip"><span id="tripTxt">Uma ida ao supermercado a cada 15 dias</span><button id="tripBtn" type="button">Fiz compras hoje</button></div>
     <div class="tot"><b id="totA">—</b><span id="totS"></span></div>
     <nav class="tabs" aria-label="Secções"><a href="#lista" id="tabL">Lista de compras</a><a href="#refeicoes" id="tabR">Refeições</a></nav>
@@ -152,7 +152,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 <section class="wrap" id="meals" aria-labelledby="mealsT">
   <h2 class="mt" id="mealsT">Refeições para 15 dias</h2>
   <div class="routine">
-    <div><h3>Pequeno-almoço</h3><p><b>Ana:</b> tapioca com claras.</p><p><b>Pai:</b> 3 ovos com claras e manteiga de amendoim, ou 2 ovos com claras e um queijo fresco (alterna).</p><p><b>Gabriel:</b> ao jantar só come peixe ou carne. Ao pequeno-almoço roda entre panquecas caseiras com Nutella e iogurte Smarties, iogurte natural, ou Estrelitas com leite.</p></div>
+    <div><h3>Pequeno-almoço</h3><p><b>Ana:</b> tapioca com claras.</p><p><b>Pai:</b> 3 ovos com claras e manteiga de amendoim, ou 2 ovos com claras e um queijo fresco (alterna).</p><p><b>Gabriel:</b> ao jantar come peixe ou carne (não come tofu; ovos só cozidos ou estrelados). Ao pequeno-almoço roda entre panquecas caseiras com Nutella e iogurte Smarties, iogurte natural, ou Estrelitas com leite.</p></div>
     <div><h3>Almoço</h3><p><b>Pai, em casa:</b> salada grande (folhas, tomate, pepino, abacate, azeitonas, nozes e sementes) com atum, salmão em lata ou ovos cozidos.</p><p>A Ana e o Gabriel almoçam fora.</p></div>
     <div><h3>Lanche da escola</h3><p><b>Gabriel, dias úteis:</b> croissant, 1 Babybel, uma peça de fruta, marinheiras, um saquinho de Estrelitas e um pacote de snacks de bebé.</p></div>
   </div>
@@ -197,7 +197,6 @@ const BASE=[["fru", "Alface ou rúcula", "6 embalagens", 1, "pai"],
 ["fru", "Pepino", "3", 1, "pai"],
 ["fru", "Abacates", "5", 1, "pai"],
 ["fru", "Limões", "6", 1],
-["fru", "Pimentos", "3", 1],
 ["fru", "Courgettes", "4", 1],
 ["fru", "Brócolos", "1", 1],
 ["fru", "Couve-flor", "2", 1],
@@ -227,17 +226,18 @@ const BASE=[["fru", "Alface ou rúcula", "6 embalagens", 1, "pai"],
 ["pei", "Pescada congelada", "1,5 kg", 1],
 ["pei", "Bacalhau demolhado congelado", "1 kg", 1],
 ["pei", "Camarão congelado", "1 embalagem", 1],
-["pei", "Tofu firme", "3 blocos", 1],
+["pei", "Tofu firme", "4 blocos", 1],
 ["pei", "Tofu fumado", "1 bloco", 1],
 ["pei", "Atum em lata", "5", 1, "pai"],
 ["pei", "Salmão em lata", "5 latas", 1, "pai"],
-["pei", "Douradinhos de peixe", "2 embalagens", 1, "Gabriel"],
+["pei", "Douradinhos de peixe", "1 embalagem", 1, "Gabriel"],
 ["pei", "Sardinhas em lata", "4", 0],
 ["pei", "Tempeh ou seitan", "1", 0],
 ["pei", "Hambúrgueres de tofu ou leguminosas", "1 embalagem", 0],
-["car", "Peito de frango", "1 kg", 1],
+["car", "Peito de frango", "750 g", 1],
 ["car", "Carne picada de vaca", "500 g", 1],
 ["car", "Bifes de peru", "500 g", 1],
+["car", "Hambúrgueres de bovino", "1 pack de 2", 1, "Gabriel"],
 ["car", "Fiambre de peru", "1 embalagem", 0],
 ["car", "Salsichas de frango", "1 embalagem", 0],
 ["car", "Lombo de porco", "600 g", 0],
@@ -289,6 +289,7 @@ const BASE=[["fru", "Alface ou rúcula", "6 embalagens", 1, "pai"],
 ["lan", "Sumos 100% pequenos", "6", 0, "Gabriel"],
 ["lan", "Pipocas para micro-ondas", "1", 0],
 ["con", "Pizza margherita Continente", "1 pack de 3", 1, "Ana e Gabriel"],
+["con", "Batata frita congelada", "1 kg", 1, "Gabriel"],
 ["con", "Brócolos congelados", "1 embalagem", 1],
 ["con", "Espinafres congelados", "1 embalagem", 1],
 ["con", "Legumes para sopa", "1 embalagem", 1],
@@ -315,7 +316,7 @@ const BASE=[["fru", "Alface ou rúcula", "6 embalagens", 1, "pai"],
 ["hig", "Champô de criança", "1", 0],
 ["hig", "Toalhitas", "1 pack", 0],
 ["hig", "Lenços de papel", "1 pack", 0]];
-const PR={"Alface ou rúcula":[8.04,7.74],"Espinafres frescos":[3.08,null],"Tomate":[4.41,4.11],"Pepino":[1.33,null],"Abacates":[3.97,4.83],"Limões":[1.19,1.37],"Pimentos":[2.66,2.48],"Courgettes":[2.92,2.52],"Brócolos":[null,0.99],"Couve-flor":[3.84,4.98],"Cogumelos":[4.2,4.19],"Abóbora":[2.47,1.79],"Cenouras":[1.09,1.09],"Cebolas":[2.56,2.98],"Alho":[2.39,3.99],"Salsa ou manjericão":[1.09,0.99],"Batatas":[2.28,2.93],"Batata-doce":[2.39,2.43],"Maçãs":[2.69,2.61],"Bananas":[3.19,1.99],"Peras":[1.75,1.94],"Laranjas":[1.81,2.49],"Kiwis":[6.49,6.98],"Morangos ou uvas":[4.34,5.99],"Croissants":[9.48,8.28],"Cereais Estrelitas":[4.98,4.98],"Pão de forma":[1.39,1.29],"Pão de centeio ou integral 100%":[1.94,1.19],"Flocos de aveia":[2.21,2.01],"Tortilhas (wraps)":[1.49,1.72],"Tostas":[1.29,1.28],"Douradas ou robalos (1.ª semana)":[10.19,7.62],"Salmão (postas)":[24.55,18.59],"Pescada congelada":[10.48,10.25],"Bacalhau demolhado congelado":[16.15,11.99],"Camarão congelado":[3.4,2.65],"Tofu firme":[10.38,9.55],"Tofu fumado":[3.39,null],"Atum em lata":[12.45,12.2],"Salmão em lata":[15.7,15.45],"Douradinhos de peixe":[8.98,5.98],"Sardinhas em lata":[6.14,7.56],"Tempeh ou seitan":[3.99,null],"Hambúrgueres de tofu ou leguminosas":[3.49,null],"Peito de frango":[6.54,6.54],"Carne picada de vaca":[6.44,5.51],"Bifes de peru":[4.49,4.37],"Fiambre de peru":[2.65,2.62],"Salsichas de frango":[2.54,2.84],"Lombo de porco":[3.89,4.19],"Ovos":[22.54,22.47],"Claras de ovo pasteurizadas":[5.98,5.98],"Queijo fresco individual":[5.53,8.05],"Iogurtes naturais":[1.86,2.0],"Iogurte Mix-In Smarties":[6.54,6.57],"Queijos Babybel":[5.18,5.18],"Leite meio-gordo":[3.96,3.94],"Bebida de amêndoa":[9.54,8.58],"Manteiga":[2.09,2.09],"Queijo flamengo fatiado":[1.68,2.07],"Iogurte grego natural sem açúcar":[4.22,4.21],"Kefir natural":[3.98,4.73],"Mozzarella ralada":[3.09,1.77],"Natas":[1.73,1.73],"Goma de tapioca":[8.97,7.8],"Manteiga de amendoim 100%":[2.27,1.72],"Nutella":[4.49,4.49],"Farinha":[3.38,null],"Arroz agulha":[1.15,1.19],"Esparguete":[1.74,2.56],"Grão-de-bico":[1.48,2.58],"Polpa de tomate":[2.02,2.53],"Azeite":[4.72,4.88],"Nozes e amêndoas":[5.74,6.18],"Sementes de chia ou linhaça":[2.9,2.06],"Azeitonas":[2.41,2.09],"Molho de soja":[1.62,3.29],"Café":[2.95,4.11],"Arroz integral":[1.39,1.69],"Massa integral":[2.3,2.78],"Feijão":[2.41,2.27],"Lentilhas":[3.91,3.58],"Quinoa":[2.84,4.12],"Chá":[1.47,null],"Canela":[0.84,null],"Chocolate negro 85%":[2.34,null],"Mel ou compota":[3.59,2.62],"Sal":[0.55,null],"Especiarias (ver o que falta)":[0.74,0.99],"Bolachas marinheiras":[3.18,3.18],"Snacks de bebé":[10.89,10.89],"Queijinhos":[1.99,1.99],"Pacotes de fruta (pouches)":[3.6,4.46],"Bolachas Maria ou integrais":[1.01,1.01],"Barras de cereais":[1.54,1.79],"Sumos 100% pequenos":[1.6,1.6],"Pipocas para micro-ondas":[1.47,0.82],"Pizza margherita Continente":[3.69,3.69],"Brócolos congelados":[null,2.54],"Espinafres congelados":[2.79,null],"Legumes para sopa":[3.49,null],"Ervilhas":[2.66,2.23],"Frutos vermelhos":[1.84,null],"Edamame":[1.99,null],"Gelado":[2.79,2.89],"Água":[2.58,3.66],"Coca-Cola Zero":[3.34,3.98],"Água com gás":[2.29,1.15],"Sumo de laranja":[3.79,null],"Vinho":[4.14,3.49],"Papel de cozinha":[1.72,1.49],"Detergente da loiça":[1.32,1.09],"Pastilhas da máquina":[4.49,null],"Detergente da roupa":[4.44,9.48],"Sacos do lixo":[1.57,1.44],"Esponjas":[1.09,0.69],"Multiusos":[1.99,1.64],"Papel higiénico":[2.64,2.39],"Pasta de dentes":[1.19,null],"Pasta de dentes infantil":[1.04,1.67],"Gel de banho":[1.34,1.77],"Champô de criança":[3.99,1.99],"Toalhitas":[1.12,null],"Lenços de papel":[1.17,1.04]};
+const PR={"Alface ou rúcula":[8.04,7.74],"Espinafres frescos":[3.08,null],"Tomate":[4.41,4.11],"Pepino":[1.33,null],"Abacates":[3.97,4.83],"Limões":[1.19,1.37],"Courgettes":[2.92,2.52],"Brócolos":[null,0.99],"Couve-flor":[3.84,4.98],"Cogumelos":[4.2,4.19],"Abóbora":[2.47,1.79],"Cenouras":[1.09,1.09],"Cebolas":[2.56,2.98],"Alho":[2.39,3.99],"Salsa ou manjericão":[1.09,0.99],"Batatas":[2.28,2.93],"Batata-doce":[2.39,2.43],"Maçãs":[2.69,2.61],"Bananas":[3.19,1.99],"Peras":[1.75,1.94],"Laranjas":[1.81,2.49],"Kiwis":[6.49,6.98],"Morangos ou uvas":[4.34,5.99],"Croissants":[9.48,8.28],"Cereais Estrelitas":[4.98,4.98],"Pão de forma":[1.39,1.29],"Pão de centeio ou integral 100%":[1.94,1.19],"Flocos de aveia":[2.21,2.01],"Tortilhas (wraps)":[1.49,1.72],"Tostas":[1.29,1.28],"Douradas ou robalos (1.ª semana)":[10.19,7.62],"Salmão (postas)":[24.55,18.59],"Pescada congelada":[10.48,10.25],"Bacalhau demolhado congelado":[16.15,11.99],"Camarão congelado":[3.4,2.65],"Tofu firme":[13.84,12.73],"Tofu fumado":[3.39,null],"Atum em lata":[12.45,12.2],"Salmão em lata":[15.7,15.45],"Douradinhos de peixe":[4.49,2.99],"Sardinhas em lata":[6.14,7.56],"Tempeh ou seitan":[3.99,null],"Hambúrgueres de tofu ou leguminosas":[3.49,null],"Peito de frango":[4.91,4.91],"Carne picada de vaca":[6.44,5.51],"Bifes de peru":[4.49,4.37],"Fiambre de peru":[2.65,2.62],"Salsichas de frango":[2.54,2.84],"Lombo de porco":[3.89,4.19],"Ovos":[22.54,22.47],"Claras de ovo pasteurizadas":[5.98,5.98],"Queijo fresco individual":[5.53,8.05],"Iogurtes naturais":[1.86,2.0],"Iogurte Mix-In Smarties":[6.54,6.57],"Queijos Babybel":[5.18,5.18],"Leite meio-gordo":[3.96,3.94],"Bebida de amêndoa":[9.54,8.58],"Manteiga":[2.09,2.09],"Queijo flamengo fatiado":[1.68,2.07],"Iogurte grego natural sem açúcar":[4.22,4.21],"Kefir natural":[3.98,4.73],"Mozzarella ralada":[3.09,1.77],"Natas":[1.73,1.73],"Goma de tapioca":[8.97,7.8],"Manteiga de amendoim 100%":[2.27,1.72],"Nutella":[4.49,4.49],"Farinha":[3.38,null],"Arroz agulha":[1.15,1.19],"Esparguete":[1.74,2.56],"Grão-de-bico":[1.48,2.58],"Polpa de tomate":[2.02,2.53],"Azeite":[4.72,4.88],"Nozes e amêndoas":[5.74,6.18],"Sementes de chia ou linhaça":[2.9,2.06],"Azeitonas":[2.41,2.09],"Molho de soja":[1.62,3.29],"Café":[2.95,4.11],"Arroz integral":[1.39,1.69],"Massa integral":[2.3,2.78],"Feijão":[2.41,2.27],"Lentilhas":[3.91,3.58],"Quinoa":[2.84,4.12],"Chá":[1.47,null],"Canela":[0.84,null],"Chocolate negro 85%":[2.34,null],"Mel ou compota":[3.59,2.62],"Sal":[0.55,null],"Especiarias (ver o que falta)":[0.74,0.99],"Bolachas marinheiras":[3.18,3.18],"Snacks de bebé":[10.89,10.89],"Queijinhos":[1.99,1.99],"Pacotes de fruta (pouches)":[3.6,4.46],"Bolachas Maria ou integrais":[1.01,1.01],"Barras de cereais":[1.54,1.79],"Sumos 100% pequenos":[1.6,1.6],"Pipocas para micro-ondas":[1.47,0.82],"Pizza margherita Continente":[3.69,3.69],"Brócolos congelados":[null,2.54],"Espinafres congelados":[2.79,null],"Legumes para sopa":[3.49,null],"Ervilhas":[2.66,2.23],"Frutos vermelhos":[1.84,null],"Edamame":[1.99,null],"Gelado":[2.79,2.89],"Água":[2.58,3.66],"Coca-Cola Zero":[3.34,3.98],"Água com gás":[2.29,1.15],"Sumo de laranja":[3.79,null],"Vinho":[4.14,3.49],"Papel de cozinha":[1.72,1.49],"Detergente da loiça":[1.32,1.09],"Pastilhas da máquina":[4.49,null],"Detergente da roupa":[4.44,9.48],"Sacos do lixo":[1.57,1.44],"Esponjas":[1.09,0.69],"Multiusos":[1.99,1.64],"Papel higiénico":[2.64,2.39],"Pasta de dentes":[1.19,null],"Pasta de dentes infantil":[1.04,1.67],"Gel de banho":[1.34,1.77],"Champô de criança":[3.99,1.99],"Toalhitas":[1.12,null],"Lenços de papel":[1.17,1.04],"Hambúrgueres de bovino":[4.49,4.49],"Batata frita congelada":[1.85,1.85]};
 const KW={fru:"fruta banana maca laranja pera kiwi limao morango uva abacate melao melancia ananas manga batata cebola alho cenoura tomate alface rucula pepino pimento courgette curgete brocolo abobora espinafre coentro salsa couve cogumelo feijao-verde nabo alho-frances beringela legume",
 pad:"pao paes broa cereal aveia tortilha wrap tosta bolo croissant",
 pei:"peixe tofu salmao pescada bacalhau dourada robalo atum sardinha camarao douradinho tempeh seitan polvo lula carapau marisco",
@@ -454,18 +455,18 @@ async function handleText(text){
 const DIN=[
  ["Douradas grelhadas com salada","","+ batata-doce assada"],
  ["Salmão no forno com brócolos","","+ arroz"],
- ["Omelete de espinafres e cogumelos com salada","","+ batata cozida","douradinhos com batata cozida"],
+ ["Omelete de espinafres e cogumelos com salada","","+ batata cozida","ovos estrelados com batata frita"],
  ["Frango grelhado com salada","Ovos mexidos com espinafres e salada","Frango grelhado com arroz e salada"],
- ["Tofu salteado com pimento, courgette e cogumelos","","Frango salteado com os mesmos legumes e arroz"],
+ ["Tofu salteado com courgette e cogumelos","","+ arroz","frango salteado com arroz"],
  ["Bolonhesa","Tofu desfeito em molho de tomate com fitas de courgette","Esparguete à bolonhesa com carne picada"],
  ["Pescada no forno com tomate, cebola e couve-flor","","+ batata"],
- ["Sopa de legumes e ovos em molho de tomate (shakshuka)","","+ pão","sopa de legumes e douradinhos"],
+ ["Sopa de legumes e ovos em molho de tomate (shakshuka)","","+ pão","hambúrguer com batata frita"],
  ["Bifes de peru com brócolos","Tofu fumado salteado com brócolos","Bifes de peru com arroz e brócolos"],
  ["Bacalhau com espinafres e ovo cozido","","+ grão-de-bico"],
  ["Salmão grelhado com abóbora e courgette assadas","","+ arroz"],
  ["Camarão salteado com alho e courgette","","+ esparguete"],
  ["Pescada cozida com cenoura, couve-flor e ovo","","+ batata"],
- ["Tofu no forno com abóbora e cogumelos","","Frango no forno com abóbora, cogumelos e batata-doce"],
+ ["Tofu no forno com abóbora e cogumelos","","+ batata-doce","frango no forno com batata-doce e brócolos"],
  ["Omelete de atum com salada","","","douradinhos com arroz"]];
 const GB=["Panquecas com Nutella e iogurte Smarties","Iogurte natural","Estrelitas com leite"];
 const PL=["salada com atum","salada com salmão em lata","salada com 3 ovos cozidos"];
