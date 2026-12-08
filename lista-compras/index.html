@@ -526,12 +526,15 @@ const WHO=Object.fromEntries(BASE.filter(b=>b[4]).map(b=>[key(b[1]),b[4]]));
 const PB=Object.fromEntries(BASE.filter(b=>PR[b[1]]).map(b=>[key(b[1]),{c:PR[b[1]][0],p:PR[b[1]][1],q:b[2]}]));
 const qn=q=>{const m=String(q||"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
 const qu=q=>norm(q||"").replace(/[\d.,\s]+/,"").trim().slice(0,3);
+// quantas vezes a quantidade pedida cabe na quantidade do preço: "4" sobre "1 embalagem" = 4; "2 kg" sobre "1 kg" = 2; "2" sobre "1 kg" = 2 embalagens
+function qf(ref,q){const n=qn(q);if(!n)return 1;const a=qn(ref)||1,ua=ref?qu(ref):"",uq=qu(q);
+  if(ua===uq)return n/a;if(!uq||/^(un|pac|emb|fra|lat|gar|cx|cai|sac|pec|rol|tab|bem|bal|mol)/.test(uq))return n;return 1}
 function price(it){
   const num=v=>typeof v==="number"&&isFinite(v)&&v>0&&v<1000;
   let b=PB[key(it.n)];
   if(!b&&Array.isArray(it.pw)&&(num(it.pw[0])||num(it.pw[1])))b={c:num(it.pw[0])?it.pw[0]:null,p:num(it.pw[1])?it.pw[1]:null,q:String(it.pq||"")};
-  if(!b){if(!num(it.pe))return null;let f=1;const a=qn(it.peq),n=qn(it.q);if(a&&n&&qu(it.peq)===qu(it.q))f=n/a;const v=it.pe*f;return {c:v,p:v,a:v,est:true}}
-  let f=1;const a=qn(b.q),n=qn(it.q);if(a&&n&&qu(b.q)===qu(it.q))f=n/a;
+  if(!b){if(!num(it.pe))return null;const v=it.pe*qf(it.peq,it.q);return {c:v,p:v,a:v,est:true}}
+  const f=qf(b.q,it.q);
   const c=b.c!=null?b.c*f:null,p=b.p!=null?b.p*f:null,avg=c!=null&&p!=null?(c+p)/2:(c??p);
   return {c:c??avg,p:p??avg,a:avg};
 }
