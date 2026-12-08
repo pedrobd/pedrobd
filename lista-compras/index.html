@@ -30,13 +30,37 @@ button{cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
 /* cabeçalho */
 header{background:radial-gradient(120% 90% at 100% 0%,var(--green2) 0%,transparent 55%),linear-gradient(160deg,var(--green),var(--green3));color:var(--onG);padding:18px 0 22px;border-radius:0 0 28px 28px}
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.hb{display:flex;gap:8px;margin-left:auto}
+.brand h1{white-space:nowrap}
+@media(max-width:520px){.hb{flex-basis:100%;margin-left:0}.hb #tripBtn{flex:1}}
 .logo{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0003,0 0 0 1px #ffffff26}
 .logo svg{width:100%;height:100%;display:block}
-.brand>div{flex:1}
+.brand>div:not(.hb){flex:1}
 h1{font:700 clamp(22px,5vw,28px)/1.1 var(--disp);margin:0;letter-spacing:-.02em}
 .trip{display:block;font-size:14px;color:#cfe3d6;margin-top:12px}
 .trip b{color:#fff;font-weight:700}
+#cardBtn{flex:none;min-height:44px;border:0;border-radius:999px;background:#ffffff26;color:#fff;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 12px;font-size:14px;font-weight:700}
+#cardBtn svg{width:22px;height:22px}
+.cardv{position:fixed;inset:0;z-index:40;background:#fff;color:#13201a;display:flex;flex-direction:column;overflow:auto;color-scheme:light}
+.cv-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e3e8e2}
+.cv-top h2{flex:1;margin:0;font:700 19px/1.2 var(--disp)}
+.cv-x{width:48px;height:48px;border:0;border-radius:14px;background:#eef3ef;font-size:28px;line-height:1;color:#13201a}
+.cv-body{padding:18px 16px 8px;display:grid;gap:22px;justify-items:center}
+.cv-card{width:100%;max-width:420px;text-align:center}
+.cv-card h3{margin:0 0 10px;font:700 22px/1.2 var(--disp)}
+.cv-code{background:#fff;padding:12px;border-radius:16px;box-shadow:0 0 0 1px #e3e8e2}
+.cv-code svg,.cv-code img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.cv-code img.photo{image-rendering:auto;border-radius:8px}
+.cv-txt{font-size:13px;color:#5d6d64;margin:8px 0 0;overflow-wrap:anywhere}
+.cv-acts{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.cv-acts .btn{min-height:44px;padding:8px 16px}
+.cv-add{padding:8px 16px 28px;max-width:452px;margin:0 auto;width:100%;display:grid;gap:10px}
+.cv-add p{margin:0;color:#5d6d64;font-size:14.5px}
+.cv-add input:not([type]){min-height:48px;border:0;border-radius:14px;background:#f3f5f1;box-shadow:inset 0 0 0 1px #e3e8e2;padding:0 14px;font-size:16px;color:#13201a}
+.cv-add label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cv-add label.btn:focus-within{outline:3px solid var(--tom);outline-offset:2px}
+.cv-msg{font-weight:600}.cv-msg:empty{display:none}
 #tripBtn{flex:none;background:#fff;color:var(--green3);border:0;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:700}
 .hero{margin-top:16px;display:flex;align-items:center;gap:16px;background:#ffffff14;border:1px solid #ffffff22;border-radius:22px;padding:16px 18px;backdrop-filter:blur(6px)}
 .tot{flex:1;display:flex;flex-direction:column;gap:6px}
@@ -220,7 +244,10 @@ body[data-view=avulsas] .hero,body[data-view=avulsas] #tripTxt{display:none}
     <div class="brand">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#22804f"/><stop offset="1" stop-color="#0f4129"/> </linearGradient> <radialGradient id="lgglow" cx=".85" cy=".1" r=".7"> <stop offset="0" stop-color="#5cc48a" stop-opacity=".55"/><stop offset="1" stop-color="#5cc48a" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" rx="116" fill="url(#lgbg)"/> <rect width="512" height="512" rx="116" fill="url(#lgglow)"/> <path d="M262 150c6-46 40-78 92-82-4 52-36 86-84 90" fill="#7fd6a1"/> <path d="M266 160c14-30 36-52 64-66" fill="none" stroke="#17583a" stroke-width="7" stroke-linecap="round"/> <circle cx="204" cy="176" r="44" fill="#ff6b52"/> <path d="M186 138c10 8 26 8 36 0M204 128v14" stroke="#2a8a55" stroke-width="9" stroke-linecap="round" fill="none"/> <path d="M104 214h304l-30 176a34 34 0 0 1-33 28H167a34 34 0 0 1-33-28z" fill="#f2f8f3"/> <rect x="88" y="198" width="336" height="40" rx="20" fill="#ffffff"/> <path d="M196 270v104M256 270v104M316 270v104" stroke="#17583a" stroke-width="18" stroke-linecap="round" opacity=".85"/> </svg></span>
       <div><h1>Lista de compras</h1></div>
+      <div class="hb">
+      <button id="cardBtn" type="button" title="Cartão de cliente para a caixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4M20 17v3"/></svg><span>Cartão</span></button>
       <button id="tripBtn" type="button">Fiz compras hoje</button>
+      </div>
     </div>
     <span class="trip" id="tripTxt">Uma ida ao supermercado a cada 15 dias</span>
     <div class="hero">
@@ -294,6 +321,16 @@ body[data-view=avulsas] .hero,body[data-view=avulsas] #tripTxt{display:none}
   <p class="foot">Preços médios consultados em continente.pt e pingodoce.pt a 5 de dezembro de 2026, para a quantidade indicada: média dos produtos mais baratos que correspondem a cada artigo, quase sempre de marca própria. As promoções e as marcas que escolherem mudam o valor final. Para artigos novos, a página mostra logo uma estimativa e, uma vez por dia, o Claude vai buscar o preço real aos dois sites.</p>
 </main>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Desfazer</button></div>
+<div class="cardv" id="cardV" hidden role="dialog" aria-modal="true" aria-labelledby="cardT">
+  <div class="cv-top"><h2 id="cardT">Cartão para a caixa</h2><button class="cv-x" id="cardClose" type="button" aria-label="Fechar">×</button></div>
+  <div class="cv-body" id="cardBody"></div>
+  <div class="cv-add" id="cardAdd">
+    <p id="cardHelp">Tire uma foto ao QR code do cartão (do Auchan ou outro) ou escolha uma imagem da galeria. Fica guardado para os dois.</p>
+    <input id="cardName" value="Auchan" placeholder="Nome do cartão, ex.: Continente" aria-label="Nome do cartão" autocomplete="off">
+    <label class="btn" id="cardPick">Escolher foto do QR code<input type="file" id="cardFile" accept="image/*" hidden></label>
+    <p class="cv-msg" id="cardMsg" aria-live="polite"></p>
+  </div>
+</div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
   <h3 id="dlgT"></h3><p id="dlgP"></p><div class="acts" id="dlgA"></div>
 </div></div>
@@ -479,10 +516,10 @@ function guessCat(name){
   for(const [c,words] of Object.entries(KW))for(const w of words.split(" "))if(k.split(" ").some(t=>t.startsWith(sing(w))))return c;
   return "out";
 }
-let xitems=new Map(), trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
+let cards=new Map(), xitems=new Map(), trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
 // ---------- armazenamento: partilhado (db) ou só neste aparelho ----------
 const LS="lista-compras-v1";
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()],extra:[...xitems.values()]}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()],extra:[...xitems.values()],cards:[...cards.values()]}))}catch(e){}}
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 async function addItem(it){
   if(db){const ref=db.collection("items").doc();await ref.set(it);return ref.id}
@@ -491,6 +528,57 @@ async function addItem(it){
 async function putItem(id,it){if(db)return db.collection("items").doc(id).set(it);items.set(id,{...it,id});saveLocal();render()}
 async function updItem(id,p){if(db)return db.collection("items").doc(id).update(p);const o=items.get(id);if(o){items.set(id,{...o,...p});saveLocal();render()}}
 async function delItem(id){if(db)return db.collection("items").doc(id).delete();items.delete(id);saveLocal();render()}
+// ---------- cartão de cliente (QR code para a caixa) ----------
+async function cAdd(c){if(db){const r=db.collection("cards").doc();await r.set(c);return r.id}const id=rid();cards.set(id,{...c,id});saveLocal();return id}
+async function cDel(id){if(db)return db.collection("cards").doc(id).delete();cards.delete(id);saveLocal()}
+const CDN={jsqr:"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",qr:"https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"};
+const libs={};
+function lib(k,g){return libs[k]||(libs[k]=new Promise((ok,no)=>{if(window[g])return ok(window[g]);const sc=document.createElement("script");sc.src=CDN[k];sc.onload=()=>window[g]?ok(window[g]):no(new Error(k));sc.onerror=()=>{libs[k]=null;no(new Error(k))};document.head.appendChild(sc)}))}
+async function readCode(bmp){
+  if("BarcodeDetector" in window){try{const r=await new BarcodeDetector().detect(bmp);if(r&&r[0])return {txt:r[0].rawValue,fmt:r[0].format}}catch(e){}}
+  try{const jsQR=await lib("jsqr","jsQR");
+    for(const max of [1400,900,600]){const sc=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc);
+      const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.drawImage(bmp,0,0,w,h);
+      const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"attemptBoth"});if(r&&r.data)return {txt:r.data,fmt:"qr_code"}}}catch(e){}
+  return null;
+}
+function smallJpeg(bmp,max){const sc=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc);
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);return cv.toDataURL("image/jpeg",.82)}
+function openCards(){$("#cardV").hidden=false;document.body.style.overflow="hidden";renderCards();$("#cardClose").focus()}
+function closeCards(){$("#cardV").hidden=true;document.body.style.overflow="";$("#cardMsg").textContent="";$("#cardBtn").focus()}
+async function renderCards(){
+  const all=[...cards.values()].sort((a,b)=>(a.t||0)-(b.t||0));
+  $("#cardHelp").textContent=all.length?"Juntar outro cartão: dê-lhe um nome e escolha a foto do código.":"Tire uma foto ao QR code do cartão (do Auchan ou outro) ou escolha uma imagem da galeria. Fica guardado para os dois.";
+  if(all.length&&$("#cardName").value==="Auchan"&&all.some(c=>c.n==="Auchan"))$("#cardName").value="";
+  $("#cardBody").innerHTML=all.map(c=>'<div class="cv-card" data-c="'+esc(c.id)+'"><h3>'+esc(c.n||"Cartão")+'</h3><div class="cv-code" data-code></div>'+(c.txt&&c.fmt!=="qr_code"?'<p class="cv-txt">'+esc(c.txt)+'</p>':'')+'<div class="cv-acts"><button class="btn alt" type="button" data-photo>'+(c.txt&&c.fmt==="qr_code"?"Ver a foto original":"")+'</button><button class="btn alt" type="button" data-del>Apagar</button></div></div>').join("");
+  for(const el of $("#cardBody").querySelectorAll(".cv-card")){
+    const c=cards.get(el.dataset.c),box=el.querySelector("[data-code]"),ph=el.querySelector("[data-photo]");
+    if(!ph.textContent)ph.remove();
+    const showPhoto=()=>{if(c.img&&/^data:image\/jpeg;base64,/.test(c.img)){const im=new Image();im.className="photo";im.alt="Foto do código do cartão "+(c.n||"");im.src=c.img;box.replaceChildren(im)}};
+    if(c.txt&&c.fmt==="qr_code"){
+      try{const qrcode=await lib("qr","qrcode");const q=qrcode(0,"M");q.addData(c.txt);q.make();box.innerHTML=q.createSvgTag({cellSize:8,margin:4,scalable:true});
+        const sv=box.querySelector("svg");if(sv){sv.setAttribute("role","img");sv.setAttribute("aria-label","QR code do cartão "+(c.n||""))}}catch(e){showPhoto()}
+      if(ph)ph.onclick=()=>{if(box.querySelector("img")){renderCards()}else{showPhoto();ph.textContent="Ver o código limpo"}};
+    }else showPhoto();
+    el.querySelector("[data-del]").onclick=()=>dialog("Apagar o cartão "+(c.n||"")+"?","Deixa de aparecer para os dois.",[{label:"Sim, apagar",cls:"warn",fn:()=>cDel(c.id).then(renderCards).catch(err)}]);
+  }
+}
+$("#cardBtn").addEventListener("click",openCards);
+$("#cardClose").addEventListener("click",closeCards);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cardV").hidden)closeCards()});
+$("#cardFile").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  const msg=$("#cardMsg");msg.textContent="A ler o código…";
+  try{
+    const bmp=await createImageBitmap(f);
+    const code=await readCode(bmp);
+    let img=smallJpeg(bmp,code&&code.fmt==="qr_code"?500:900);
+    const n=($("#cardName").value.trim()||"Cartão").slice(0,40);
+    await cAdd({n,txt:code?code.txt:"",fmt:code?code.fmt:"",img,t:Date.now()});
+    msg.textContent=code?"Pronto: o código foi lido e fica sempre nítido.":"Não consegui ler o código, por isso guardei a foto. Se a caixa não a ler, tire outra mais de perto e direita.";
+    $("#cardName").value="";renderCards();
+  }catch(er){msg.textContent="Não foi possível guardar a foto. Tente outra vez.";}
+});
 async function xAdd(it){if(db){const r=db.collection("extra").doc();await r.set(it);return r.id}const id=rid();xitems.set(id,{...it,id});saveLocal();renderExtra();return id}
 async function xUpd(id,p){if(db)return db.collection("extra").doc(id).update(p);const o=xitems.get(id);if(o){xitems.set(id,{...o,...p});saveLocal();renderExtra()}}
 async function xDel(id){if(db)return db.collection("extra").doc(id).delete();xitems.delete(id);saveLocal();renderExtra()}
@@ -881,7 +969,7 @@ $("#reset").addEventListener("click",()=>dialog("Recomeçar a lista?","Apaga a l
 // ---------- arranque ----------
 function startLocal(){
   local=true;
-  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t);for(const x of s.extra||[])xitems.set(x.id,x)}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t);for(const x of s.extra||[])xitems.set(x.id,x);for(const c of s.cards||[])cards.set(c.id,c)}}catch(e){}
   if(!items.size)for(const it of baseItems()){const id=rid();items.set(id,{...it,id})}
   $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();renderExtra();
 }
@@ -898,6 +986,7 @@ $("#status").dataset.loading="1";route();render();
       if(!snap.metadata.fromCache){clearTimeout(timer);$("#status").textContent="";delete $("#status").dataset.loading}
       render();
     },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
+    db.collection("cards").onSnapshot(snap=>{cards=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));if(!$("#cardV").hidden)renderCards()},()=>{});
     db.collection("extra").onSnapshot(snap=>{xitems=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));renderExtra()},()=>{});
     db.collection("trips").onSnapshot(snap=>{trips=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));render()},()=>{});
     db.doc("meta/state").onSnapshot(s=>{meta=s.exists?{...s.data()}:{};render()},()=>{});
