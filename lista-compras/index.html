@@ -53,7 +53,7 @@ h1{font:700 clamp(22px,5vw,28px)/1.1 var(--disp);margin:0;letter-spacing:-.02em}
 .ring>span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 18px/1 var(--disp)}
 .ring small{display:block;font:700 9px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfe3d6;margin-top:3px}
 .diet{margin:-6px 2px 14px;font-size:14.5px;color:var(--mute);max-width:66ch}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;background:#00000030;padding:4px;border-radius:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:16px;background:#00000030;padding:4px;border-radius:16px}
 .tabs a{color:#e3efe7;text-decoration:none;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;transition:background .2s}
 .tabs a svg{width:18px;height:18px}
 .tabs a[aria-current=page]{background:#fff;color:var(--green3);box-shadow:0 2px 8px #0002}
@@ -114,22 +114,22 @@ section.cat{margin-top:22px;--dot:var(--green2)}
 .cat[data-c=beb]{--dot:#4f7ad6}.cat[data-c=lim]{--dot:#46b39d}.cat[data-c=hig]{--dot:#9c8bd0}.cat[data-c=out]{--dot:#8a978f}
 .tip{font-size:13px;color:var(--mute);margin:-2px 4px 8px}
 ul{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-#list li{display:flex;align-items:center;gap:4px;min-height:60px;padding-inline:4px 4px;position:relative;transition:background .2s}
-#list li+li::before{content:"";position:absolute;top:0;left:52px;right:14px;height:1px;background:var(--line)}
-#list li.done{background:var(--paper2)}
+:is(#list,#xList) li{display:flex;align-items:center;gap:4px;min-height:60px;padding-inline:4px 4px;position:relative;transition:background .2s}
+:is(#list,#xList) li+li::before{content:"";position:absolute;top:0;left:52px;right:14px;height:1px;background:var(--line)}
+:is(#list,#xList) li.done{background:var(--paper2)}
 .ck{flex:none;width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
 .ck span{width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mute) 55%,transparent);display:grid;place-items:center;transition:all .2s}
 .ck:hover span{border-color:var(--green2)}
-#list li.done .ck span{background:var(--green2);border-color:var(--green2);transform:scale(1.05)}
-#list li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+:is(#list,#xList) li.done .ck span{background:var(--green2);border-color:var(--green2);transform:scale(1.05)}
+:is(#list,#xList) li.done .ck span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .nm{flex:1;padding:8px 0;cursor:pointer;overflow-wrap:break-word;hyphens:auto;font-weight:600;font-size:15.5px;line-height:1.3}
-#list li.done .nm{color:var(--mute)}
-#list li.done .t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+:is(#list,#xList) li.done .nm{color:var(--mute)}
+:is(#list,#xList) li.done .t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
 .who{font-size:11.5px;font-weight:700;color:light-dark(#196a40,#5cc48a);background:var(--chip);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .pr{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:2px}
-#list li.done .pr,#list li.done .who{opacity:.8}
+:is(#list,#xList) li.done .pr,:is(#list,#xList) li.done .who{opacity:.8}
 .qty{flex:none;width:160px;border:0;border-radius:10px;background:var(--paper2);text-align:center;padding:8px;font-size:16px;font-weight:600;color:var(--ink)}
-#list li.done .qty{background:transparent;color:var(--mute)}
+:is(#list,#xList) li.done .qty{background:transparent;color:var(--mute)}
 .qty:hover{background:var(--chip)}.qty:focus{background:var(--chip);outline:2px solid var(--green2)}
 .x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);border-radius:12px;display:grid;place-items:center}
 .x svg{width:18px;height:18px}
@@ -149,8 +149,17 @@ details.sug summary{cursor:pointer;font:700 17px/1.2 var(--disp);min-height:48px
 .chips h3{width:100%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:10px 0 0;font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .foot{font-size:12.5px;color:var(--mute);margin-top:20px;line-height:1.55}
-body[data-view=refeicoes] .bar,body[data-view=refeicoes] main{display:none}
+body:not([data-view=lista]) .bar,body:not([data-view=lista]) main{display:none}
 body:not([data-view=refeicoes]) #meals{display:none}
+body:not([data-view=avulsas]) #extra{display:none}
+body[data-view=avulsas] .hero,body[data-view=avulsas] #tripTxt{display:none}
+#extra{padding-bottom:48px}
+.x-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#xCount{font-size:13px;font-weight:700;color:var(--mute)}
+.x-p{margin:-6px 2px 14px;font-size:14.5px;color:var(--mute)}
+.x-tot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px;padding:12px 14px;border-radius:var(--r);background:var(--green);color:var(--onG)}
+.x-tot>b{font:700 24px/1 var(--disp);margin-right:6px;white-space:nowrap}
+@media(max-width:360px){.tabs a svg{display:none}}
 /* refeições */
 #meals{padding-bottom:48px}
 .mt{font:700 clamp(24px,5vw,30px)/1.1 var(--disp);margin:26px 0 14px;letter-spacing:-.02em}
@@ -200,7 +209,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
 .dlg h3{font:700 22px/1.2 var(--disp);margin:0 0 8px;letter-spacing:-.01em}
 .dlg p{margin:0 0 18px;color:var(--mute)}
 .dlg .acts{margin-top:0;flex-direction:column}
-@media(max-width:440px){#list li{display:grid;grid-template-columns:48px 1fr 40px;grid-template-areas:"ck nm x" "ck qty x";align-items:center;column-gap:4px;row-gap:2px;padding-block:6px 8px;min-height:0}#list li .ck{grid-area:ck}#list li .nm{grid-area:nm;padding:2px 0 0}#list li .x{grid-area:x}#list li .qty{grid-area:qty;justify-self:start;width:auto;max-width:100%;min-width:120px;min-height:32px;text-align:left;padding:2px 10px;margin-left:-10px;font-size:14px;background:transparent;color:var(--green2)}#list li .qty:focus{background:var(--chip)}#list li.done .qty{color:var(--mute)}}
+@media(max-width:440px){:is(#list,#xList) li{display:grid;grid-template-columns:48px 1fr 40px;grid-template-areas:"ck nm x" "ck qty x";align-items:center;column-gap:4px;row-gap:2px;padding-block:6px 8px;min-height:0}:is(#list,#xList) li .ck{grid-area:ck}:is(#list,#xList) li .nm{grid-area:nm;padding:2px 0 0}:is(#list,#xList) li .x{grid-area:x}:is(#list,#xList) li .qty{grid-area:qty;justify-self:start;width:auto;max-width:100%;min-width:120px;min-height:32px;text-align:left;padding:2px 10px;margin-left:-10px;font-size:14px;background:transparent;color:var(--green2)}:is(#list,#xList) li .qty:focus{background:var(--chip)}:is(#list,#xList) li.done .qty{color:var(--mute)}}
 @media(max-width:600px){.qty{width:126px;font-size:14px;padding:8px 6px}.x{width:40px}form.add button{padding:0 14px}.ring{width:74px;height:74px}.hero{padding:14px}#tripBtn{padding:0 12px}}
 </style>
 </head>
@@ -217,7 +226,7 @@ body:not([data-view=refeicoes]) #meals{display:none}
       <div class="tot"><span class="lbl">Total estimado</span><b id="totA">—</b><span id="totS"></span></div>
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle class="bgc" cx="42" cy="42" r="36"/><circle id="ringC" cx="42" cy="42" r="36"/></svg><span><span id="ringT">0%<small>feito</small></span></span></div>
     </div>
-    <nav class="tabs" aria-label="Secções"><a href="#lista" id="tabL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Lista</a><a href="#refeicoes" id="tabR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Refeições</a></nav>
+    <nav class="tabs" aria-label="Secções"><a href="#lista" id="tabL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Lista</a><a href="#refeicoes" id="tabR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Refeições</a><a href="#avulsas" id="tabA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Avulsas</a></nav>
     <div class="dict">
       <button class="mic" id="mic" type="button" aria-label="Ditar artigos" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
@@ -249,6 +258,16 @@ body:not([data-view=refeicoes]) #meals{display:none}
   <p class="tip plan" id="mealNote" hidden></p>
   <p class="tip">Sopa: 1 sopa camponesa familiar já feita (0,9 kg) por semana, para acompanhar os jantares. Os dias contam a partir da última ida às compras. Peixe fresco e folhas nos primeiros dias; congele o salmão do dia 11 logo ao chegar.</p>
   <ol class="days" id="days"></ol>
+</section>
+<section class="wrap" id="extra" aria-labelledby="extraT">
+  <div class="x-h"><h2 class="mt" id="extraT">Compra avulsa</h2><span id="xCount"></span></div>
+  <p class="x-p">Uma lista à parte para uma ida rápida, sem mexer na lista dos 15 dias. Com este separador aberto, o que ditar ou escrever lá em cima entra aqui.</p>
+  <div class="x-tot" id="xTot" hidden></div>
+  <div id="xBox"></div>
+  <div class="acts" id="xActs" hidden>
+    <button class="btn" id="xDone" type="button">Tirar os comprados</button>
+    <button class="btn alt" id="xClear" type="button">Apagar a lista avulsa</button>
+  </div>
 </section>
 <main class="wrap">
   <section class="spend" id="spend" aria-labelledby="spendT">
@@ -451,6 +470,7 @@ function price(it){
   const c=b.c!=null?b.c*f:null,p=b.p!=null?b.p*f:null,avg=c!=null&&p!=null?(c+p)/2:(c??p);
   return {c:c??avg,p:p??avg,a:avg};
 }
+const eur2=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
 const eur=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR",maximumFractionDigits:v>=100?0:2});
 function guessCat(name){
   const k=key(name);
@@ -458,10 +478,10 @@ function guessCat(name){
   for(const [c,words] of Object.entries(KW))for(const w of words.split(" "))if(k.split(" ").some(t=>t.startsWith(sing(w))))return c;
   return "out";
 }
-let trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
+let xitems=new Map(), trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
 // ---------- armazenamento: partilhado (db) ou só neste aparelho ----------
 const LS="lista-compras-v1";
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()]}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()],extra:[...xitems.values()]}))}catch(e){}}
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 async function addItem(it){
   if(db){const ref=db.collection("items").doc();await ref.set(it);return ref.id}
@@ -470,6 +490,9 @@ async function addItem(it){
 async function putItem(id,it){if(db)return db.collection("items").doc(id).set(it);items.set(id,{...it,id});saveLocal();render()}
 async function updItem(id,p){if(db)return db.collection("items").doc(id).update(p);const o=items.get(id);if(o){items.set(id,{...o,...p});saveLocal();render()}}
 async function delItem(id){if(db)return db.collection("items").doc(id).delete();items.delete(id);saveLocal();render()}
+async function xAdd(it){if(db){const r=db.collection("extra").doc();await r.set(it);return r.id}const id=rid();xitems.set(id,{...it,id});saveLocal();renderExtra();return id}
+async function xUpd(id,p){if(db)return db.collection("extra").doc(id).update(p);const o=xitems.get(id);if(o){xitems.set(id,{...o,...p});saveLocal();renderExtra()}}
+async function xDel(id){if(db)return db.collection("extra").doc(id).delete();xitems.delete(id);saveLocal();renderExtra()}
 async function addTrip(t){if(db){await db.collection("trips").doc().set(t);return}const id=rid();trips.set(id,{...t,id});saveLocal();render()}
 async function delTrip(id){if(db)return db.collection("trips").doc(id).delete();trips.delete(id);saveLocal();render()}
 async function setMeta(m){meta={...meta,...m};if(db)return db.doc("meta/state").set(meta);saveLocal();render()}
@@ -538,6 +561,7 @@ function findItem(name){
   return best;
 }
 async function handleText(text){
+  if(document.body.dataset.view==="avulsas")return handleExtra(text);
   const chunks=text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(parseChunk).filter(Boolean);
   if(!chunks.length)return;
   const added=[],removed=[],undo={add:[],del:[],upd:[]};
@@ -555,6 +579,46 @@ async function handleText(text){
   }
   toast([added.length?"Na lista: "+added.join(", "):"",removed.length?"Removido: "+removed.join(", "):""].filter(Boolean).join(" · ")||"Não encontrei esse artigo",undo);
 }
+function findX(name){const k=key(name);let best=null;for(const i of xitems.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}return best}
+async function handleExtra(text){
+  const nice=(raw,c)=>{const w=raw.trim().replace(/[.!?]+$/,"").split(/\s+/),k=c.name.split(" ").length,cand=w.slice(-k).join(" ");
+    return norm(cand)===norm(c.name)?cand.charAt(0).toUpperCase()+cand.slice(1):c.name};
+  const chunks=text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(r=>{const c=parseChunk(r);if(c)c.name=nice(r,c);return c}).filter(Boolean);
+  if(!chunks.length)return;
+  const added=[],removed=[];let rmMode=false;
+  for(const c of chunks){
+    if(c.remove)rmMode=true;else if(c.addv)rmMode=false;
+    const ex=findX(c.name);
+    if(rmMode){if(ex){removed.push(ex.n);await xDel(ex.id).catch(err)}continue}
+    if(ex){await xUpd(ex.id,{d:false,...(c.q?{q:c.q}:{})}).catch(err);added.push(ex.n);continue}
+    const bb=BASE.find(b=>key(b[1])===key(c.name));
+    const id=await xAdd({n:bb?bb[1]:c.name,q:c.q||(bb?bb[2]:""),d:false,t:Date.now()}).catch(err);added.push(bb?bb[1]:c.name);
+    if(id&&!PB[key(c.name)])estimate(id,c.name,c.q,true);
+  }
+  toast([added.length?"Na compra avulsa: "+added.join(", "):"",removed.length?"Removido: "+removed.join(", "):""].filter(Boolean).join(" · ")||"Não encontrei esse artigo");
+}
+function renderExtra(){
+  const all=[...xitems.values()].sort((a,b)=>(a.d-b.d)||((a.t||0)-(b.t||0)));
+  const done=all.filter(i=>i.d).length;
+  let tc=0,tp=0,ta=0,left=0,np=0;for(const i of all){const pr=price(i);if(!pr){np++;continue}tc+=pr.c;tp+=pr.p;ta+=pr.a;if(!i.d)left+=pr.a}
+  $("#xCount").textContent=all.length?done+" de "+all.length+" no carrinho":"";
+  $("#xTot").hidden=!all.length;
+  $("#xTot").innerHTML=all.length?'<b>≈ '+eur2(ta)+'</b><span class="pill">Continente <b>'+eur2(tc)+'</b></span><span class="pill">Pingo Doce <b>'+eur2(tp)+'</b></span>'+(done&&left?'<span class="pill">Falta <b>'+eur2(left)+'</b></span>':'')+(np?'<span class="pill warn">'+np+(np>1?" artigos":" artigo")+' à espera de preço</span>':''):"";
+  $("#xActs").hidden=!all.length;
+  $("#xBox").innerHTML=all.length?'<ul id="xList">'+all.map(i=>'<li class="'+(i.d?"done":"")+'" data-id="'+esc(i.id)+'"><button class="ck" type="button" aria-label="'+(i.d?"Tirar do carrinho: ":"Pôr no carrinho: ")+esc(i.n)+'" aria-pressed="'+!!i.d+'"><span></span></button><span class="nm"><span class="t">'+esc(i.n)+'</span>'+(price(i)?'<span class="pr">≈ '+eur2(price(i).a)+(price(i).est?' · estimativa, o preço real chega no próximo dia':'')+'</span>':(i.pn?'<span class="pr">Sem preço nos sites</span>':'<span class="pr">Preço a caminho</span>'))+'</span><input class="qty" value="'+esc(i.q||"")+'" placeholder="qtd." aria-label="Quantidade de '+esc(i.n)+'"><button class="x" type="button" aria-label="Remover '+esc(i.n)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></li>').join("")+'</ul>'
+   :'<div class="empty"><p>Ainda não há nada na compra avulsa. Dite ou escreva lá em cima o que precisa agora, por exemplo “pão, pilhas e duas garrafas de água”.</p></div>';
+}
+$("#xBox").addEventListener("click",e=>{
+  const li=e.target.closest("li");if(!li)return;const it=xitems.get(li.dataset.id);if(!it)return;
+  if(e.target.closest(".x")){xDel(it.id).catch(err);toast("Removido: "+it.n);return}
+  if(e.target.closest(".ck,.nm"))xUpd(it.id,{d:!it.d}).catch(err);
+});
+$("#xBox").addEventListener("change",e=>{
+  const li=e.target.closest("li");if(!li||!e.target.classList.contains("qty"))return;
+  const it=xitems.get(li.dataset.id);if(it&&(it.q||"")!==e.target.value.trim())xUpd(it.id,{q:e.target.value.trim()}).catch(err);
+});
+$("#xDone").addEventListener("click",()=>many([...xitems.values()].filter(i=>i.d).map(i=>()=>xDel(i.id))));
+$("#xClear").addEventListener("click",()=>dialog("Apagar a compra avulsa?","Apaga todos os artigos desta lista. A lista dos 15 dias fica igual.",[{label:"Sim, apagar",cls:"warn",fn:()=>many([...xitems.values()].map(i=>()=>xDel(i.id)))}]));
 const DIN=[
  ["Douradas grelhadas com salada","","+ batata cozida"],
  ["Salmão no forno com brócolos","","+ arroz"],
@@ -688,20 +752,23 @@ function renderMeals(){
   }).join("");
 }
 function route(){
-  const v=location.hash==="#refeicoes"?"refeicoes":"lista";
+  const v=location.hash==="#refeicoes"?"refeicoes":location.hash==="#avulsas"?"avulsas":"lista";
   document.body.dataset.view=v;
+  $("#tabA").setAttribute("aria-current",v==="avulsas"?"page":"false");
+  $("#addIn").placeholder=v==="avulsas"?"Compra avulsa: pão, pilhas…":"Escreva ou dite: leite, ovos…";
+  if(v==="avulsas")renderExtra();
   $("#tabL").setAttribute("aria-current",v==="lista"?"page":"false");
   $("#tabR").setAttribute("aria-current",v==="refeicoes"?"page":"false");
   if(v==="refeicoes")renderMeals();
 }
 window.addEventListener("hashchange",route);
 let sampleFn=null;
-async function estimate(id,name,q){
+async function estimate(id,name,q,x){
   if(!sampleFn)return;
   try{
     const r=await sampleFn.json('Estima o preço médio atual, em euros, num supermercado em Portugal (Continente ou Pingo Doce, marca própria ou normal), do artigo "'+name.replace(/"/g,"'")+'" na quantidade "'+(q||"1 embalagem").replace(/"/g,"'")+'". Responde só com JSON: {"preco": número}.',{modelTier:"quick"});
     const v=Number(r&&r.preco);
-    if(isFinite(v)&&v>0&&v<500&&items.has(id))await updItem(id,{pe:Math.round(v*100)/100,peq:q||""});
+    const pv={pe:Math.round(v*100)/100,peq:q||""};if(isFinite(v)&&v>0&&v<500){if(x){if(xitems.has(id))await xUpd(id,pv)}else if(items.has(id))await updItem(id,pv)}
   }catch(e){if(e&&e.code==="not_granted")sampleFn=null}
 }
 let tT;
@@ -759,7 +826,6 @@ $("#tripBtn").addEventListener("click",()=>{
    {label:"Hoje vou outra vez às compras",fn:()=>setMeta({lastTrip:today()}).catch(err)},
    {label:"Afinal ainda não fui",cls:"alt",fn:()=>setMeta({lastTrip:null}).catch(err)}]);
 });
-const eur2=v=>v.toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
 function renderTrip(ta){
   const lt=meta.lastTrip;
   $("#tripBtn").textContent=lt?(lt===today()?"Às compras hoje":"Mudar ida"):"Hoje vou às compras";
@@ -805,9 +871,9 @@ $("#reset").addEventListener("click",()=>dialog("Recomeçar a lista?","Apaga a l
 // ---------- arranque ----------
 function startLocal(){
   local=true;
-  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t)}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t);for(const x of s.extra||[])xitems.set(x.id,x)}}catch(e){}
   if(!items.size)for(const it of baseItems()){const id=rid();items.set(id,{...it,id})}
-  $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();
+  $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();renderExtra();
 }
 $("#status").dataset.loading="1";route();render();
 (async()=>{
@@ -822,6 +888,7 @@ $("#status").dataset.loading="1";route();render();
       if(!snap.metadata.fromCache){clearTimeout(timer);$("#status").textContent="";delete $("#status").dataset.loading}
       render();
     },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
+    db.collection("extra").onSnapshot(snap=>{xitems=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));renderExtra()},()=>{});
     db.collection("trips").onSnapshot(snap=>{trips=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));render()},()=>{});
     db.doc("meta/state").onSnapshot(s=>{meta=s.exists?{...s.data()}:{};render()},()=>{});
   }).catch(startLocal);
