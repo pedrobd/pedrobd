@@ -561,9 +561,13 @@ function findItem(name){
   for(const i of items.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}
   return best;
 }
+// mantém o nome como foi dito (com acentos), em vez da versão normalizada
+function nice(raw,c){const w=raw.trim().replace(/[.!?]+$/,"").split(/\s+/),k=c.name.split(" ").length,cand=w.slice(-k).join(" ");
+  return norm(cand)===norm(c.name)?cand.charAt(0).toUpperCase()+cand.slice(1):c.name}
+const splitText=text=>text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(r=>{const c=parseChunk(r);if(c)c.name=nice(r,c);return c}).filter(Boolean);
 async function handleText(text){
   if(document.body.dataset.view==="avulsas")return handleExtra(text);
-  const chunks=text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(parseChunk).filter(Boolean);
+  const chunks=splitText(text);
   if(!chunks.length)return;
   const added=[],removed=[],undo={add:[],del:[],upd:[]};
   let rmMode=false;
@@ -582,9 +586,7 @@ async function handleText(text){
 }
 function findX(name){const k=key(name);let best=null;for(const i of xitems.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}return best}
 async function handleExtra(text){
-  const nice=(raw,c)=>{const w=raw.trim().replace(/[.!?]+$/,"").split(/\s+/),k=c.name.split(" ").length,cand=w.slice(-k).join(" ");
-    return norm(cand)===norm(c.name)?cand.charAt(0).toUpperCase()+cand.slice(1):c.name};
-  const chunks=text.split(/,|;|\.\s|\s+e\s+|\s+mais\s+|\s+depois\s+/i).map(r=>{const c=parseChunk(r);if(c)c.name=nice(r,c);return c}).filter(Boolean);
+  const chunks=splitText(text);
   if(!chunks.length)return;
   const added=[],removed=[];let rmMode=false;
   for(const c of chunks){
