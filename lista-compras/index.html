@@ -736,11 +736,12 @@ function parseChunk(raw){
   n=n.trim();if(!n)return null;
   return {remove,addv,name:n.charAt(0).toUpperCase()+n.slice(1),q};
 }
-function findItem(name){
-  const k=key(name);let best=null;
-  for(const i of items.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}
-  return best;
-}
+// ao juntar, "leite" encontra "leite meio-gordo", mas "manteiga" não é "manteiga de amendoim" (nem "leite" é "leite de amêndoa")
+function looseSame(a,b){const[s,l]=a.length<=b.length?[a,b]:[b,a];return l.startsWith(s+" ")&&!/^(de|da|do|das|dos|com|sem|para|p)\b/.test(l.slice(s.length+1))}
+function findIn(map,name,adding){const k=key(name);let best=null;
+  for(const i of map.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(adding?looseSame(ik,k):(ik.includes(k)||k.includes(ik))))best=i}
+  return best}
+function findItem(name,adding){return findIn(items,name,adding)}
 // mantém o nome como foi dito (com acentos), em vez da versão normalizada
 function nice(raw,c){const w=raw.trim().replace(/[.!?]+$/,"").split(/\s+/),k=c.name.split(" ").length,cand=w.slice(-k).join(" ");
   return norm(cand)===norm(c.name)?cand.charAt(0).toUpperCase()+cand.slice(1):c.name}
@@ -754,7 +755,7 @@ async function handleText(text){
   for(const c of chunks){
     if(c.remove)rmMode=true;else if(c.addv)rmMode=false;
     c.remove=rmMode;
-    const ex=findItem(c.name);
+    const ex=findItem(c.name,!c.remove);
     if(c.remove){if(ex){undo.del.push({...ex});removed.push(ex.n);await delItem(ex.id).catch(err)}continue}
     if(ex){undo.upd.push({...ex});await updItem(ex.id,{d:false,...(c.q?{q:c.q}:{})}).catch(err);added.push(ex.n);continue}
     const b=BASE.find(b=>key(b[1])===key(c.name));
@@ -764,14 +765,14 @@ async function handleText(text){
   }
   toast([added.length?"Na lista: "+added.join(", "):"",removed.length?"Removido: "+removed.join(", "):""].filter(Boolean).join(" · ")||"Não encontrei esse artigo",undo);
 }
-function findX(name){const k=key(name);let best=null;for(const i of xitems.values()){const ik=key(i.n);if(ik===k)return i;if(!best&&(ik.includes(k)||k.includes(ik)))best=i}return best}
+function findX(name,adding){return findIn(xitems,name,adding)}
 async function handleExtra(text){
   const chunks=splitText(text);
   if(!chunks.length)return;
   const added=[],removed=[];let rmMode=false;
   for(const c of chunks){
     if(c.remove)rmMode=true;else if(c.addv)rmMode=false;
-    const ex=findX(c.name);
+    const ex=findX(c.name,!rmMode);
     if(rmMode){if(ex){removed.push(ex.n);await xDel(ex.id).catch(err)}continue}
     if(ex){await xUpd(ex.id,{d:false,...(c.q?{q:c.q}:{})}).catch(err);added.push(ex.n);continue}
     const bb=BASE.find(b=>key(b[1])===key(c.name));
