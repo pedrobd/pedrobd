@@ -61,6 +61,21 @@ h1{font:700 clamp(22px,5vw,28px)/1.1 var(--disp);margin:0;letter-spacing:-.02em}
 .cv-add label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cv-add label.btn:focus-within{outline:3px solid var(--tom);outline-offset:2px}
 .cv-msg{font-weight:600}.cv-msg:empty{display:none}
+.cv-h{margin:6px 0 0;font:700 19px/1.2 var(--disp)}
+.cv-sec{width:100%;max-width:420px;margin:4px 0 -6px;font:700 13px/1.2 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6d64}
+.cv-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef3ef;padding:4px;border-radius:14px}
+.cv-seg button{min-height:42px;border:0;border-radius:10px;background:none;font-weight:700;color:#3d4d44}
+.cv-seg button[aria-selected=true]{background:#fff;color:#13201a;box-shadow:0 1px 4px #0002}
+#addCard,#addCup{display:grid;gap:10px}
+.cv-add input[type=date]{min-height:44px;border:0;border-radius:12px;background:#f3f5f1;box-shadow:inset 0 0 0 1px #e3e8e2;padding:0 10px;font-size:16px;color:#13201a}
+.cv-lbl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:#3d4d44}
+.cv-add label.btn.alt{background:#fff;color:#13201a;box-shadow:inset 0 0 0 1px #e3e8e2}
+.cv-cup .cv-code{padding:14px 18px 8px}
+.cv-val{display:inline-block;margin:-4px 0 10px;padding:3px 10px;border-radius:999px;background:#e9f3ec;color:#196a40;font-size:13px;font-weight:700}
+.cv-val.old{background:#fdebe6;color:#a8301b}
+.cv-cup.old{opacity:.55}
+.cv-note{font-size:13px;color:#5d6d64;margin:8px 0 0}
+#cardBtn b{min-width:20px;height:20px;border-radius:999px;background:var(--tom);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
 #tripBtn{flex:none;background:#fff;color:var(--green3);border:0;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:700}
 .hero{margin-top:16px;display:flex;align-items:center;gap:16px;background:#ffffff14;border:1px solid #ffffff22;border-radius:22px;padding:16px 18px;backdrop-filter:blur(6px)}
 .tot{flex:1;display:flex;flex-direction:column;gap:6px}
@@ -325,9 +340,21 @@ body[data-view=avulsas] .hero,body[data-view=avulsas] #tripTxt{display:none}
   <div class="cv-top"><h2 id="cardT">Cartão para a caixa</h2><button class="cv-x" id="cardClose" type="button" aria-label="Fechar">×</button></div>
   <div class="cv-body" id="cardBody"></div>
   <div class="cv-add" id="cardAdd">
-    <p id="cardHelp">Tire uma foto ao QR code do cartão (do Auchan ou outro) ou escolha uma imagem da galeria. Fica guardado para os dois.</p>
-    <input id="cardName" value="Auchan" placeholder="Nome do cartão, ex.: Continente" aria-label="Nome do cartão" autocomplete="off">
-    <label class="btn" id="cardPick">Escolher foto do QR code<input type="file" id="cardFile" accept="image/*" hidden></label>
+    <h2 class="cv-h">Juntar</h2>
+    <div class="cv-seg" role="tablist" aria-label="O que juntar"><button type="button" role="tab" id="segCard" aria-selected="true">Cartão</button><button type="button" role="tab" id="segCup" aria-selected="false">Cupão</button></div>
+    <div id="addCard">
+      <p id="cardHelp">Tire uma foto ao QR code do cartão (ou uma captura de ecrã da app) ou escolha uma imagem da galeria. Fica guardado para os dois.</p>
+      <input id="cardName" value="Auchan" placeholder="Nome do cartão, ex.: Continente" aria-label="Nome do cartão" autocomplete="off">
+      <label class="btn" id="cardPick">Escolher foto do QR code<input type="file" id="cardFile" accept="image/*" hidden></label>
+    </div>
+    <form id="addCup" hidden autocomplete="off">
+      <p>Copie o número que aparece por baixo do código de barras do cupão (ou escolha a captura de ecrã: em muitos telemóveis o número é lido sozinho).</p>
+      <input id="cupName" placeholder="Descrição, ex.: 10% em Marca Auchan" aria-label="Descrição do cupão" required>
+      <input id="cupCode" inputmode="numeric" placeholder="Número do código de barras" aria-label="Número do código de barras">
+      <label class="cv-lbl">Válido até <input type="date" id="cupTo" aria-label="Válido até"></label>
+      <label class="btn alt" id="cupPick">Ler da captura de ecrã<input type="file" id="cupFile" accept="image/*" hidden></label>
+      <button class="btn" type="submit">Guardar cupão</button>
+    </form>
     <p class="cv-msg" id="cardMsg" aria-live="polite"></p>
   </div>
 </div>
@@ -516,10 +543,10 @@ function guessCat(name){
   for(const [c,words] of Object.entries(KW))for(const w of words.split(" "))if(k.split(" ").some(t=>t.startsWith(sing(w))))return c;
   return "out";
 }
-let cards=new Map(), xitems=new Map(), trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
+let cups=new Map(), cards=new Map(), xitems=new Map(), trips=new Map(), items=new Map(), meta={}, db=null, local=false, hideDone=false, lastUndo=null;
 // ---------- armazenamento: partilhado (db) ou só neste aparelho ----------
 const LS="lista-compras-v1";
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()],extra:[...xitems.values()],cards:[...cards.values()]}))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({items:[...items.values()],meta,trips:[...trips.values()],extra:[...xitems.values()],cards:[...cards.values()],cups:[...cups.values()]}))}catch(e){}}
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 async function addItem(it){
   if(db){const ref=db.collection("items").doc();await ref.set(it);return ref.id}
@@ -530,6 +557,23 @@ async function updItem(id,p){if(db)return db.collection("items").doc(id).update(
 async function delItem(id){if(db)return db.collection("items").doc(id).delete();items.delete(id);saveLocal();render()}
 // ---------- cartão de cliente (QR code para a caixa) ----------
 async function cAdd(c){if(db){const r=db.collection("cards").doc();await r.set(c);return r.id}const id=rid();cards.set(id,{...c,id});saveLocal();return id}
+async function uAdd(c){if(db){const r=db.collection("cupoes").doc();await r.set(c);return r.id}const id=rid();cups.set(id,{...c,id});saveLocal();cardBadge();return id}
+async function uDel(id){if(db)return db.collection("cupoes").doc(id).delete();cups.delete(id);saveLocal();cardBadge()}
+// EAN-13 desenhado em SVG (os cupões do Auchan usam este formato)
+function ean13ok(c){if(!/^\d{13}$/.test(c))return false;let t=0;for(let i=0;i<12;i++)t+=(+c[i])*(i%2?3:1);return (10-t%10)%10===+c[12]}
+function ean13svg(c){
+  const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],
+  G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],
+  R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"],
+  P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+c[0]];
+  let bits="101";for(let i=1;i<7;i++)bits+=(P[i-1]==="L"?L:G)[+c[i]];bits+="01010";for(let i=7;i<13;i++)bits+=R[+c[i]];bits+="101";
+  const q=11,W=bits.length+2*q,H=70,guard=new Set();[0,1,2,45,46,47,48,49,92,93,94].forEach(i=>guard.add(i));
+  let r="";for(let i=0;i<bits.length;i++)if(bits[i]==="1")r+='<rect x="'+(q+i)+'" y="0" width="1" height="'+(guard.has(i)?H+6:H)+'"/>';
+  const t=(x,s)=>'<text x="'+x+'" y="'+(H+15)+'" text-anchor="middle">'+s+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Código de barras '+c+'" font-family="monospace" font-size="11"><rect width="'+W+'" height="'+(H+18)+'" fill="#fff"/><g fill="#000">'+r+t(q-5,c[0])+t(q+24,c.slice(1,7))+t(q+70,c.slice(7))+'</g></svg>';
+}
+function cardBadge(){const t=today();const n=[...cups.values()].filter(c=>!c.to||c.to>=t).length;
+  $("#cardBtn").innerHTML=$("#cardBtn").innerHTML.replace(/<span>.*$/,"")+'<span>'+(cups.size?"Cartão e cupões":"Cartão")+'</span>'+(n?'<b>'+n+'</b>':'')}
 async function cDel(id){if(db)return db.collection("cards").doc(id).delete();cards.delete(id);saveLocal()}
 const CDN={jsqr:"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",qr:"https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"};
 const libs={};
@@ -542,6 +586,25 @@ async function readCode(bmp){
       const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"attemptBoth"});if(r&&r.data)return {txt:r.data,fmt:"qr_code"}}}catch(e){}
   return null;
 }
+function ean13scan(bmp){
+  const W=["3211","2221","2122","1411","1132","1231","1114","1312","1213","3112"],G=W.map(x=>x.split("").reverse().join("")),P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+  const sc=Math.min(1,1400/bmp.width),w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc),cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);const d=x.getImageData(0,0,w,h).data,hits={};
+  const dig=(r,a)=>{const t=r[a]+r[a+1]+r[a+2]+r[a+3];return [0,1,2,3].map(k=>Math.max(1,Math.min(4,Math.round(r[a+k]*7/t)))).join("")};
+  for(let y=Math.round(h*.03);y<h*.97;y+=Math.max(1,Math.round(h/160))){
+    const g=new Array(w);let mn=255,mx=0;for(let i=0;i<w;i++){const o=(y*w+i)*4,v=.3*d[o]+.59*d[o+1]+.11*d[o+2];g[i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+    if(mx-mn<60)continue;const th=(mn+mx)/2,runs=[],dark=[];let c=g[0]<th,n=0;
+    for(let i=0;i<w;i++){const k=g[i]<th;if(k===c)n++;else{runs.push(n);dark.push(c);c=k;n=1}}runs.push(n);dark.push(c);
+    for(let i=0;i+59<=runs.length;i++){if(!dark[i])continue;const r=runs.slice(i,i+59),m=r.reduce((a,b)=>a+b,0)/95;
+      if([0,1,2,27,28,29,30,31,56,57,58].some(k=>Math.abs(r[k]-m)>m*.7))continue;
+      if(i>0&&runs[i-1]<m*5)continue;
+      let par="",s="",ok=true;
+      for(let j=0;j<6;j++){const q=dig(r,3+j*4);let v=W.indexOf(q);if(v>=0)par+="L";else{v=G.indexOf(q);par+="G"}if(v<0){ok=false;break}s+=v}
+      if(!ok)continue;for(let j=0;j<6;j++){const v=W.indexOf(dig(r,32+j*4));if(v<0){ok=false;break}s+=v}
+      const f=P.indexOf(par);if(!ok||f<0)continue;const code=f+s;if(ean13ok(code)){hits[code]=(hits[code]||0)+1;if(hits[code]>=2)return code}}
+  }
+  const best=Object.keys(hits).sort((a,b)=>hits[b]-hits[a])[0];return best||null;
+}
 function smallJpeg(bmp,max){const sc=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc);
   const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);return cv.toDataURL("image/jpeg",.82)}
 function openCards(){$("#cardV").hidden=false;document.body.style.overflow="hidden";renderCards();$("#cardClose").focus()}
@@ -550,8 +613,16 @@ async function renderCards(){
   const all=[...cards.values()].sort((a,b)=>(a.t||0)-(b.t||0));
   $("#cardHelp").textContent=all.length?"Juntar outro cartão: dê-lhe um nome e escolha a foto do código.":"Tire uma foto ao QR code do cartão (do Auchan ou outro) ou escolha uma imagem da galeria. Fica guardado para os dois.";
   if(all.length&&$("#cardName").value==="Auchan"&&all.some(c=>c.n==="Auchan"))$("#cardName").value="";
-  $("#cardBody").innerHTML=all.map(c=>'<div class="cv-card" data-c="'+esc(c.id)+'"><h3>'+esc(c.n||"Cartão")+'</h3><div class="cv-code" data-code></div>'+(c.txt&&c.fmt!=="qr_code"?'<p class="cv-txt">'+esc(c.txt)+'</p>':'')+'<div class="cv-acts"><button class="btn alt" type="button" data-photo>'+(c.txt&&c.fmt==="qr_code"?"Ver a foto original":"")+'</button><button class="btn alt" type="button" data-del>Apagar</button></div></div>').join("");
-  for(const el of $("#cardBody").querySelectorAll(".cv-card")){
+  const t0=today(),cl=[...cups.values()].sort((a,b)=>((a.to&&a.to<t0)-(b.to&&b.to<t0))||String(a.to||"9").localeCompare(String(b.to||"9")));
+  const fd=d=>parseDay(d).toLocaleDateString("pt-PT",{weekday:"short",day:"numeric",month:"numeric"});
+  const cupHtml=cl.length?'<h3 class="cv-sec">Cupões ('+cl.filter(c=>!c.to||c.to>=t0).length+' válidos)</h3>'+cl.map(c=>{const old=c.to&&c.to<t0;
+    return '<div class="cv-card cv-cup'+(old?' old':'')+'" data-u="'+esc(c.id)+'"><h3>'+esc(c.n||"Cupão")+'</h3>'+(c.to?'<span class="cv-val'+(old?' old':'')+'">'+(old?'Expirou a '+esc(fd(c.to)):(c.from&&c.from>t0?'De '+esc(fd(c.from))+' a ':'Válido até ')+esc(fd(c.to)))+'</span>':'')+
+    '<div class="cv-code">'+(ean13ok(String(c.txt||""))?ean13svg(String(c.txt)):(c.img&&/^data:image\/jpeg;base64,/.test(c.img)?'<img class="photo" alt="Foto do cupão" src="'+esc(c.img)+'">':'<p class="cv-txt" style="font-size:22px;color:#13201a">'+esc(c.txt||"")+'</p>'))+'</div>'+
+    (c.note?'<p class="cv-note">'+esc(c.note)+'</p>':'')+'<div class="cv-acts"><button class="btn" type="button" data-used>'+(old?"Apagar":"Já usei")+'</button></div></div>'}).join(""):"";
+  $("#cardBody").innerHTML=(all.length&&cl.length?'<h3 class="cv-sec">Cartões</h3>':'')+all.map(c=>'<div class="cv-card" data-c="'+esc(c.id)+'"><h3>'+esc(c.n||"Cartão")+'</h3><div class="cv-code" data-code></div>'+(c.txt&&c.fmt!=="qr_code"?'<p class="cv-txt">'+esc(c.txt)+'</p>':'')+'<div class="cv-acts"><button class="btn alt" type="button" data-photo>'+(c.txt&&c.fmt==="qr_code"?"Ver a foto original":"")+'</button><button class="btn alt" type="button" data-del>Apagar</button></div></div>').join("")+cupHtml;
+  for(const el of $("#cardBody").querySelectorAll(".cv-cup")){const c=cups.get(el.dataset.u);
+    el.querySelector("[data-used]").onclick=()=>dialog((c.to&&c.to<t0)?"Apagar o cupão?":"Já usou este cupão?","“"+(c.n||"Cupão")+"” deixa de aparecer para os dois.",[{label:"Sim, apagar",cls:"warn",fn:()=>uDel(c.id).then(renderCards).catch(err)}]);}
+  for(const el of $("#cardBody").querySelectorAll(".cv-card:not(.cv-cup)")){
     const c=cards.get(el.dataset.c),box=el.querySelector("[data-code]"),ph=el.querySelector("[data-photo]");
     if(!ph.textContent)ph.remove();
     const showPhoto=()=>{if(c.img&&/^data:image\/jpeg;base64,/.test(c.img)){const im=new Image();im.className="photo";im.alt="Foto do código do cartão "+(c.n||"");im.src=c.img;box.replaceChildren(im)}};
@@ -564,6 +635,27 @@ async function renderCards(){
   }
 }
 $("#cardBtn").addEventListener("click",openCards);
+function seg(cup){$("#segCard").setAttribute("aria-selected",!cup);$("#segCup").setAttribute("aria-selected",cup);$("#addCard").hidden=cup;$("#addCup").hidden=!cup;$("#cardMsg").textContent=""}
+$("#segCard").addEventListener("click",()=>seg(false));$("#segCup").addEventListener("click",()=>seg(true));
+let cupImg="";
+$("#cupFile").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;const msg=$("#cardMsg");msg.textContent="A ler o código…";
+  try{const bmp=await createImageBitmap(f);cupImg=smallJpeg(bmp,900);let r=null;
+    if("BarcodeDetector" in window){try{const d=await new BarcodeDetector().detect(bmp);if(d&&d[0])r=d[0].rawValue}catch(er){}}
+    if(!r)r=ean13scan(bmp);
+    if(!r){const q=await readCode(bmp);if(q)r=q.txt}
+    if(r){$("#cupCode").value=r;msg.textContent="Número lido: "+r+". Confirme e carregue em Guardar cupão."}
+    else msg.textContent="Não consegui ler o número sozinho. Escreva-o (está por baixo das barras); a foto fica guardada também.";
+  }catch(er){msg.textContent="Não foi possível abrir a imagem."}
+});
+$("#addCup").addEventListener("submit",async e=>{
+  e.preventDefault();const code=$("#cupCode").value.replace(/\s/g,""),n=$("#cupName").value.trim().slice(0,80),msg=$("#cardMsg");
+  if(!code&&!cupImg){msg.textContent="Falta o número do código de barras (ou a captura de ecrã).";return}
+  if(/^\d{13}$/.test(code)&&!ean13ok(code)){msg.textContent="Esse número tem um algarismo errado. Confirme os 13 algarismos.";return}
+  try{await uAdd({n:n||"Cupão",txt:code,fmt:/^\d{13}$/.test(code)?"ean_13":"",to:$("#cupTo").value||"",img:ean13ok(code)?"":cupImg,t:Date.now()});
+    $("#cupName").value="";$("#cupCode").value="";$("#cupTo").value="";cupImg="";msg.textContent="Cupão guardado.";renderCards();$("#cardV").scrollTo({top:0})}
+  catch(er){msg.textContent="Não foi possível guardar. Tente outra vez."}
+});
 $("#cardClose").addEventListener("click",closeCards);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cardV").hidden)closeCards()});
 $("#cardFile").addEventListener("change",async e=>{
@@ -623,7 +715,7 @@ function render(){
   const sug=BASE.filter(b=>!have.has(key(b[1])));
   $("#sugBox").hidden=!sug.length;
   $("#sug").innerHTML=CATS.map(([c,label])=>{const s=sug.filter(b=>b[0]===c);return s.length?'<h3>'+esc(label)+'</h3>'+s.map(b=>'<button type="button" data-b="'+BASE.indexOf(b)+'">'+esc(b[1])+'</button>').join(""):""}).join("");
-  renderTrip(ta);}
+  renderTrip(ta);cardBadge();}
 $("#addJump").onclick=()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});$("#addIn").focus({preventScroll:true})};
 // ---------- ditado e texto livre ----------
 const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12,quinze:15,vinte:20};
@@ -969,7 +1061,7 @@ $("#reset").addEventListener("click",()=>dialog("Recomeçar a lista?","Apaga a l
 // ---------- arranque ----------
 function startLocal(){
   local=true;
-  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t);for(const x of s.extra||[])xitems.set(x.id,x);for(const c of s.cards||[])cards.set(c.id,c)}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){meta=s.meta||{};for(const i of s.items||[])items.set(i.id,i);for(const t of s.trips||[])trips.set(t.id,t);for(const x of s.extra||[])xitems.set(x.id,x);for(const c of s.cards||[])cards.set(c.id,c);for(const c of s.cups||[])cups.set(c.id,c)}}catch(e){}
   if(!items.size)for(const it of baseItems()){const id=rid();items.set(id,{...it,id})}
   $("#status").textContent="Modo local: a lista fica só neste aparelho.";delete $("#status").dataset.loading;saveLocal();render();renderExtra();
 }
@@ -986,6 +1078,7 @@ $("#status").dataset.loading="1";route();render();
       if(!snap.metadata.fromCache){clearTimeout(timer);$("#status").textContent="";delete $("#status").dataset.loading}
       render();
     },e=>{clearTimeout(timer);delete $("#status").dataset.loading;$("#status").textContent="Perdeu-se a ligação à lista partilhada. As alterações podem não ser guardadas.";render()});
+    db.collection("cupoes").onSnapshot(snap=>{cups=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));cardBadge();if(!$("#cardV").hidden)renderCards()},()=>{});
     db.collection("cards").onSnapshot(snap=>{cards=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));if(!$("#cardV").hidden)renderCards()},()=>{});
     db.collection("extra").onSnapshot(snap=>{xitems=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));renderExtra()},()=>{});
     db.collection("trips").onSnapshot(snap=>{trips=new Map(snap.docs.map(s=>[s.id,{...s.data(),id:s.id}]));render()},()=>{});
